@@ -14,6 +14,7 @@ public class Field_Lines : MonoBehaviour
     public Color start_line_color = Color.red;
     public Color end_line_color = Color.blue;
     public float line_width = 0.015f;
+    public bool loop;
 
     [Header("Forcelines Settings")]
     public int lines_per_charge = 8;
@@ -31,18 +32,37 @@ public class Field_Lines : MonoBehaviour
     Vector3[] last_pos;
     bool first_frame = true;
 
+    [SerializeField] private Field field;
+
     void Awake()
     {
-        last_pos = new Vector3[charge_point.Length];  
+        if (field == null)
+            field = GetComponent<Field>();
+
+        if (field == null)
+            Debug.LogError("Assign a Field component to Field_Lines or add it to the same GameObject.", this);
+
+        last_pos = charge_point == null
+            ? Array.Empty<Vector3>()
+            : new Vector3[charge_point.Length];
     }
 
     void Update()
     {
+        if (charge_point == null)
+            return;
+
+        if (last_pos.Length != charge_point.Length)
+            last_pos = new Vector3[charge_point.Length];
+
         bool changed = first_frame;
         first_frame = false;
 
         for (int i = 0; i < charge_point.Length; i++)
         {
+            if (charge_point[i] == null)
+                continue;
+
             Vector3 p = charge_point[i].position;
             if (p != last_pos[i])
             {
@@ -55,12 +75,23 @@ public class Field_Lines : MonoBehaviour
 
     private void CreateLine () 
     {
-        if (charge_point == null || charge_value == null) return;
+        if (charge_point == null || charge_value == null)
+        {
+            Debug.LogError("Assign both charge_point and charge_value before creating field lines.", this);
+            return;
+        }
+
+        if (charge_value.Length < charge_point.Length)
+        {
+            Debug.LogError("charge_value must contain a value for every entry in charge_point.", this);
+            return;
+        }
+
         ClearLines();
         buffer = new Vector3[max_steps];
         for (int c = 0; c < charge_point.Length; c++)
         {
-            if (charge_value[c] < 0f) continue;
+            if (charge_point[c] == null || charge_value[c] < 0f) continue;
             for (int l = -layers; l < layers; l++)
             {
                 int count = Mathf.RoundToInt(lines_per_charge * charge_value[c]);
@@ -90,6 +121,7 @@ public class Field_Lines : MonoBehaviour
         lr.useWorldSpace = true;
         lr.shadowCastingMode = ShadowCastingMode.Off;
         lr.receiveShadows = false;
+        lr.loop = field != null && field.loop && loop;
 
         return lr;
     }
@@ -97,10 +129,15 @@ public class Field_Lines : MonoBehaviour
     {
         for (int i = 0; i < lines.Count; i++)
         {
+            if (charge_point[sourceIdx[i]] == null)
+                continue;
+
             Vector3 start = charge_point[sourceIdx[i]].position + offsets[i];
-            int n = Field.Trace(start, charge_point, charge_value, buffer, step_lenght, stop_distance);
+            int n = Field.Trace(start, charge_point, charge_value, buffer, step_lenght, stop_distance, out bool stoppedByWeakField);
             lines[i].positionCount = n;
             lines[i].SetPositions(buffer);
+            if (stoppedByWeakField)
+                lines[i].loop = false;
         }
     }
 

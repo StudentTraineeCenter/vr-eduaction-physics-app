@@ -1,7 +1,11 @@
+using JetBrains.Annotations;
+using Unity.Burst.CompilerServices;
 using UnityEngine;
 
 public class Field : MonoBehaviour
 {
+    public bool loop;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public static Vector3 OfOne(Vector3 p, Vector3 charge_pos, float q) 
     {
@@ -33,12 +37,13 @@ public class Field : MonoBehaviour
         
     }
 
-    public static int Trace(Vector3 start, Transform[] pos, float[] q, Vector3[] buffer, float step, float stopDist)
+    public static int Trace(Vector3 start, Transform[] pos, float[] q, Vector3[] buffer, float step, float stopDist, out bool stoppedByWeakField)
     {
            // zastavovací zóna musí být aspoň jako krok
         int cap = Mathf.Min(buffer.Length, 1000);   // tvrdý strop počtu bodů
         step = Mathf.Max(step, 0.005f);  
         float stop = Mathf.Max(stopDist, step);           // krok nesmí být ~0
+        stoppedByWeakField = false;
 
         Vector3 p = start;
         int n = 0;
@@ -49,7 +54,11 @@ public class Field : MonoBehaviour
 
             Vector3 E = At(p, pos, q);
             if (E.sqrMagnitude < 1e-12f ||
-                float.IsNaN(E.x) || float.IsInfinity(E.x)) break;   // ochrana proti nesmyslu
+                float.IsNaN(E.x) || float.IsInfinity(E.x))
+            {
+                stoppedByWeakField = true;
+                break;
+            }
 
             p += E.normalized * step;
         }
