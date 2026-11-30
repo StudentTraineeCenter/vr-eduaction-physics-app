@@ -39,9 +39,6 @@ public class Field_Lines : MonoBehaviour
         if (field == null)
             field = GetComponent<Field>();
 
-        if (field == null)
-            Debug.LogError("Assign a Field component to Field_Lines or add it to the same GameObject.", this);
-
         last_pos = charge_point == null
             ? Array.Empty<Vector3>()
             : new Vector3[charge_point.Length];
@@ -121,7 +118,7 @@ public class Field_Lines : MonoBehaviour
         lr.useWorldSpace = true;
         lr.shadowCastingMode = ShadowCastingMode.Off;
         lr.receiveShadows = false;
-        lr.loop = field != null && field.loop && loop;
+        lr.loop = loop && (field == null || field.loop);
 
         return lr;
     }
