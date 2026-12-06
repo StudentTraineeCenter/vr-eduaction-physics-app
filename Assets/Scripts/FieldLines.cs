@@ -27,10 +27,10 @@ public class Field_Lines : MonoBehaviour
     readonly List<LineRenderer> lines = new List<LineRenderer>();
     readonly List<int> sourceIdx = new List<int>();
     readonly List<Vector3> offsets = new List<Vector3>();
-    LineRenderer lr;
     Vector3[] buffer;
     Vector3[] last_pos;
-    bool first_frame = true;
+    public bool active;
+    bool dirty = true;
 
     [SerializeField] private Field field;
 
@@ -44,16 +44,23 @@ public class Field_Lines : MonoBehaviour
             : new Vector3[charge_point.Length];
     }
 
+    public void SetFieldVisible(bool on)
+    {
+        active = on;
+        for (int i = 0; i < lines.Count; i++)
+            if (lines[i] != null) lines[i].enabled = on;
+        if (on) dirty = true;
+    }
+
     void Update()
     {
-        if (charge_point == null)
-            return;
+        if (!active || charge_point == null) return;
 
         if (last_pos.Length != charge_point.Length)
             last_pos = new Vector3[charge_point.Length];
 
-        bool changed = first_frame;
-        first_frame = false;
+        bool changed = dirty;
+        dirty = false;
 
         for (int i = 0; i < charge_point.Length; i++)
         {
@@ -67,10 +74,13 @@ public class Field_Lines : MonoBehaviour
                 changed = true;
             }    
         }
-        if (changed) CreateLine();
+        if (!changed) return;
+
+        if (lines.Count == 0) CreateLine();
+        else Rebuild();
     }
 
-    private void CreateLine () 
+    public void CreateLine()
     {
         if (charge_point == null || charge_value == null)
         {
@@ -94,10 +104,12 @@ public class Field_Lines : MonoBehaviour
                 int count = Mathf.RoundToInt(lines_per_charge * charge_value[c]);
                 for (int k = 0; k < count; k++)
                 {
-                    float a = 2f*Mathf.PI*k / count;
+                    float a = 2f * Mathf.PI * k / count;
                     offsets.Add(start_radius * new Vector3((float)l / layers, Mathf.Cos(a), Mathf.Sin(a)));
                     sourceIdx.Add(c);
-                    lines.Add(NewLine());
+                    LineRenderer line = NewLine();
+                    line.enabled = active;
+                    lines.Add(line);
                 }
             }
         }
@@ -109,7 +121,7 @@ public class Field_Lines : MonoBehaviour
         GameObject game_object = new GameObject("FieldLine");
         game_object.transform.SetParent(transform, false);
         LineRenderer lr = game_object.AddComponent<LineRenderer>();
-        lr.material = line_material;
+        lr.sharedMaterial = line_material;
         lr.startColor = start_line_color;
         lr.endColor = end_line_color;
         lr.startWidth = line_width;
@@ -118,12 +130,13 @@ public class Field_Lines : MonoBehaviour
         lr.useWorldSpace = true;
         lr.shadowCastingMode = ShadowCastingMode.Off;
         lr.receiveShadows = false;
-        lr.loop = loop && (field == null || field.loop);
-
         return lr;
     }
+
     public void Rebuild()
     {
+        bool baseLoop = loop && (field == null || field.loop);
+
         for (int i = 0; i < lines.Count; i++)
         {
             if (charge_point[sourceIdx[i]] == null)
@@ -132,9 +145,9 @@ public class Field_Lines : MonoBehaviour
             Vector3 start = charge_point[sourceIdx[i]].position + offsets[i];
             int n = Field.Trace(start, charge_point, charge_value, buffer, step_lenght, stop_distance, out bool stoppedByWeakField);
             lines[i].positionCount = n;
-            lines[i].SetPositions(buffer);
-            if (stoppedByWeakField)
-                lines[i].loop = false;
+            for (int point = 0; point < n; point++)
+                lines[i].SetPosition(point, buffer[point]);
+            lines[i].loop = baseLoop && !stoppedByWeakField;
         }
     }
 
