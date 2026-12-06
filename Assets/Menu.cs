@@ -18,6 +18,8 @@ public class Menu : MonoBehaviour
     public Button btn_back;
     public Button btn_next;
     public GameObject panel; 
+    public TMP_Text btn_next_text;
+    public bool remove_panel;
 
     int i;
     void Start()
@@ -50,6 +52,10 @@ public class Menu : MonoBehaviour
         heading.text = pages[i].heading;
         body.text = pages[i].body;
         btn_back.gameObject.SetActive(i > 0);
-        btn_next.gameObject.SetActive(i < pages.Length-1);
+        if (remove_panel)
+            btn_next_text.text = i == pages.Length - 1 ? "Začít" : "Další";
+
+        else
+            btn_next.gameObject.SetActive(i < pages.Length-1);
     }
 }
