@@ -1107,8 +1107,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Zapnout elektromagnetismus
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: dc36b3fdc14f47ebb36fd484a67e268a, type: 2}
-  m_sharedMaterial: {fileID: 2140032, guid: dc36b3fdc14f47ebb36fd484a67e268a, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1205,7 +1205,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2140032, guid: dc36b3fdc14f47ebb36fd484a67e268a, type: 2}
+  - {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -2469,8 +2469,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: ' '
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 06f4578d1e627a54893411ac5db41ed5, type: 2}
-  m_sharedMaterial: {fileID: -2453933307808473019, guid: 06f4578d1e627a54893411ac5db41ed5, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2971,6 +2971,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 91b8ba3d52e041fab2d0e0f169855539, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TMPro.Examples.VertexColorCycler
+  m_TextComponent: {fileID: 0}
 --- !u!114 &794417531
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3121,8 +3122,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "Dal\u0161\xED"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 06f4578d1e627a54893411ac5db41ed5, type: 2}
-  m_sharedMaterial: {fileID: -2453933307808473019, guid: 06f4578d1e627a54893411ac5db41ed5, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -3146,7 +3147,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 61.4
+  m_fontSize: 64.4
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -3382,8 +3383,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "V\xEDtej ve v\xFDzkumn\xE9 laborato\u0159i "
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 06f4578d1e627a54893411ac5db41ed5, type: 2}
-  m_sharedMaterial: {fileID: -2453933307808473019, guid: 06f4578d1e627a54893411ac5db41ed5, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -4042,8 +4043,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "V\xEDtej ve v\xFDzkumn\xE9 laborato\u0159i "
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 06f4578d1e627a54893411ac5db41ed5, type: 2}
-  m_sharedMaterial: {fileID: -2453933307808473019, guid: 06f4578d1e627a54893411ac5db41ed5, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -6696,8 +6697,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "Dal\u0161\xED"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 06f4578d1e627a54893411ac5db41ed5, type: 2}
-  m_sharedMaterial: {fileID: -2453933307808473019, guid: 06f4578d1e627a54893411ac5db41ed5, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -6721,7 +6722,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 61.4
+  m_fontSize: 64.4
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -7213,8 +7214,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "Zp\u011Bt"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 06f4578d1e627a54893411ac5db41ed5, type: 2}
-  m_sharedMaterial: {fileID: -2453933307808473019, guid: 06f4578d1e627a54893411ac5db41ed5, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -7238,7 +7239,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 61.4
+  m_fontSize: 64.4
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -7487,7 +7488,7 @@ MonoBehaviour:
   start_line_color: {r: 1, g: 0, b: 0, a: 1}
   end_line_color: {r: 0, g: 0, b: 1, a: 1}
   line_width: 0.008
-  loop: 1
+  loop: 0
   lines_per_charge: 16
   start_radius: 0.05
   step_lenght: 0.05
@@ -8710,8 +8711,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "Dnes uvid\xED\u0161 n\u011Bco, co je norm\xE1ln\u011B neviditeln\xE9: <color=#00A6D6>silo\u010D\xE1ry</color> kolem magnet\u016F a n\xE1boj\u016F.\r\n\r\nM\u016F\u017Ee\u0161 zdroje posouvat a sledovat, jak se pole m\u011Bn\xED. "
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 06f4578d1e627a54893411ac5db41ed5, type: 2}
-  m_sharedMaterial: {fileID: -2453933307808473019, guid: 06f4578d1e627a54893411ac5db41ed5, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -8937,8 +8938,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "Zp\u011Bt"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 06f4578d1e627a54893411ac5db41ed5, type: 2}
-  m_sharedMaterial: {fileID: -2453933307808473019, guid: 06f4578d1e627a54893411ac5db41ed5, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -8962,7 +8963,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 61.4
+  m_fontSize: 64.4
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -9581,6 +9582,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 91b8ba3d52e041fab2d0e0f169855539, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TMPro.Examples.VertexColorCycler
+  m_TextComponent: {fileID: 0}
 --- !u!114 &2092556332
 MonoBehaviour:
   m_ObjectHideFlags: 0
