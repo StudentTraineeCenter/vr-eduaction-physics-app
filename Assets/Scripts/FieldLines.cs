@@ -99,18 +99,18 @@ public class Field_Lines : MonoBehaviour
         for (int c = 0; c < charge_point.Length; c++)
         {
             if (charge_point[c] == null || charge_value[c] < 0f) continue;
-            for (int l = -layers; l < layers; l++)
+            int count = Mathf.RoundToInt(lines_per_charge * charge_value[c]) * layers * 2;
+            float goldenAngle = Mathf.PI * (3f - Mathf.Sqrt(5f));
+            for (int k = 0; k < count; k++)
             {
-                int count = Mathf.RoundToInt(lines_per_charge * charge_value[c]);
-                for (int k = 0; k < count; k++)
-                {
-                    float a = 2f * Mathf.PI * k / count;
-                    offsets.Add(start_radius * new Vector3((float)l / layers, Mathf.Cos(a), Mathf.Sin(a)));
-                    sourceIdx.Add(c);
-                    LineRenderer line = NewLine();
-                    line.enabled = active;
-                    lines.Add(line);
-                }
+                float y = 1f - 2f * (k + 0.5f) / count;
+                float radius = Mathf.Sqrt(Mathf.Max(0f, 1f - y * y));
+                float angle = goldenAngle * k;
+                offsets.Add(start_radius * new Vector3(radius * Mathf.Cos(angle), y, radius * Mathf.Sin(angle)));
+                sourceIdx.Add(c);
+                LineRenderer line = NewLine();
+                line.enabled = active;
+                lines.Add(line);
             }
         }
         Rebuild();
@@ -162,6 +162,18 @@ public class Field_Lines : MonoBehaviour
         lines.Clear();
         sourceIdx.Clear();
         offsets.Clear();
+    }
+
+    public void AddCharge(Transform point, float value)
+    {
+        int n = charge_point == null ? 0 : charge_point.Length;
+        Array.Resize(ref charge_point, n + 1);
+        Array.Resize(ref charge_value, n + 1);
+        charge_point[n] = point;
+        charge_value[n] = value;
+
+        ClearLines();   // lines.Count = 0 → Update zavolá CreateLine() místo Rebuild()
+        dirty = true;
     }
 
 }
