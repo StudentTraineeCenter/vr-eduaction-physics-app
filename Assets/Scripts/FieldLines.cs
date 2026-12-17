@@ -42,6 +42,11 @@ public class Field_Lines : MonoBehaviour
         last_pos = charge_point == null
             ? Array.Empty<Vector3>()
             : new Vector3[charge_point.Length];
+
+        if (charge_point == null) return;
+        for (int i = 0; i < charge_point.Length; i++)
+            if (charge_point[i] != null)
+                AttachChargeSelection(charge_point[i]);
     }
 
     public void SetFieldVisible(bool on)
@@ -172,7 +177,79 @@ public class Field_Lines : MonoBehaviour
         charge_point[n] = point;
         charge_value[n] = value;
 
+        AttachChargeSelection(point);
         ClearLines();   // lines.Count = 0 → Update zavolá CreateLine() místo Rebuild()
+        dirty = true;
+    }
+
+    void AttachChargeSelection(Transform point)
+    {
+        ChargeSelection selection = point.GetComponent<ChargeSelection>();
+        if (selection == null)
+            selection = point.gameObject.AddComponent<ChargeSelection>();
+        selection.Initialize(this);
+    }
+
+    public bool TryGetChargeValue(Transform point, out float value)
+    {
+        if (charge_point == null || charge_value == null)
+        {
+            value = 0f;
+            return false;
+        }
+
+        for (int i = 0; i < charge_point.Length; i++)
+        {
+            if (i < charge_value.Length && charge_point[i] == point)
+            {
+                value = charge_value[i];
+                return true;
+            }
+        }
+
+        value = 0f;
+        return false;
+    }
+
+    public void SetChargeMagnitude(Transform point, float magnitude)
+    {
+        if (charge_point == null || charge_value == null) return;
+
+        for (int i = 0; i < charge_point.Length; i++)
+        {
+            if (i >= charge_value.Length || charge_point[i] != point) continue;
+
+            charge_value[i] = Mathf.Sign(charge_value[i]) * magnitude;
+            dirty = true;
+            return;
+        }
+    }
+
+    public bool RemoveCharge(Transform point)
+    {
+        if (charge_point == null || charge_value == null) return false;
+
+        int index = Array.IndexOf(charge_point, point);
+        if (index < 0) return false;
+
+        int newLength = charge_point.Length - 1;
+        for (int i = index; i < newLength; i++)
+        {
+            charge_point[i] = charge_point[i + 1];
+            charge_value[i] = charge_value[i + 1];
+        }
+
+        Array.Resize(ref charge_point, newLength);
+        Array.Resize(ref charge_value, newLength);
+        last_pos = new Vector3[newLength];
+        ClearLines();
+        dirty = true;
+        return true;
+    }
+
+    public void RefreshLines()
+    {
+        ClearLines();
         dirty = true;
     }
 

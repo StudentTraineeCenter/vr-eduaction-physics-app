@@ -6,7 +6,8 @@ public class CableElectricField : MonoBehaviour
 
     [Header("Cable")]
     public CableGuide cable;
-    [Tooltip("Current in A. Positive flows from the first attachment point to the last.")]
+    [Min(0f)]
+    [Tooltip("Current in A. Flows from the first attachment point to the last.")]
     public float current = 10f;
 
     [Header("Fielcurrent_vectorines")]
@@ -38,11 +39,32 @@ public class CableElectricField : MonoBehaviour
     bool done;
     float prev_current;
 
+    void OnValidate()
+    {
+        current = Mathf.Max(0f, current);
+    }
+
     void Awake()
     {
+        current = Mathf.Max(0f, current);
+
         if (cable == null)
         {
             Debug.LogWarning("Magnetické Field: chybí odkaz na vodič.");
+            enabled = false;
+            return;
+        }
+
+        if (material == null)
+        {
+            LineRenderer cableLine = cable.GetComponent<LineRenderer>();
+            if (cableLine != null)
+                material = cableLine.sharedMaterial;
+        }
+
+        if (material == null)
+        {
+            Debug.LogError("CableElectricField: chybí materiál pro vykreslení siločar.", this);
             enabled = false;
             return;
         }
@@ -70,8 +92,15 @@ public class CableElectricField : MonoBehaviour
         prev_current = current;
     }
 
+    void Start()
+    {
+        RecomputeSources();
+    }
+
     void Update()
     {
+        current = Mathf.Max(0f, current);
+
         // změna currentu (např. posuvníkem) mění barvu čar, tvar ne
         if (done && !Mathf.Approximately(current, prev_current))
         {
@@ -225,8 +254,9 @@ public class CableElectricField : MonoBehaviour
     void NakresliCaru(LineRenderer lr, Vector3 start)
     {
         int n = Trace(start);
-        lr.positionCount = n;     // musí být před SetPositions
-        lr.SetPositions(buf);     // points za positionCount se ignorují
+        lr.positionCount = n;
+        for (int i = 0; i < n; i++)
+            lr.SetPosition(i, buf[i]);
 
         float Bref = 2f * MU0_OVER_4PI * Mathf.Abs(current) / reference_distance;
         float t = Bref > 0f ? Mathf.Clamp01(Field(start).magnitude / Bref) : 0f;
@@ -290,5 +320,15 @@ public class CableElectricField : MonoBehaviour
 
         bool uzavrena = (buf[n - 1] - buf[0]).sqrMagnitude < 1e-8f;
         Debug.Log($"{integrator}: {n} bodů, uzavřena: {uzavrena}, poloměr {rMin:F4} až {rMax:F4} m");
+    }
+
+    public void PlusCurrent () 
+    {
+        current ++;   
+    }
+
+    public void MinusCurrent()
+    {
+        current --;
     }
 }
