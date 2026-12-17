@@ -4094,6 +4094,7 @@ GameObject:
   - component: {fileID: 487756404}
   - component: {fileID: 487756406}
   - component: {fileID: 487756405}
+  - component: {fileID: 487756407}
   m_Layer: 0
   m_Name: Cable
   m_TagString: Untagged
@@ -4133,7 +4134,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CableGuide
   control_points:
   - {fileID: 646694777}
-  - {fileID: 783760004}
   - {fileID: 993573955}
   segment_divisions: 8
   change_threshold: 0.002
@@ -4265,6 +4265,27 @@ LineRenderer:
   m_UseWorldSpace: 1
   m_Loop: 0
   m_ApplyActiveColorSpace: 1
+--- !u!114 &487756407
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 487756403}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6431c6fa352770b42ab71a01d2a56e05, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CableElectricField
+  cable: {fileID: 487756405}
+  current: 10
+  count: 3
+  radii:
+  - 0.1
+  - 0.2
+  - 0.3
+  integrator: 1
+  max_steps: 300
 --- !u!1 &524742257
 GameObject:
   m_ObjectHideFlags: 0
@@ -6379,7 +6400,6 @@ GameObject:
   - component: {fileID: 783760005}
   - component: {fileID: 783760009}
   - component: {fileID: 783760008}
-  - component: {fileID: 783760010}
   m_Layer: 0
   m_Name: Mid point
   m_TagString: Untagged
@@ -6637,27 +6657,6 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!114 &783760010
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 783760003}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6431c6fa352770b42ab71a01d2a56e05, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ElectricField
-  cable: {fileID: 487756405}
-  current: 10
-  count: 3
-  radii:
-  - 0.1
-  - 0.2
-  - 0.3
-  integrator: 1
-  max_steps: 300
 --- !u!1 &801270604 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -3372522033569347474, guid: 9c2711d769560aa488e4ae8634c25848, type: 3}
@@ -9372,7 +9371,7 @@ MonoBehaviour:
   - heading: "Elektick\xFD n\xE1boj Q"
     body: "Jednotkou elektrick\xE9ho n\xE1boje Q je Coulomb C. \n1 C = A*s\n\n"
   - heading: "Coulomb\u016Fv z\xE1kon"
-    body: "Dva bodov\xE9 n\xE1boje (nekone\u010Dn\u011B mal\xFD elektrick\xFD n\xE1boj) jsou p\u0159itahov\xE1ny silou F_e=1/4\u03C0\u03B5\u22C5|Q_1\u22C5Q_2 |/r^2\n\nTato s\xEDla je v tomto simul\xE1toru z praktick\xFDch d\u016Fvod\u016F zanedb\xE1na. "
+    body: "Dva bodov\xE9 n\xE1boje (nekone\u010Dn\u011B mal\xFD elektrick\xFD n\xE1boj) na sebe p\u016Fsob\xED silou F_e =\n\n[[fraction]]\n|Q<sub>1</sub> \xB7 Q<sub>2</sub>|\n---\n4\xB7\u03C0\u03B5<sub>0</sub>\u03B5<sub>r</sub>r<sup>2</sup>\n[[/fraction]]\n\nTato s\xEDla je v tomto simul\xE1toru z praktick\xFDch d\u016Fvod\u016F zanedb\xE1na. "
   heading: {fileID: 1384285182}
   body: {fileID: 1749607022}
   btn_back: {fileID: 1818940237}
@@ -11622,7 +11621,7 @@ MonoBehaviour:
   - heading: "Elektick\xFD n\xE1boj Q"
     body: "Jednotkou elektrick\xE9ho n\xE1boje Q je Coulomb C. \n1 C = A*s\n\n"
   - heading: "Coulomb\u016Fv z\xE1kon"
-    body: "Dva bodov\xE9 n\xE1boje (nekone\u010Dn\u011B mal\xFD elektrick\xFD n\xE1boj) jsou p\u0159itahov\xE1ny silou F_e=1/4\u03C0\u03B5\u22C5|Q_1\u22C5Q_2 |/r^2\n\nTato s\xEDla je v tomto simul\xE1toru z praktick\xFDch d\u016Fvod\u016F zanedb\xE1na. "
+    body: "Dva bodov\xE9 n\xE1boje (nekone\u010Dn\u011B mal\xFD elektrick\xFD n\xE1boj) na sebe p\u016Fsob\xED silou F_e =\n\n[[fraction]]\n|Q<sub>1</sub> \xB7 Q<sub>2</sub>|\n---\n4\xB7\u03C0\u03B5<sub>0</sub>\u03B5<sub>r</sub>r<sup>2</sup>\n[[/fraction]]\n\nTato s\xEDla je v tomto simul\xE1toru z praktick\xFDch d\u016Fvod\u016F zanedb\xE1na. "
   heading: {fileID: 9746493}
   body: {fileID: 612072024}
   btn_back: {fileID: 553695608}
@@ -12981,9 +12980,11 @@ MonoBehaviour:
   - heading: Elektrostatika
     body: "V\xEDtej v prvn\xED kapitole zab\xFDvaj\xEDc\xED se elektromagnetismem. Zde se pod\xEDv\xE1me jak vypad\xE1 elektrick\xFD n\xE1boj a jak se kolem n\u011Bj zobrazuje elektromagnetick\xE9 pole.\n\nElektrick\xFD n\xE1bo je zde zn\xE1zorn\u011Bn \u010Dervenou kuli\u010Dkou (pro +) a modrou (pro -). Magnetick\xE9 pole se zde zn\xE1zor\u0148uje silo\u010D\xE1rami."
   - heading: "Elektick\xFD n\xE1boj Q"
-    body: "Jednotkou elektrick\xE9ho n\xE1boje Q je Coulomb C. \n1 C = A*s\n\n"
+    body: "Elektrick\xFD n\xE1boj vyjad\u0159uje stav nabit\xFDch t\u011Bles. \nN\xE1boj m\u016F\u017Ee b\xFDt kladn\xFD nebo z\xE1porn\xFD. Souhlasn\xE9 n\xE1boje se odpuzuj\xED, nesouhlasn\xE9 p\u0159itahuj\xED. \nN\xE1boj nelze vytvo\u0159it ani zni\u010Dit, jen p\u0159em\xEDstit. \nJednotkou elektrick\xE9ho n\xE1boje Q je coulomb (C);\n\t 1 C = 1 A \xB7 s.\n"
+  - heading: "Element\xE1rn\xED n\xE1boj"
+    body: "Nejmen\u0161\xED voln\u011B se vyskytuj\xEDc\xED n\xE1boj je element\xE1rn\xED n\xE1boj e = 1,602 \xB7 10<sup>-19</sup> C "
   - heading: "Coulomb\u016Fv z\xE1kon"
-    body: "Dva bodov\xE9 n\xE1boje (nekone\u010Dn\u011B mal\xFD elektrick\xFD n\xE1boj) jsou p\u0159itahov\xE1ny silou F_e=1/4\u03C0\u03B5\u22C5|Q_1\u22C5Q_2 |/r^2\n\nTato s\xEDla je v tomto simul\xE1toru z praktick\xFDch d\u016Fvod\u016F zanedb\xE1na. "
+    body: "Síla mezi dvěma bodovými náboji se vypočítá podle Coulombova zákona: F =\n\n[[fraction]]\nk \xB7 |Q<sub>1</sub> \xB7 Q<sub>2</sub>|\n---\nr<sup>2</sup>\n[[/fraction]]\n\nVe vakuu a p\u0159ibli\u017En\u011B také ve vzduchu je k \u2248 9 \xB7 10<sup>9</sup> N\xB7m<sup>2</sup>\xB7C<sup>\u22122</sup>. Obecn\u011B z\xE1vis\xED konstanta k na prost\u0159ed\xED: k =\n\n[[fraction]]\n1\n---\n4 \xB7 \u03C0 \xB7 \u03B5<sub>0</sub> \xB7 \u03B5<sub>r</sub>\n[[/fraction]]\n\nTato s\xEDla je v tomto simul\xE1toru z praktick\xFDch d\u016Fvod\u016F zanedb\xE1na. "
   heading: {fileID: 591910753}
   body: {fileID: 54087880}
   btn_back: {fileID: 1035185598}
@@ -16187,7 +16188,7 @@ MonoBehaviour:
   - heading: "Elektick\xFD n\xE1boj Q"
     body: "Jednotkou elektrick\xE9ho n\xE1boje Q je Coulomb C. \n1 C = A*s\n\n"
   - heading: "Coulomb\u016Fv z\xE1kon"
-    body: "Dva bodov\xE9 n\xE1boje (nekone\u010Dn\u011B mal\xFD elektrick\xFD n\xE1boj) jsou p\u0159itahov\xE1ny silou F_e=1/4\u03C0\u03B5\u22C5|Q_1\u22C5Q_2 |/r^2\n\nTato s\xEDla je v tomto simul\xE1toru z praktick\xFDch d\u016Fvod\u016F zanedb\xE1na. "
+    body: "Dva bodov\xE9 n\xE1boje (nekone\u010Dn\u011B mal\xFD elektrick\xFD n\xE1boj) na sebe p\u016Fsob\xED silou F_e =\n\n[[fraction]]\n|Q<sub>1</sub> \xB7 Q<sub>2</sub>|\n---\n4\xB7\u03C0\u03B5<sub>0</sub>\u03B5<sub>r</sub>r<sup>2</sup>\n[[/fraction]]\n\nTato s\xEDla je v tomto simul\xE1toru z praktick\xFDch d\u016Fvod\u016F zanedb\xE1na. "
   heading: {fileID: 2022509101}
   body: {fileID: 1006589286}
   btn_back: {fileID: 133732673}

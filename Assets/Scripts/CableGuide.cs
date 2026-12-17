@@ -2,6 +2,7 @@
 using System;
 using UnityEngine;
 
+[ExecuteAlways]
 [RequireComponent(typeof(LineRenderer))]
 public class CableGuide : MonoBehaviour
 {
