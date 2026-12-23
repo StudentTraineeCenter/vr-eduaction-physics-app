@@ -25,6 +25,7 @@ public class CableGuide : MonoBehaviour
     Vector3[] current_positions;
     Vector3[] previous_positions;
     bool first_update = true;
+    bool configuration_warning_logged;
 
     void Awake()
     {
@@ -55,6 +56,8 @@ public class CableGuide : MonoBehaviour
 
     void LateUpdate()
     {
+        if (!EnsureBuffers()) return;
+
         float squared_threshold = change_threshold * change_threshold;
         bool has_changed = first_update;
 
@@ -71,6 +74,49 @@ public class CableGuide : MonoBehaviour
         first_update = false;
         RecalculatePoints();
         OnShapeChanged?.Invoke();
+    }
+
+    bool EnsureBuffers()
+    {
+        if (control_points == null || control_points.Length < 2)
+        {
+            LogInvalidConfiguration("CableGuide requires at least two control points.");
+            return false;
+        }
+
+        for (int point_index = 0; point_index < control_points.Length; point_index++)
+        {
+            if (control_points[point_index] == null)
+            {
+                LogInvalidConfiguration("CableGuide control point " + point_index + " is not assigned.");
+                return false;
+            }
+        }
+
+        configuration_warning_logged = false;
+        int expected_point_count = segment_count + 1;
+        if (current_positions != null &&
+            current_positions.Length == control_points.Length &&
+            previous_positions != null &&
+            previous_positions.Length == control_points.Length &&
+            Points != null &&
+            Points.Length == expected_point_count)
+            return true;
+
+        current_positions = new Vector3[control_points.Length];
+        previous_positions = new Vector3[control_points.Length];
+        Points = new Vector3[expected_point_count];
+        line_renderer.positionCount = expected_point_count;
+        first_update = true;
+        return true;
+    }
+
+    void LogInvalidConfiguration(string message)
+    {
+        if (configuration_warning_logged) return;
+
+        Debug.LogWarning(message, this);
+        configuration_warning_logged = true;
     }
 
     void RecalculatePoints()
