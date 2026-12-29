@@ -3,8 +3,10 @@ using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
+// Simuluje pohyblivé tlačítko, které sleduje VR interaktor a po uvolnění se vrací do původní pozice.
 public class ButtonScript : MonoBehaviour
 {
+    // Vizualizovaná část tlačítka se posunuje pouze ve směru této místní osy.
     public Transform visual_target;
     public Vector3 local_axis;
     public float reset_speed = 5;

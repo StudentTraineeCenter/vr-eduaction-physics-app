@@ -3,6 +3,7 @@ using UnityEngine.UI;
 using TMPro;
 using System.Text.RegularExpressions;
 
+// Řídí stránkované informační panely, jejich navigaci a společný vzhled nadpisů a tlačítek.
 public class Menu : MonoBehaviour
 {
     [System.Serializable]
@@ -80,7 +81,6 @@ public class Menu : MonoBehaviour
         }
     }
 
-    // Update is called once per frame
     void Next()
     {
         if (i >= pages.Length-1)

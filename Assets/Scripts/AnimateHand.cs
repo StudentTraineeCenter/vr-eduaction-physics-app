@@ -1,19 +1,15 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+// Synchronizuje pozici prstů animovaného modelu ruky s hodnotami triggeru a gripu ovladače.
 public class AnimateHand : MonoBehaviour
 {
+    // Vstupy XR ovladače: trigger ovládá ohýbání ukazováku, grip ostatní prsty.
     public InputActionProperty trigger_value;
     public InputActionProperty grip_value;
 
-    public Animator hand_animator; 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    public Animator hand_animator;
 
-    // Update is called once per frame
     void Update()
     {
         float trigger = trigger_value.action.ReadValue<float>();

@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.XR.Interaction.Toolkit.UI;
 
+// Dynamicky vytváří plovoucí ovládací panel pro úpravu vybraného elektrického náboje.
 public class ChargeSelectionPanel : MonoBehaviour
 {
     const float MinMagnitude = 0.1f;

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 
+// Generuje a průběžně aktualizuje LineRenderer siločary, šipky směru a vazbu nábojů na UI.
 public class Field_Lines : MonoBehaviour
 {
     [Header("Charges")]
@@ -143,6 +144,7 @@ public class Field_Lines : MonoBehaviour
 
     public void Rebuild()
     {
+        // Každá siločára se sleduje od kladného náboje a zastaví u záporného nebo slabého pole.
         bool baseLoop = loop && (field == null || field.loop);
 
         for (int i = 0; i < lines.Count; i++)

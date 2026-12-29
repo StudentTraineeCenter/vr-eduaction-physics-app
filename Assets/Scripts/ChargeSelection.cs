@@ -4,6 +4,7 @@ using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
+// Reaguje na VR kurzor nad nábojem a otevírá panel pro změnu jeho velikosti nebo odstranění.
 public class ChargeSelection : MonoBehaviour
 {
     const float MinMagnitude = 0.1f;

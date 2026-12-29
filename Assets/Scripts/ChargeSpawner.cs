@@ -1,5 +1,6 @@
 using UnityEngine;
 
+// Vytváří kladné nebo záporné náboje na předem určeném místě a předává je systému siločar.
 public class Charge_Spawner : MonoBehaviour
 {
     public Field_Lines field_lines;
@@ -15,6 +16,7 @@ public class Charge_Spawner : MonoBehaviour
 
     void Spawn(GameObject prefab, float value)
     {
+        // Zabrání překročení počtu nábojů a náhodnou odchylkou oddělí nové náboje od sebe.
         if (field_lines.charge_point != null && field_lines.charge_point.Length >= max_charges)
         {
             Debug.Log("Maximální počet nábojů.");

@@ -1,5 +1,6 @@
 using UnityEngine;
 
+// Vypočítává magnetické indukční čáry kolem zakřiveného vodiče proudem pomocí integrálu Biot-Savart.
 public class CableElectricField : MonoBehaviour
 {
     public enum Integrator {Euler, RK4}
@@ -10,8 +11,8 @@ public class CableElectricField : MonoBehaviour
     [Tooltip("Current in A. Flows from the first attachment point to the last.")]
     public float current = 10f;
 
-    [Header("Fielcurrent_vectorines")]
-    [Range(1, 6)] public int count = 3;
+    [Header("Field lines")]
+    [Range(1, 8)] public int count = 3;
     public float[] radii = {0.1f, 0.2f, 0.3f};
 
     [Header("Integration")]

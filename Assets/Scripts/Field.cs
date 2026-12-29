@@ -2,6 +2,7 @@ using JetBrains.Annotations;
 using Unity.Burst.CompilerServices;
 using UnityEngine;
 
+// Výpočty elektrického pole bodových nábojů a sledování siločar ve 3D prostoru.
 public class Field : MonoBehaviour
 {
     public bool loop;
@@ -9,6 +10,7 @@ public class Field : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public static Vector3 OfOne(Vector3 p, Vector3 charge_pos, float q) 
     {
+        // Pole bodového náboje; blízko náboje se počítání vyhne singularitě.
         Vector3 r = p - charge_pos;
         float d = r.magnitude;
         if (d < 1e-4f) return Vector3.zero;

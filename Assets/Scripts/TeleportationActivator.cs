@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
+// Aktivuje teleportovací paprsek pouze po dobu držení přiřazeného ovládacího tlačítka.
 public class TeleportationActivator : MonoBehaviour
 {
     public XRRayInteractor teleport_interacor;

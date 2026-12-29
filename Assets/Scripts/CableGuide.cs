@@ -2,6 +2,7 @@
 using System;
 using UnityEngine;
 
+// Vytváří hladkou Catmull-Rom křivku kabelu mezi kontrolními body a omezuje jeho délku i přerovnání.
 [ExecuteAlways]
 [RequireComponent(typeof(LineRenderer))]
 public class CableGuide : MonoBehaviour
