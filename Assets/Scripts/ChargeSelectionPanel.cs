@@ -68,7 +68,8 @@ public class ChargeSelectionPanel : MonoBehaviour
         root.sizeDelta = new Vector2(520f, 310f);
         transform.localScale = Vector3.one * 0.0012f;
 
-        CreateText(root, "Title", "Upravit hodnotu náboje", 32f, new Vector2(0f, 112f), new Vector2(460f, 48f), Color.white);
+        CreateText(root, "Title", "Upravit hodnotu náboje", 34f, new Vector2(0f, 112f), new Vector2(460f, 48f),
+            new Color(0.45f, 0.82f, 1f, 1f));
         magnitudeText = CreateText(root, "Magnitude", "", 25f, new Vector2(0f, 55f), new Vector2(460f, 42f), new Color(0.72f, 0.86f, 1f, 1f));
 
         magnitudeSlider = CreateSlider(root);
@@ -159,6 +160,7 @@ public class ChargeSelectionPanel : MonoBehaviour
         TMP_Text text = textObject.GetComponent<TMP_Text>();
         text.text = value;
         text.fontSize = fontSize;
+        text.fontStyle = name == "Title" || name == "Magnitude" ? FontStyles.Bold : FontStyles.Normal;
         text.color = color;
         text.alignment = TextAlignmentOptions.Center;
         text.raycastTarget = false;

@@ -15,6 +15,7 @@ public class Field_Lines : MonoBehaviour
     public Color end_line_color = Color.blue;
     public float line_width = 0.015f;
     public bool loop;
+    public GameObject arrow_prefab;
 
     [Header("Forcelines Settings")]
     public int lines_per_charge = 8;
@@ -24,6 +25,7 @@ public class Field_Lines : MonoBehaviour
     public float stop_distance = 0.1f;
     public int layers = 4;
 
+    readonly List<Transform> arrows = new List<Transform>();
     readonly List<LineRenderer> lines = new List<LineRenderer>();
     readonly List<int> sourceIdx = new List<int>();
     readonly List<Vector3> offsets = new List<Vector3>();
@@ -116,6 +118,7 @@ public class Field_Lines : MonoBehaviour
                 LineRenderer line = NewLine();
                 line.enabled = active;
                 lines.Add(line);
+                arrows.Add(Instantiate(arrow_prefab, transform).transform);
             }
         }
         Rebuild();
@@ -153,6 +156,12 @@ public class Field_Lines : MonoBehaviour
             for (int point = 0; point < n; point++)
                 lines[i].SetPosition(point, buffer[point]);
             lines[i].loop = baseLoop && !stoppedByWeakField;
+            arrows[i].gameObject.SetActive(active && n > 1);
+            if (n > 1)
+            {
+                int m = Mathf.Min(6, n - 2);
+                arrows[i].SetPositionAndRotation(buffer[m], Quaternion.LookRotation(buffer[m + 1] - buffer[m]));
+            }
         }
     }
 

@@ -6,7 +6,7 @@ using UnityEngine;
 [RequireComponent(typeof(LineRenderer))]
 public class CableGuide : MonoBehaviour
 {
-    [Header("Control points (ordered along the cable; current flows from first to last)")]
+    [Header("Control points (adjacent points cannot exceed their initial spacing)")]
     public Transform[] control_points;
 
     [Header("Curve resolution (change only before play)")]
@@ -14,6 +14,11 @@ public class CableGuide : MonoBehaviour
 
     [Header("Change detection")]
     public float change_threshold = 0.002f;
+
+    [Header("Length constraint")]
+    [Min(0f)]
+    [Tooltip("Cable length in world units. Set to 0 to use the cable's length at startup.")]
+    public float target_length;
 
     public event Action OnShapeChanged;
     public Vector3[] Points { get; private set; }
@@ -24,8 +29,19 @@ public class CableGuide : MonoBehaviour
     LineRenderer line_renderer;
     Vector3[] current_positions;
     Vector3[] previous_positions;
+    bool[] moved_control_points;
+    float[] max_control_point_distances;
+    Vector3[] length_offsets;
+    Vector3[] candidate_points;
+    Transform start_anchor_transform;
+    Transform end_anchor_transform;
+    Vector3 start_anchor_position;
+    Vector3 end_anchor_position;
+    float previous_target_length;
     bool first_update = true;
     bool configuration_warning_logged;
+    bool anchors_initialized;
+    bool length_warning_logged;
 
     void Awake()
     {
@@ -44,6 +60,7 @@ public class CableGuide : MonoBehaviour
                 enabled = false;
                 return;
             }
+
         }
 
         line_renderer = GetComponent<LineRenderer>();
@@ -52,6 +69,22 @@ public class CableGuide : MonoBehaviour
         line_renderer.positionCount = Points.Length;
         current_positions = new Vector3[control_points.Length];
         previous_positions = new Vector3[control_points.Length];
+        moved_control_points = new bool[control_points.Length];
+        max_control_point_distances = new float[control_points.Length - 1];
+        length_offsets = new Vector3[control_points.Length];
+        candidate_points = new Vector3[Points.Length];
+        for (int i = 0; i < control_points.Length; i++)
+            current_positions[i] = control_points[i].position;
+        CaptureControlPointDistances();
+        if (target_length <= 0f)
+            target_length = MeasureSplineLength(current_positions);
+        CaptureAnchors();
+        previous_target_length = target_length;
+    }
+
+    void OnValidate()
+    {
+        target_length = Mathf.Max(0f, target_length);
     }
 
     void LateUpdate()
@@ -64,15 +97,26 @@ public class CableGuide : MonoBehaviour
         for (int point_index = 0; point_index < current_positions.Length; point_index++)
         {
             current_positions[point_index] = control_points[point_index].position;
-            if ((current_positions[point_index] - previous_positions[point_index]).sqrMagnitude > squared_threshold)
+            moved_control_points[point_index] =
+                (current_positions[point_index] - previous_positions[point_index]).sqrMagnitude > squared_threshold;
+            if (moved_control_points[point_index])
                 has_changed = true;
+        }
+
+        if (ConstrainControlPointDistances())
+            has_changed = true;
+
+        if (!Mathf.Approximately(target_length, previous_target_length))
+        {
+            previous_target_length = target_length;
+            has_changed = true;
         }
 
         if (!has_changed) return;
 
-        Array.Copy(current_positions, previous_positions, current_positions.Length);
         first_update = false;
         RecalculatePoints();
+        Array.Copy(current_positions, previous_positions, current_positions.Length);
         OnShapeChanged?.Invoke();
     }
 
@@ -91,6 +135,7 @@ public class CableGuide : MonoBehaviour
                 LogInvalidConfiguration("CableGuide control point " + point_index + " is not assigned.");
                 return false;
             }
+
         }
 
         configuration_warning_logged = false;
@@ -99,16 +144,98 @@ public class CableGuide : MonoBehaviour
             current_positions.Length == control_points.Length &&
             previous_positions != null &&
             previous_positions.Length == control_points.Length &&
+            moved_control_points != null &&
+            moved_control_points.Length == control_points.Length &&
+            max_control_point_distances != null &&
+            max_control_point_distances.Length == control_points.Length - 1 &&
+            length_offsets != null &&
+            length_offsets.Length == control_points.Length &&
+            candidate_points != null &&
+            candidate_points.Length == expected_point_count &&
             Points != null &&
             Points.Length == expected_point_count)
+        {
+            if (start_anchor_transform != control_points[0] ||
+                end_anchor_transform != control_points[control_points.Length - 1])
+                CaptureAnchors();
             return true;
+        }
 
         current_positions = new Vector3[control_points.Length];
         previous_positions = new Vector3[control_points.Length];
+        moved_control_points = new bool[control_points.Length];
+        max_control_point_distances = new float[control_points.Length - 1];
+        length_offsets = new Vector3[control_points.Length];
         Points = new Vector3[expected_point_count];
+        candidate_points = new Vector3[expected_point_count];
         line_renderer.positionCount = expected_point_count;
         first_update = true;
+        CaptureControlPointDistances();
+        CaptureAnchors();
         return true;
+    }
+
+    void CaptureControlPointDistances()
+    {
+        for (int i = 0; i < max_control_point_distances.Length; i++)
+            max_control_point_distances[i] = Vector3.Distance(control_points[i].position, control_points[i + 1].position);
+    }
+
+    bool ConstrainControlPointDistances()
+    {
+        bool changed = false;
+        int iteration_count = current_positions.Length * 4;
+
+        for (int iteration = 0; iteration < iteration_count; iteration++)
+        {
+            bool correctedThisIteration = false;
+
+            for (int i = 0; i < max_control_point_distances.Length; i++)
+            {
+                Vector3 delta = current_positions[i + 1] - current_positions[i];
+                float distance = delta.magnitude;
+                float maxDistance = max_control_point_distances[i];
+                if (distance <= maxDistance + 0.0001f || distance <= 0.0001f)
+                    continue;
+
+                float correctionFactor = (distance - maxDistance) / distance;
+                bool leftMoved = moved_control_points[i];
+                bool rightMoved = moved_control_points[i + 1];
+                if (leftMoved && !rightMoved)
+                {
+                    current_positions[i] += delta * correctionFactor;
+                }
+                else if (rightMoved && !leftMoved)
+                {
+                    current_positions[i + 1] -= delta * correctionFactor;
+                }
+                else
+                {
+                    Vector3 correction = delta * (correctionFactor * 0.5f);
+                    current_positions[i] += correction;
+                    current_positions[i + 1] -= correction;
+                }
+                correctedThisIteration = true;
+                changed = true;
+            }
+
+            if (!correctedThisIteration)
+                break;
+        }
+
+        if (!changed)
+            return false;
+
+        return true;
+    }
+
+    void CaptureAnchors()
+    {
+        start_anchor_transform = control_points[0];
+        end_anchor_transform = control_points[control_points.Length - 1];
+        start_anchor_position = start_anchor_transform.position;
+        end_anchor_position = end_anchor_transform.position;
+        anchors_initialized = true;
     }
 
     void LogInvalidConfiguration(string message)
@@ -121,20 +248,169 @@ public class CableGuide : MonoBehaviour
 
     void RecalculatePoints()
     {
-        int point_count = current_positions.Length;
-        int point_index = 0;
-        for (int section_index = 0; section_index < point_count - 1; section_index++)
+        if (!anchors_initialized)
+            CaptureAnchors();
+
+        int control_point_count = current_positions.Length;
+        start_anchor_position = current_positions[0];
+        end_anchor_position = current_positions[control_point_count - 1];
+        Vector3 anchor_delta = end_anchor_position - start_anchor_position;
+        float anchor_distance = anchor_delta.magnitude;
+        float constrained_length = Mathf.Max(target_length, anchor_distance);
+
+        bool targetTooShort = target_length < anchor_distance;
+        if (targetTooShort && !length_warning_logged)
         {
-            // Repeat endpoint positions so the curve starts and ends at the first and last control points.
-            Vector3 previous_point = current_positions[Mathf.Max(section_index - 1, 0)];
-            Vector3 start_point = current_positions[section_index];
-            Vector3 end_point = current_positions[section_index + 1];
-            Vector3 next_point = current_positions[Mathf.Min(section_index + 2, point_count - 1)];
+            Debug.LogError("CableGuide target_length cannot be shorter than the current distance between its endpoints.", this);
+            length_warning_logged = true;
+        }
+
+        Vector3 axis = anchor_distance > 0.0001f ? anchor_delta / anchor_distance : Vector3.zero;
+        bool hasPerpendicularOffset = false;
+        for (int i = 0; i < control_point_count; i++)
+        {
+            float t = i / (float)(control_point_count - 1);
+            Vector3 baseline = Vector3.Lerp(start_anchor_position, end_anchor_position, t);
+            length_offsets[i] = current_positions[i] - baseline;
+            if (i > 0 && i < control_point_count - 1 &&
+                Vector3.ProjectOnPlane(length_offsets[i], axis).sqrMagnitude > 0.000001f)
+                hasPerpendicularOffset = true;
+        }
+
+        if (!hasPerpendicularOffset && constrained_length > anchor_distance + 0.0001f && control_point_count > 2)
+            AddFallbackSag(axis, constrained_length);
+
+        float baseLength = BuildSpline(0f, candidate_points);
+        float low = 0f;
+        float high = 1f;
+        float highLength = BuildSpline(high, candidate_points);
+        bool targetReached = constrained_length <= baseLength + 0.0001f;
+        if (targetReached)
+            high = 0f;
+
+        if (!targetReached && highLength < constrained_length)
+        {
+            low = high;
+            for (int i = 0; i < 24 && highLength < constrained_length; i++)
+            {
+                high *= 2f;
+                highLength = BuildSpline(high, candidate_points);
+                if (highLength < constrained_length)
+                    low = high;
+            }
+        }
+
+        if (!targetReached && highLength >= constrained_length)
+        {
+            targetReached = true;
+            for (int i = 0; i < 24; i++)
+            {
+                float scale = (low + high) * 0.5f;
+                if (BuildSpline(scale, candidate_points) < constrained_length)
+                    low = scale;
+                else
+                    high = scale;
+            }
+        }
+        else if (!targetReached)
+        {
+            if (!targetTooShort && !length_warning_logged)
+            {
+                Debug.LogError("CableGuide cannot reach target_length with the current endpoint spacing and control points.", this);
+                length_warning_logged = true;
+            }
+            high = low;
+        }
+
+        if (targetReached && !targetTooShort)
+            length_warning_logged = false;
+
+        ApplyConstrainedControlPoints(high);
+        BuildSpline(high, Points);
+        line_renderer.SetPositions(Points);
+    }
+
+    void ApplyConstrainedControlPoints(float offsetScale)
+    {
+        for (int i = 1; i < current_positions.Length - 1; i++)
+        {
+            Vector3 position = GetConstrainedControlPoint(i, offsetScale);
+            current_positions[i] = position;
+        }
+    }
+
+    void AddFallbackSag(Vector3 axis, float length)
+    {
+        Vector3 gravityDirection = Physics.gravity.sqrMagnitude > 0.000001f
+            ? Physics.gravity.normalized
+            : Vector3.down;
+        Vector3 sagDirection = Vector3.ProjectOnPlane(gravityDirection, axis);
+
+        if (sagDirection.sqrMagnitude < 0.000001f)
+        {
+            Vector3 reference = Mathf.Abs(Vector3.Dot(axis, Vector3.right)) < 0.9f
+                ? Vector3.right
+                : Vector3.forward;
+            sagDirection = Vector3.Cross(axis, reference);
+        }
+
+        sagDirection.Normalize();
+        float amplitude = Mathf.Max(length, 0.1f) * 0.5f;
+
+        for (int i = 1; i < length_offsets.Length - 1; i++)
+        {
+            float t = i / (float)(length_offsets.Length - 1);
+            length_offsets[i] += sagDirection * amplitude * Mathf.Sin(Mathf.PI * t);
+        }
+    }
+
+    float MeasureSplineLength(Vector3[] positions)
+    {
+        float length = 0f;
+        Vector3 previous = positions[0];
+
+        for (int section_index = 0; section_index < positions.Length - 1; section_index++)
+        {
+            Vector3 previous_point = positions[Mathf.Max(section_index - 1, 0)];
+            Vector3 start_point = positions[section_index];
+            Vector3 end_point = positions[section_index + 1];
+            Vector3 next_point = positions[Mathf.Min(section_index + 2, positions.Length - 1)];
+
+            for (int division_index = 1; division_index <= segment_divisions; division_index++)
+            {
+                float curve_factor = division_index / (float)segment_divisions;
+                Vector3 point = CatmullRom(
+                    previous_point,
+                    start_point,
+                    end_point,
+                    next_point,
+                    curve_factor);
+                length += Vector3.Distance(previous, point);
+                previous = point;
+            }
+        }
+
+        return length;
+    }
+
+    float BuildSpline(float offsetScale, Vector3[] destination)
+    {
+        int control_point_count = current_positions.Length;
+        int point_index = 0;
+
+        for (int section_index = 0; section_index < control_point_count - 1; section_index++)
+        {
+            Vector3 previous_point = GetConstrainedControlPoint(Mathf.Max(section_index - 1, 0), offsetScale);
+            Vector3 start_point = GetConstrainedControlPoint(section_index, offsetScale);
+            Vector3 end_point = GetConstrainedControlPoint(section_index + 1, offsetScale);
+            Vector3 next_point = GetConstrainedControlPoint(
+                Mathf.Min(section_index + 2, control_point_count - 1),
+                offsetScale);
 
             for (int division_index = 0; division_index < segment_divisions; division_index++)
             {
                 float curve_factor = division_index / (float)segment_divisions;
-                Points[point_index++] = CatmullRom(
+                destination[point_index++] = CatmullRom(
                     previous_point,
                     start_point,
                     end_point,
@@ -143,8 +419,25 @@ public class CableGuide : MonoBehaviour
             }
         }
 
-        Points[point_index] = current_positions[point_count - 1];
-        line_renderer.SetPositions(Points);
+        destination[point_index] = end_anchor_position;
+
+        float length = 0f;
+        for (int i = 1; i < destination.Length; i++)
+            length += Vector3.Distance(destination[i - 1], destination[i]);
+
+        return length;
+    }
+
+    Vector3 GetConstrainedControlPoint(int index, float offsetScale)
+    {
+        if (index == 0)
+            return start_anchor_position;
+        if (index == current_positions.Length - 1)
+            return end_anchor_position;
+
+        float t = index / (float)(current_positions.Length - 1);
+        Vector3 baseline = Vector3.Lerp(start_anchor_position, end_anchor_position, t);
+        return baseline + length_offsets[index] * offsetScale;
     }
 
     static Vector3 CatmullRom(
