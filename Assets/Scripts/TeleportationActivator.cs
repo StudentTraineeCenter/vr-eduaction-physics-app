@@ -1,12 +1,18 @@
+// Teleportace: teleportační paprsek je zapnutý, jen dokud uživatel drží přiřazený ovládací prvek.
+
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
-// Aktivuje teleportovací paprsek pouze po dobu držení přiřazeného ovládacího tlačítka.
 public class TeleportationActivator : MonoBehaviour
 {
+    // Paprsek používaný k teleportaci.
     public XRRayInteractor teleport_interacor;
+
+    // Akce, která paprsek zapíná (páčka dopředu).
     public InputActionProperty teleport_activator_action;
+
+    // Paprsek na začátku vypne a začne sledovat aktivaci.
     void Start()
     {
         teleport_interacor.gameObject.SetActive(false);
@@ -14,12 +20,13 @@ public class TeleportationActivator : MonoBehaviour
 
     }
 
+    // Aktivace: zobrazí paprsek.
     private void ActionPerformed(InputAction.CallbackContext context)
     {
         teleport_interacor.gameObject.SetActive(true);
     }
 
-    // Update is called once per frame
+    // Po puštění paprsek vypne.
     void Update()
     {
       if (teleport_activator_action.action.WasReleasedThisFrame())

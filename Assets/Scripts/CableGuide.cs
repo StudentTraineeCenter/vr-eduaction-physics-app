@@ -1,18 +1,24 @@
 // Derived from OptimizedRopesAndCables (c) 2024 Ali Rasheed, MIT. See the bundled LICENSE.
+// Tvar ohebného vodiče: proloží řídicími body (úchopy) hladkou křivku Catmull–Rom a vykreslí ji.
+// Hlídá, aby se sousední úchopy od sebe nevzdálily a aby měl kabel stálou délku.
+// Při změně tvaru to oznámí událostí OnShapeChanged (využívá ji CableElectricField).
+
 using System;
 using UnityEngine;
 
-// Vytváří hladkou Catmull-Rom křivku kabelu mezi kontrolními body a omezuje jeho délku i přerovnání.
 [ExecuteAlways]
 [RequireComponent(typeof(LineRenderer))]
 public class CableGuide : MonoBehaviour
 {
+    // Úchopy v pořadí od jednoho konce kabelu k druhému.
     [Header("Control points (adjacent points cannot exceed their initial spacing)")]
     public Transform[] control_points;
 
+    // Na kolik úseček se rozdělí část křivky mezi dvěma úchopy.
     [Header("Curve resolution (change only before play)")]
     [Range(2, 32)] public int segment_divisions = 8;
 
+    // Menší posun úchopu (m) se za změnu nepovažuje.
     [Header("Change detection")]
     public float change_threshold = 0.002f;
 
@@ -21,8 +27,13 @@ public class CableGuide : MonoBehaviour
     [Tooltip("Cable length in world units. Set to 0 to use the cable's length at startup.")]
     public float target_length;
 
+    // Vyvolá se po každém přepočtu tvaru.
     public event Action OnShapeChanged;
+
+    // Body výsledné křivky ve světových souřadnicích.
     public Vector3[] Points { get; private set; }
+
+    // Počet úseček křivky.
     public int segment_count => control_points == null
         ? 0
         : Mathf.Max(0, (control_points.Length - 1) * segment_divisions);
@@ -31,7 +42,11 @@ public class CableGuide : MonoBehaviour
     Vector3[] current_positions;
     Vector3[] previous_positions;
     bool[] moved_control_points;
+
+    // Největší dovolené vzdálenosti sousedních úchopů (podle rozložení na začátku).
     float[] max_control_point_distances;
+
+    // Vyhnutí jednotlivých úchopů od přímky mezi konci; jeho zvětšováním se dorovnává délka.
     Vector3[] length_offsets;
     Vector3[] candidate_points;
     Transform start_anchor_transform;
@@ -44,6 +59,7 @@ public class CableGuide : MonoBehaviour
     bool anchors_initialized;
     bool length_warning_logged;
 
+    // Zkontroluje úchopy, připraví pole a zapamatuje výchozí rozestupy a délku.
     void Awake()
     {
         if (control_points == null || control_points.Length < 2)
@@ -88,6 +104,7 @@ public class CableGuide : MonoBehaviour
         target_length = Mathf.Max(0f, target_length);
     }
 
+    // Po pohybu úchopů omezí jejich vzdálenosti a přepočítá křivku.
     void LateUpdate()
     {
         if (!EnsureBuffers()) return;
@@ -121,6 +138,7 @@ public class CableGuide : MonoBehaviour
         OnShapeChanged?.Invoke();
     }
 
+    // Ověří nastavení a po změně počtu úchopů nebo dělení znovu vytvoří pole.
     bool EnsureBuffers()
     {
         if (control_points == null || control_points.Length < 2)
@@ -176,12 +194,15 @@ public class CableGuide : MonoBehaviour
         return true;
     }
 
+    // Uloží současné rozestupy úchopů jako maximální.
     void CaptureControlPointDistances()
     {
         for (int i = 0; i < max_control_point_distances.Length; i++)
             max_control_point_distances[i] = Vector3.Distance(control_points[i].position, control_points[i + 1].position);
     }
 
+    // Přitáhne úchopy, které jsou od sebe dál, než je dovoleno. Opravuje hlavně ten,
+    // kterým uživatel nepohnul; v několika průchodech, protože oprava ovlivní sousedy.
     bool ConstrainControlPointDistances()
     {
         bool changed = false;
@@ -230,6 +251,7 @@ public class CableGuide : MonoBehaviour
         return true;
     }
 
+    // Zapamatuje koncové body kabelu.
     void CaptureAnchors()
     {
         start_anchor_transform = control_points[0];
@@ -239,6 +261,7 @@ public class CableGuide : MonoBehaviour
         anchors_initialized = true;
     }
 
+    // Varování o špatném nastavení vypíše jen jednou.
     void LogInvalidConfiguration(string message)
     {
         if (configuration_warning_logged) return;
@@ -247,6 +270,7 @@ public class CableGuide : MonoBehaviour
         configuration_warning_logged = true;
     }
 
+    // Spočítá křivku se zadanou délkou a zapíše ji do LineRendereru.
     void RecalculatePoints()
     {
         if (!anchors_initialized)
@@ -281,6 +305,8 @@ public class CableGuide : MonoBehaviour
         if (!hasPerpendicularOffset && constrained_length > anchor_distance + 0.0001f && control_point_count > 2)
             AddFallbackSag(axis, constrained_length);
 
+        // Hledání měřítka vyhnutí: nejdřív se zdvojnásobováním najde dost dlouhá křivka,
+        // pak se půlením intervalu doladí na target_length.
         float baseLength = BuildSpline(0f, candidate_points);
         float low = 0f;
         float high = 1f;
@@ -331,6 +357,7 @@ public class CableGuide : MonoBehaviour
         line_renderer.SetPositions(Points);
     }
 
+    // Zapíše upravené polohy vnitřních úchopů.
     void ApplyConstrainedControlPoints(float offsetScale)
     {
         for (int i = 1; i < current_positions.Length - 1; i++)
@@ -340,6 +367,7 @@ public class CableGuide : MonoBehaviour
         }
     }
 
+    // Rovný kabel, který má být delší, prověsí ve směru gravitace.
     void AddFallbackSag(Vector3 axis, float length)
     {
         Vector3 gravityDirection = Physics.gravity.sqrMagnitude > 0.000001f
@@ -365,6 +393,7 @@ public class CableGuide : MonoBehaviour
         }
     }
 
+    // Délka křivky proložené zadanými body.
     float MeasureSplineLength(Vector3[] positions)
     {
         float length = 0f;
@@ -394,6 +423,7 @@ public class CableGuide : MonoBehaviour
         return length;
     }
 
+    // Sestaví body křivky při daném měřítku vyhnutí a vrátí její délku.
     float BuildSpline(float offsetScale, Vector3[] destination)
     {
         int control_point_count = current_positions.Length;
@@ -429,6 +459,7 @@ public class CableGuide : MonoBehaviour
         return length;
     }
 
+    // Poloha úchopu: konce jsou pevné, vnitřní body se vyhýbají podle offsetScale.
     Vector3 GetConstrainedControlPoint(int index, float offsetScale)
     {
         if (index == 0)
@@ -441,6 +472,7 @@ public class CableGuide : MonoBehaviour
         return baseline + length_offsets[index] * offsetScale;
     }
 
+    // Bod na splajnu Catmull–Rom mezi start_point a end_point (curve_factor 0–1).
     static Vector3 CatmullRom(
         Vector3 previous_point,
         Vector3 start_point,

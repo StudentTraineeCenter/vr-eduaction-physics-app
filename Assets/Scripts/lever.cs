@@ -1,24 +1,34 @@
+// Páka jako přepínač: z úhlu HingeJointu vytváří událost zapnuto/vypnuto
+// (například pro zobrazení siločar).
+
 using UnityEngine;
 using UnityEngine.Events;
 
-// Převádí úhel HingeJoint na dvoustavovou událost: páka zapnuta nebo vypnuta.
 public class Lever : MonoBehaviour
 {
-    public float on_above = 0.8f;   // podíl výchylky (0–1), nad kterým se zapne
-    public float off_under = 0.2f;   // pod kterým se vypne (hystereze proti blikání)
+    // Výchylka (0–1), nad kterou se páka zapne.
+    public float on_above = 0.8f;
+
+    // Výchylka, pod kterou se vypne. Rozdíl obou mezí brání rychlému přepínání.
+    public float off_under = 0.2f;
+
+    // Akce po přepnutí; nastavuje se v Inspectoru.
     public UnityEvent<bool> change;
 
+    // Kloub páky s nastavenými limity.
     public HingeJoint hj;
     bool on;
 
+    // Sleduje úhel a při překročení meze vyvolá událost.
     void Update()
     {
         if (hj == null)
             return;
 
-        // Normalizovaný úhel páky převádíme na interval 0–1.
         float min = hj.limits.min, max = hj.limits.max;
-        float t = Mathf.InverseLerp(min, max, hj.angle);   // 0–1
+
+        // Úhel mezi limity kloubu převedený na 0–1.
+        float t = Mathf.InverseLerp(min, max, hj.angle);
 
         if (!on && t > on_above)
         {

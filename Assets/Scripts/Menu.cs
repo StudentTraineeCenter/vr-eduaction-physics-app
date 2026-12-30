@@ -1,11 +1,13 @@
+// Informační panel se stránkami: listování tlačítky Zpět a Další, jednotný vzhled
+// a zvýraznění důležitých slov v textu (vzhled určuje UITheme).
+
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
-using System.Text.RegularExpressions;
 
-// Řídí stránkované informační panely, jejich navigaci a společný vzhled nadpisů a tlačítek.
 public class Menu : MonoBehaviour
 {
+    // Jedna stránka: nadpis a text.
     [System.Serializable]
     public class Page
     {
@@ -13,39 +15,61 @@ public class Menu : MonoBehaviour
         [TextArea(3, 8)] public string body;
     }
 
+    // Obsah panelu, vyplňuje se v Inspectoru.
     public Page[] pages;
     public TMP_Text heading;
     public TMP_Text body;
+
+    // Tlačítka pro listování.
     public Button btn_back;
     public Button btn_next;
+
+    // Objekt skrytý po stisku Další na poslední stránce.
     public GameObject panel; 
     public TMP_Text btn_next_text;
-    public bool remove_panel;
 
+    // Zapnuto: na poslední stránce zůstane tlačítko "Začít", které panel zavře.
+    // Vypnuto: tlačítko Další se na poslední stránce skryje.
+    public bool remove_panel;
+    [Tooltip("Připojí za stránky panelu stránky „O aplikaci / Licence“.")]
+    public bool license_pages;
+
+    // Index zobrazené stránky.
     int i;
+
+    // Připojí licenční stránky (pokud jsou zapnuté), nastaví vzhled a zobrazí první stránku.
     void Start()
     {
+        if (license_pages)
+        {
+            var all = new System.Collections.Generic.List<Page>(pages);
+            all.AddRange(LicensePages.Create());
+            pages = all.ToArray();
+        }
         ConfigureStyle();
         btn_next.onClick.AddListener(Next);
         btn_back.onClick.AddListener(Back);
         Show();
     }
 
+    // Sjednotí velikosti písma a barvy všech panelů.
     void ConfigureStyle()
     {
         if (heading != null)
         {
-            heading.fontSize = 34f;
+            heading.enableAutoSizing = false;
+            heading.fontSize = UITheme.HeadingSize;
             heading.fontStyle = FontStyles.Bold;
-            heading.color = new Color(0.45f, 0.82f, 1f, 1f);
+            heading.color = UITheme.Heading;
             heading.alignment = TextAlignmentOptions.Center;
             heading.textWrappingMode = TextWrappingModes.Normal;
         }
 
         if (body != null)
         {
-            body.fontSize = 26f;
-            body.color = new Color(0.92f, 0.96f, 1f, 1f);
+            body.enableAutoSizing = false;
+            body.fontSize = UITheme.BodySize;
+            body.color = UITheme.Text;
             body.alignment = TextAlignmentOptions.Left;
             body.textWrappingMode = TextWrappingModes.Normal;
             body.lineSpacing = 8f;
@@ -56,13 +80,14 @@ public class Menu : MonoBehaviour
         {
             Image background = panel.GetComponent<Image>();
             if (background != null)
-                background.color = new Color(0.055f, 0.09f, 0.16f, 0.97f);
+                background.color = UITheme.Background;
         }
 
         ConfigureButton(btn_back);
         ConfigureButton(btn_next);
     }
 
+    // Vzhled jednoho tlačítka.
     void ConfigureButton(Button button)
     {
         if (button == null)
@@ -70,17 +95,20 @@ public class Menu : MonoBehaviour
 
         Image image = button.GetComponent<Image>();
         if (image != null)
-            image.color = new Color(0.16f, 0.36f, 0.56f, 1f);
+            image.color = UITheme.Button;
 
         TMP_Text label = button.GetComponentInChildren<TMP_Text>();
         if (label != null)
         {
-            label.fontSize = 24f;
+            // Automatická velikost ze scény by jinak nastavenou velikost přepsala.
+            label.enableAutoSizing = false;
+            label.fontSize = UITheme.ButtonSize;
             label.fontStyle = FontStyles.Bold;
             label.color = Color.white;
         }
     }
 
+    // Další stránka; na poslední panel zavře.
     void Next()
     {
         if (i >= pages.Length-1)
@@ -92,16 +120,18 @@ public class Menu : MonoBehaviour
         Show();
     }
     
+    // Předchozí stránka.
     void Back()
     {
         i = Mathf.Max(0, i - 1);
         Show();
     }
 
+    // Vypíše aktuální stránku a upraví viditelnost tlačítek.
     void Show()
     {
-        heading.text = $"<b><color=#79DFFF>{pages[i].heading}</color></b>";
-        body.text = FormatBody(pages[i].body);
+        heading.text = pages[i].heading;
+        body.text = UITheme.Highlight(pages[i].body);
         btn_back.gameObject.SetActive(i > 0);
         if (remove_panel)
             btn_next_text.text = i == pages.Length - 1 ? "Začít" : "Další";
@@ -109,19 +139,4 @@ public class Menu : MonoBehaviour
         else
             btn_next.gameObject.SetActive(i < pages.Length-1);
     }
-
-    string FormatBody(string text)
-    {
-        if (string.IsNullOrEmpty(text))
-            return text;
-
-        text = Regex.Replace(
-            text,
-            @"\b(elektrické pole|magnetické pole|siločáry|indukční čáry|Coulombův zákon|pravé ruky|levé ruky|kladný náboj|záporný náboj|elektrický náboj|magnetická indukce|proud)\b",
-            match => $"<b><color=#79DFFF>{match.Value}</color></b>",
-            RegexOptions.IgnoreCase);
-
-        return text;
-    }
-
 }

@@ -1,9 +1,11 @@
+// Plovoucí panel vedle vybraného náboje: posuvník velikosti, tlačítka Odstranit a Zavřít.
+// Celé uživatelské rozhraní se vytváří kódem, ve scéně ani v prefabu připravené není.
+
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.XR.Interaction.Toolkit.UI;
 
-// Dynamicky vytváří plovoucí ovládací panel pro úpravu vybraného elektrického náboje.
 public class ChargeSelectionPanel : MonoBehaviour
 {
     const float MinMagnitude = 0.1f;
@@ -12,6 +14,8 @@ public class ChargeSelectionPanel : MonoBehaviour
     ChargeSelection selectedCharge;
     Slider magnitudeSlider;
     TMP_Text magnitudeText;
+
+    // Zda se hodnota změnila; jen tehdy se po zavření přegenerují siločáry.
     bool hasEdited;
 
     void Awake()
@@ -20,6 +24,7 @@ public class ChargeSelectionPanel : MonoBehaviour
         gameObject.SetActive(false);
     }
 
+    // Zobrazí panel pro zadaný náboj; úpravy předchozího náboje nejprve dokončí.
     public void Show(ChargeSelection charge)
     {
         if (selectedCharge != null && selectedCharge != charge)
@@ -39,6 +44,7 @@ public class ChargeSelectionPanel : MonoBehaviour
             UpdatePlacement();
     }
 
+    // Drží panel vpravo nad nábojem a natáčí ho ke kameře.
     void UpdatePlacement()
     {
         Camera camera = Camera.main;
@@ -52,6 +58,7 @@ public class ChargeSelectionPanel : MonoBehaviour
             transform.rotation = Quaternion.LookRotation(selectedCharge.transform.forward);
     }
 
+    // Vytvoří plátno ve světě (ovladatelné VR paprskem) a všechny prvky panelu.
     void BuildUI()
     {
         RectTransform root = GetComponent<RectTransform>();
@@ -65,13 +72,13 @@ public class ChargeSelectionPanel : MonoBehaviour
         gameObject.AddComponent<TrackedDeviceGraphicRaycaster>();
 
         Image background = gameObject.AddComponent<Image>();
-        background.color = new Color(0.055f, 0.09f, 0.16f, 0.97f);
+        background.color = UITheme.Background;
         root.sizeDelta = new Vector2(520f, 310f);
         transform.localScale = Vector3.one * 0.0012f;
 
-        CreateText(root, "Title", "Upravit hodnotu náboje", 34f, new Vector2(0f, 112f), new Vector2(460f, 48f),
-            new Color(0.45f, 0.82f, 1f, 1f));
-        magnitudeText = CreateText(root, "Magnitude", "", 25f, new Vector2(0f, 55f), new Vector2(460f, 42f), new Color(0.72f, 0.86f, 1f, 1f));
+        CreateText(root, "Title", "Upravit hodnotu náboje", UITheme.HeadingSize, new Vector2(0f, 112f), new Vector2(460f, 48f),
+            UITheme.Heading);
+        magnitudeText = CreateText(root, "Magnitude", "", UITheme.BodySize, new Vector2(0f, 55f), new Vector2(460f, 42f), UITheme.Text);
 
         magnitudeSlider = CreateSlider(root);
         RectTransform sliderRect = magnitudeSlider.GetComponent<RectTransform>();
@@ -84,11 +91,12 @@ public class ChargeSelectionPanel : MonoBehaviour
         magnitudeSlider.onValueChanged.AddListener(OnMagnitudeChanged);
 
         CreateButton(root, "RemoveCharge", "Odstranit", new Vector2(-115f, -100f), new Vector2(190f, 64f),
-            new Color(0.72f, 0.17f, 0.2f, 1f), DeleteCharge);
+            UITheme.DangerButton, DeleteCharge);
         CreateButton(root, "Close", "Zavřít", new Vector2(115f, -100f), new Vector2(190f, 64f),
-            new Color(0.16f, 0.36f, 0.56f, 1f), Close);
+            UITheme.Button, Close);
     }
 
+    // Sestaví posuvník z pozadí, výplně a táhla.
     Slider CreateSlider(RectTransform parent)
     {
         GameObject sliderObject = new GameObject("MagnitudeSlider", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Slider));
@@ -127,6 +135,7 @@ public class ChargeSelectionPanel : MonoBehaviour
         return slider;
     }
 
+    // Vytvoří tlačítko s popiskem a akcí.
     Button CreateButton(RectTransform parent, string name, string label, Vector2 position, Vector2 size, Color color, UnityEngine.Events.UnityAction onClick)
     {
         GameObject buttonObject = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
@@ -143,11 +152,12 @@ public class ChargeSelectionPanel : MonoBehaviour
         button.targetGraphic = image;
         button.onClick.AddListener(onClick);
 
-        TMP_Text text = CreateText(rect, "Label", label, 23f, Vector2.zero, size, Color.white);
+        TMP_Text text = CreateText(rect, "Label", label, UITheme.ButtonSize, Vector2.zero, size, Color.white);
         text.raycastTarget = false;
         return button;
     }
 
+    // Vytvoří textový prvek.
     TMP_Text CreateText(RectTransform parent, string name, string value, float fontSize, Vector2 position, Vector2 size, Color color)
     {
         GameObject textObject = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
@@ -162,6 +172,7 @@ public class ChargeSelectionPanel : MonoBehaviour
         text.text = value;
         text.fontSize = fontSize;
         text.fontStyle = name == "Title" || name == "Magnitude" ? FontStyles.Bold : FontStyles.Normal;
+        if (name == "Label") text.fontStyle = FontStyles.Bold;
         text.color = color;
         text.alignment = TextAlignmentOptions.Center;
         text.raycastTarget = false;
@@ -170,6 +181,7 @@ public class ChargeSelectionPanel : MonoBehaviour
         return text;
     }
 
+    // Pohyb posuvníkem: hned změní náboj.
     void OnMagnitudeChanged(float magnitude)
     {
         if (selectedCharge == null) return;
@@ -181,9 +193,11 @@ public class ChargeSelectionPanel : MonoBehaviour
 
     void UpdateMagnitudeText(float chargeValue)
     {
-        magnitudeText.text = $"Hodnota náboje: {chargeValue:+0.0;-0.0}";
+        string color = ColorUtility.ToHtmlStringRGB(chargeValue < 0f ? UITheme.Negative : UITheme.Positive);
+        magnitudeText.text = $"Hodnota náboje: <color=#{color}>{chargeValue:+0.0;-0.0}</color>";
     }
 
+    // Zavře panel a náboj odstraní.
     void DeleteCharge()
     {
         ChargeSelection charge = selectedCharge;
@@ -193,6 +207,7 @@ public class ChargeSelectionPanel : MonoBehaviour
         charge.Delete();
     }
 
+    // Dokončí úpravy a panel skryje.
     void Close()
     {
         FinishEditing();
@@ -200,6 +215,7 @@ public class ChargeSelectionPanel : MonoBehaviour
         gameObject.SetActive(false);
     }
 
+    // Pokud se něco změnilo, nechá přegenerovat siločáry.
     void FinishEditing()
     {
         if (hasEdited && selectedCharge != null)

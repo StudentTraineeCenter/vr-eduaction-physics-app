@@ -1,24 +1,39 @@
+// Fyzické 3D tlačítko pro VR: při dotyku prstem (poke) se zamáčkne v povolené ose
+// a po puštění se plynule vrátí zpět. Samotnou akci tlačítka obstarávají události XR Interactable.
+
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
-// Simuluje pohyblivé tlačítko, které sleduje VR interaktor a po uvolnění se vrací do původní pozice.
 public class ButtonScript : MonoBehaviour
 {
-    // Vizualizovaná část tlačítka se posunuje pouze ve směru této místní osy.
+    // Pohyblivá část tlačítka, která se zamačkává.
     public Transform visual_target;
+
+    // Osa pohybu v místních souřadnicích pohyblivé části.
     public Vector3 local_axis;
+
+    // Rychlost návratu do klidové polohy.
     public float reset_speed = 5;
+
+    // Největší úhel (ve stupních) mezi směrem dotyku a osou, při kterém tlačítko reaguje.
+    // Brání zamáčknutí z boku nebo zezadu.
     public float follow_angle = 45;
 
+    // Po stisknutí tlačítko zůstane stát, dokud ho prst neopustí.
     private bool freeze = false;
+
+    // Rozdíl mezi polohou tlačítka a prstu v okamžiku prvního dotyku.
     private Vector3 offset;
     private Transform poke_attach_transform;
     private XRBaseInteractable interactable;
     private bool is_following = false;
+
+    // Klidová poloha pohyblivé části.
     private Vector3 initial_local_pos;
 
+    // Zapamatuje klidovou polohu a přihlásí se k událostem dotyku a výběru.
     void Start()
     {
         initial_local_pos = visual_target.localPosition;
@@ -30,6 +45,7 @@ public class ButtonScript : MonoBehaviour
         interactable.selectExited.AddListener(OnSelectExited);
     }
 
+    // Začátek dotyku: pokud prst přichází ze správného směru, tlačítko ho začne sledovat.
     public void Follow(BaseInteractionEventArgs hover)
     {
         if (hover.interactorObject is XRPokeInteractor interactor)
@@ -47,6 +63,7 @@ public class ButtonScript : MonoBehaviour
         }
     }
 
+    // Prst tlačítko opustil: přestane ho sledovat a vrací se.
     public void OnHoverExited(BaseInteractionEventArgs hover)
     {
         if (hover.interactorObject is XRPokeInteractor)
@@ -56,6 +73,7 @@ public class ButtonScript : MonoBehaviour
         }
     }
 
+    // Konec stisku: stejné uvolnění jako po opuštění prstem.
     public void OnSelectExited(BaseInteractionEventArgs hover)
     {
         if (hover.interactorObject is XRPokeInteractor)
@@ -65,6 +83,7 @@ public class ButtonScript : MonoBehaviour
         }
     }
 
+    // Stisk zaregistrován: zmrazí tlačítko v zamáčknuté poloze.
     public void Freeze(BaseInteractionEventArgs hover)
     {
         if (hover.interactorObject is XRPokeInteractor)
@@ -73,6 +92,7 @@ public class ButtonScript : MonoBehaviour
         }
     }
 
+    // Posouvá tlačítko za prstem, nebo ho vrací do klidové polohy.
     void Update()
     {
         if (freeze)
@@ -82,6 +102,8 @@ public class ButtonScript : MonoBehaviour
         {
             Vector3 local_target_position = visual_target.InverseTransformPoint(
                 poke_attach_transform.position + offset);
+
+            // Z pohybu prstu se použije jen složka ve směru povolené osy.
             Vector3 constrained_local_target_position = Vector3.Project(local_target_position, local_axis);
             visual_target.position = visual_target.TransformPoint(constrained_local_target_position);
         }

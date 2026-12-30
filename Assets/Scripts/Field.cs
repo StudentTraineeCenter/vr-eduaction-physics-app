@@ -1,23 +1,29 @@
+// Fyzika elektrického pole bodových nábojů: intenzita pole a sledování jedné siločáry.
+// Vykreslování zajišťuje Field_Lines.
+
 using JetBrains.Annotations;
 using Unity.Burst.CompilerServices;
 using UnityEngine;
 
-// Výpočty elektrického pole bodových nábojů a sledování siločar ve 3D prostoru.
 public class Field : MonoBehaviour
 {
+    // Povoluje uzavírání čar; uplatní se spolu s volbou loop ve Field_Lines.
     public bool loop;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    // Pole jednoho náboje q v bodě p: E = q · r / |r|³.
+    // Konstanta 1/(4πε₀) je vynechaná, protože na tvar siločar nemá vliv.
     public static Vector3 OfOne(Vector3 p, Vector3 charge_pos, float q) 
     {
-        // Pole bodového náboje; blízko náboje se počítání vyhne singularitě.
         Vector3 r = p - charge_pos;
         float d = r.magnitude;
+
+        // V místě náboje není pole definované.
         if (d < 1e-4f) return Vector3.zero;
         return q*r/(d*d*d);
 
     }   
 
+    // Výsledné pole v bodě p jako vektorový součet polí všech nábojů (princip superpozice).
     public static Vector3 At(Vector3 p, Transform[] pos, float[] q)
     {
         Vector3 E = Vector3.zero;
@@ -29,6 +35,7 @@ public class Field : MonoBehaviour
         return E;
     }
 
+    // Zda je bod blíž než stop_distance k některému zápornému náboji.
     public static bool NearNegative(Vector3 p, Transform[] pos, float[] q, float stop_distance)
     {
         for (int i = 0; i < pos.Length; i++)
@@ -39,12 +46,17 @@ public class Field : MonoBehaviour
         
     }
 
+    // Sleduje siločáru z bodu start po krocích ve směru pole a uloží body do buffer.
+    // Končí u záporného náboje, ve slabém poli (stoppedByWeakField) nebo po zaplnění bufferu.
+    // Vrací počet bodů.
     public static int Trace(Vector3 start, Transform[] pos, float[] q, Vector3[] buffer, float step, float stopDist, out bool stoppedByWeakField)
     {
-           // zastavovací zóna musí být aspoň jako krok
-        int cap = Mathf.Min(buffer.Length, 1000);   // tvrdý strop počtu bodů
+        // Meze proti zacyklení: nejvýš 1000 bodů a nenulový krok.
+        int cap = Mathf.Min(buffer.Length, 1000);
         step = Mathf.Max(step, 0.005f);  
-        float stop = Mathf.Max(stopDist, step);           // krok nesmí být ~0
+
+        // Zastavovací vzdálenost nesmí být menší než krok, jinak by čára mohla náboj přeskočit.
+        float stop = Mathf.Max(stopDist, step);
         stoppedByWeakField = false;
 
         Vector3 p = start;

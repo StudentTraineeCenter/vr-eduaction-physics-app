@@ -1,23 +1,32 @@
+// Výběr náboje ovladačem: když na náboj uživatel míří a stiskne trigger, otevře panel úprav.
+// Komponentu na náboje přidává automaticky Field_Lines.
+
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
-// Reaguje na VR kurzor nad nábojem a otevírá panel pro změnu jeho velikosti nebo odstranění.
 public class ChargeSelection : MonoBehaviour
 {
+    // Rozsah velikosti náboje, kterou lze nastavit.
     const float MinMagnitude = 0.1f;
     const float MaxMagnitude = 3f;
 
+    // Jeden panel společný pro všechny náboje; vytvoří se při prvním použití.
     static ChargeSelectionPanel panel;
 
     Field_Lines fieldLines;
     XRBaseInteractable interactable;
+
+    // Ovladače, které na náboj právě míří.
     readonly List<XRBaseInputInteractor> hoveringInteractors = new List<XRBaseInputInteractor>();
+
+    // Náhradní hodnota, kdyby náboj v seznamu Field_Lines nebyl.
     float originalMagnitude = 1f;
     bool initialized;
 
+    // Propojí náboj se systémem siločar a zajistí, aby na něj šlo mířit.
     public void Initialize(Field_Lines owner)
     {
         fieldLines = owner;
@@ -63,6 +72,7 @@ public class ChargeSelection : MonoBehaviour
             hoveringInteractors.Remove(interactor);
     }
 
+    // Sleduje stisk triggeru na ovladačích, které na náboj míří.
     void Update()
     {
         for (int i = hoveringInteractors.Count - 1; i >= 0; i--)
@@ -82,6 +92,7 @@ public class ChargeSelection : MonoBehaviour
         }
     }
 
+    // Otevře panel pro tento náboj.
     void ShowPanel()
     {
         if (panel == null)
@@ -93,6 +104,7 @@ public class ChargeSelection : MonoBehaviour
         panel.Show(this);
     }
 
+    // Velikost náboje bez znaménka.
     public float Magnitude
     {
         get
@@ -103,6 +115,7 @@ public class ChargeSelection : MonoBehaviour
         }
     }
 
+    // Hodnota náboje se znaménkem.
     public float ChargeValue
     {
         get
@@ -113,17 +126,20 @@ public class ChargeSelection : MonoBehaviour
         }
     }
 
+    // Změní velikost náboje, znaménko zůstává.
     public void SetMagnitude(float magnitude)
     {
         magnitude = Mathf.Clamp(magnitude, MinMagnitude, MaxMagnitude);
         fieldLines.SetChargeMagnitude(transform, magnitude);
     }
 
+    // Po dokončení úprav vytvoří siločáry znovu (jejich počet závisí na velikosti náboje).
     public void FinishEditing()
     {
         fieldLines.RefreshLines();
     }
 
+    // Odebere náboj ze simulace i ze scény.
     public void Delete()
     {
         if (!fieldLines.RemoveCharge(transform))
