@@ -4829,7 +4829,7 @@ MonoBehaviour:
   - heading: "V\xEDcen\xE1bojov\xE9 elektrick\xE9 pole"
     body: "V tomto modulu si m\u016F\u017Ee\u0161 tla\u010D\xEDtky na prot\u011Bj\u0161\xED zdi p\u0159id\xE1vat elektrick\xE9 n\xE1boje a zkoumat, jak na sebe navz\xE1jem p\u016Fsob\xED."
   - heading: "Skl\xE1d\xE1n\xED elektrick\xFDch pol\xED"
-    body: "Ka\u017Ed\xFD n\xE1boj vytv\xE1\u0159\xED sv\xE9 pole. V\xFDsledn\xE9 pole je vektorov\xFDm sou\u010Dtem:\n\tE = E<sub>1</sub> + E<sub>2</sub> + E<sub>3</sub>\n\nS\u010D\xEDtaj\xED se vektory, ne pouze jejich velikosti."
+    body: "Ka\u017Ed\xFD n\xE1boj vytv\xE1\u0159\xED sv\xE9 pole. V\xFDsledn\xE9 pole je vektorov\xFDm sou\u010Dtem:\n\t<b><i>E</i></b> = <b><i>E</i></b><sub>1</sub> + <b><i>E</i></b><sub>2</sub> + <b><i>E</i></b><sub>3</sub>\n\nS\u010D\xEDtaj\xED se vektory, ne pouze jejich velikosti."
   heading: {fileID: 482988940}
   body: {fileID: 359760825}
   btn_back: {fileID: 388223560}
@@ -5814,23 +5814,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   pages:
   - heading: Elektrostatika
-    body: "V\xEDtej v prvn\xED kapitole zab\xFDvaj\xEDc\xED se elektromagnetismem.\n\nZde se pod\xEDv\xE1me, jak vypad\xE1 elektrick\xFD n\xE1boj a jak se kolem n\u011Bj zobrazuje elektromagnetick\xE9 pole."
-  - heading: "Elektrick\xFD n\xE1boj Q"
-    body: "Elektrick\xFD n\xE1boj vyjad\u0159uje stav nabit\xFDch t\u011Bles.\nN\xE1boj m\u016F\u017Ee b\xFDt kladn\xFD nebo z\xE1porn\xFD. Souhlasn\xE9 n\xE1boje se odpuzuj\xED, nesouhlasn\xE9 p\u0159itahuj\xED.\nN\xE1boj nelze vytvo\u0159it ani zni\u010Dit, jen p\u0159em\xEDstit.\nJednotkou elektrick\xE9ho n\xE1boje Q je coulomb (C):\n\t1 C = 1 A \xB7 s"
+    body: "V\xEDtej v prvn\xED kapitole zab\xFDvaj\xEDc\xED se elektromagnetismem.\n\nZde se pod\xEDv\xE1me, jak vypad\xE1 elektrick\xFD n\xE1boj a jak se kolem n\u011Bj zobrazuje elektrick\xE9 pole."
+  - heading: "Elektrick\xFD n\xE1boj <i>Q</i>"
+    body: "Elektrick\xFD n\xE1boj vyjad\u0159uje stav nabit\xFDch t\u011Bles.\nN\xE1boj m\u016F\u017Ee b\xFDt kladn\xFD nebo z\xE1porn\xFD. Souhlasn\xE9 n\xE1boje se odpuzuj\xED, nesouhlasn\xE9 p\u0159itahuj\xED.\nN\xE1boj nelze vytvo\u0159it ani zni\u010Dit, jen p\u0159em\xEDstit.\nJednotkou elektrick\xE9ho n\xE1boje <i>Q</i> je coulomb (C):\n\t1 C = 1 A \xB7 s"
   - heading: "Element\xE1rn\xED n\xE1boj"
-    body: "Nejmen\u0161\xED voln\u011B se vyskytuj\xEDc\xED n\xE1boj je element\xE1rn\xED n\xE1boj:\n\te = 1,602 \xB7 10<sup>\u221219</sup> C"
+    body: "Nejmen\u0161\xED voln\u011B se vyskytuj\xEDc\xED n\xE1boj je element\xE1rn\xED n\xE1boj:\n\t<i>e</i> = 1,602 \xB7 10<sup>\u221219</sup> C"
   - heading: "Coulomb\u016Fv z\xE1kon"
-    body: "S\xEDla mezi dv\u011Bma bodov\xFDmi n\xE1boji m\xE1 velikost\n\tF = k \xB7 |Q<sub>1</sub> \xB7 Q<sub>2</sub>| / r<sup>2</sup>,\nkde Q<sub>1</sub> a Q<sub>2</sub> jsou n\xE1boje a r jejich vzd\xE1lenost."
+    body: "S\xEDla mezi dv\u011Bma bodov\xFDmi n\xE1boji m\xE1 velikost\n\t<i>F</i> = <i>k</i> \xB7 |<i>Q</i><sub>1</sub> \xB7 <i>Q</i><sub>2</sub>| / <i>r</i><sup>2</sup>\nkde <i>Q</i><sub>1</sub> a <i>Q</i><sub>2</sub> jsou n\xE1boje a <i>r</i> jejich vzd\xE1lenost."
   - heading: "Coulomb\u016Fv z\xE1kon"
-    body: "Ve vakuu a p\u0159ibli\u017En\u011B tak\xE9 ve vzduchu je\n\tk \u2248 9 \xB7 10<sup>9</sup> N\xB7m<sup>2</sup>\xB7C<sup>\u22122</sup>.\nObecn\u011B z\xE1vis\xED konstanta k na prost\u0159ed\xED:\n\tk = 1 / (4 \xB7 \u03C0 \xB7 \u03B5<sub>0</sub> \xB7 \u03B5<sub>r</sub>).\n\nTato s\xEDla je v tomto simul\xE1toru z praktick\xFDch d\u016Fvod\u016F zanedb\xE1na."
+    body: "Ve vakuu a p\u0159ibli\u017En\u011B tak\xE9 ve vzduchu je\n\t<i>k</i> \u2248 9 \xB7 10<sup>9</sup> N\xB7m<sup>2</sup>\xB7C<sup>\u22122</sup>\nObecn\u011B z\xE1vis\xED konstanta <i>k</i> na prost\u0159ed\xED:\n\t<i>k</i> = 1 / (4 \xB7 \u03C0 \xB7 <i>\u03B5</i><sub>0</sub> \xB7 <i>\u03B5</i><sub>r</sub>)\n\nTato s\xEDla je v tomto simul\xE1toru z praktick\xFDch d\u016Fvod\u016F zanedb\xE1na."
   - heading: "Intenzita elektrick\xE9ho pole"
-    body: "Intenzita E ud\xE1v\xE1 s\xEDlu p\u016Fsob\xEDc\xED na jednotkov\xFD kladn\xFD zku\u0161ebn\xED n\xE1boj:\n\tE = F / Q<sub>0</sub>.\nPro bodov\xFD n\xE1boj plat\xED\n\tE = k \xB7 |Q| / r<sup>2</sup>.\nJednotkou je V/m, tedy tak\xE9 N/C."
+    body: "Intenzita <b><i>E</i></b> ud\xE1v\xE1 s\xEDlu p\u016Fsob\xEDc\xED na jednotkov\xFD kladn\xFD zku\u0161ebn\xED n\xE1boj:\n\t<b><i>E</i></b> = <b><i>F</i></b> / <i>Q</i><sub>0</sub>\nPro bodov\xFD n\xE1boj plat\xED\n\t<i>E</i> = <i>k</i> \xB7 |<i>Q</i>| / <i>r</i><sup>2</sup>\nJednotkou je V/m, tedy tak\xE9 N/C."
   - heading: "Intenzita elektrick\xE9ho pole"
-    body: "Intenzita je vektor ud\xE1vaj\xEDc\xED sm\u011Br a velikost elektrick\xE9ho pole v dan\xE9m m\xEDst\u011B.\nU kladn\xE9ho n\xE1boje m\xED\u0159\xED pole od n\u011Bj, u z\xE1porn\xE9ho k n\u011Bmu.\nPro prost\u0159ed\xED s permitivitou \u03B5<sub>0</sub> \xB7 \u03B5<sub>r</sub> lze vztah zapsat tak\xE9\n\tE = 1 / (4 \xB7 \u03C0 \xB7 \u03B5<sub>0</sub> \xB7 \u03B5<sub>r</sub>) \xB7 |Q| / r<sup>2</sup>."
+    body: "Intenzita je vektor ud\xE1vaj\xEDc\xED sm\u011Br a velikost elektrick\xE9ho pole v dan\xE9m m\xEDst\u011B.\nU kladn\xE9ho n\xE1boje m\xED\u0159\xED pole od n\u011Bj, u z\xE1porn\xE9ho k n\u011Bmu.\nPro prost\u0159ed\xED s permitivitou <i>\u03B5</i><sub>0</sub> \xB7 <i>\u03B5</i><sub>r</sub> lze vztah zapsat tak\xE9\n\t<i>E</i> = 1 / (4 \xB7 \u03C0 \xB7 <i>\u03B5</i><sub>0</sub> \xB7 <i>\u03B5</i><sub>r</sub>) \xB7 |<i>Q</i>| / <i>r</i><sup>2</sup>"
   - heading: "Silo\u010D\xE1ry"
     body: "Te\u010Dna k silo\u010D\xE1\u0159e ukazuje sm\u011Br elektrick\xE9ho pole.\n\nSilo\u010D\xE1ry vedou od kladn\xE9ho n\xE1boje k z\xE1porn\xE9mu, p\u0159\xEDpadn\u011B do nekone\u010Dna.\n\nNikde se nek\u0159\xED\u017E\xED; hust\u0161\xED \u010D\xE1ry ozna\u010Duj\xED siln\u011Bj\u0161\xED pole."
   - heading: "Silo\u010D\xE1ry"
-    body: "Kdy\u017E v ka\u017Ed\xE9m bod\u011B prostoru ur\u010D\xEDme vektor E, silo\u010D\xE1ry n\xE1zorn\u011B propoj\xED sm\u011Bry t\u011Bchto vektor\u016F."
+    body: "Kdy\u017E v ka\u017Ed\xE9m bod\u011B prostoru ur\u010D\xEDme vektor <b><i>E</i></b>, silo\u010D\xE1ry n\xE1zorn\u011B propoj\xED sm\u011Bry t\u011Bchto vektor\u016F."
   heading: {fileID: 716352409}
   body: {fileID: 1656179358}
   btn_back: {fileID: 1552062950}
@@ -17747,13 +17747,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   pages:
   - heading: "Magnetick\xE9 pole"
-    body: "Magnetick\xE9 pole je zvl\xE1\u0161tn\xED typ elektromagnetick\xE9ho pole.\n\nVytv\xE1\u0159\xED je vodi\u010D s proudem, pohybuj\xEDc\xED se \u010D\xE1stice, t\u011Bleso s elektrick\xFDm n\xE1bojem, zmagnetizovan\xE9 t\u011Bleso nebo prom\u011Bnliv\xE9 elektrick\xE9 pole."
+    body: "Magnetick\xE9 pole je zvl\xE1\u0161tn\xED typ elektromagnetick\xE9ho pole.\n\nVytv\xE1\u0159\xED je vodi\u010D s proudem, pohybuj\xEDc\xED se \u010D\xE1stice, pohybuj\xEDc\xED se nabit\xE9 t\u011Bleso, zmagnetizovan\xE9 t\u011Bleso nebo prom\u011Bnliv\xE9 elektrick\xE9 pole."
   - heading: "Magnetick\xE9 p\xF3ly"
     body: "Ty\u010Dov\xFD magnet m\xE1 severn\xED p\xF3l N (\u010Dasto \u010Derven\xFD) a ji\u017En\xED p\xF3l S (\u010Dasto modr\xFD).\nStejn\xE9 p\xF3ly se odpuzuj\xED, opa\u010Dn\xE9 p\u0159itahuj\xED.\n\nV t\xE9to simulaci si m\u016F\u017Ee\u0161 vz\xEDt ty\u010Dov\xFD magnet do ruky a pozorovat jeho vlastnosti."
   - heading: "Induk\u010Dn\xED \u010D\xE1ry"
     body: "Vn\u011B magnetu vedou \u010D\xE1ry od severn\xEDho p\xF3lu N k ji\u017En\xEDmu p\xF3lu S.\nUvnit\u0159 magnetu pokra\u010Duj\xED induk\u010Dn\xED \u010D\xE1ry od S k N.\n\nNikde neza\u010D\xEDnaj\xED ani nekon\u010D\xED a tvo\u0159\xED uzav\u0159en\xE9 smy\u010Dky."
   - heading: "Magnetick\xFD monop\xF3l"
-    body: "Kdybychom magnet rozd\u011Blili na dv\u011B \u010D\xE1sti, z\xEDsk\xE1me dva men\u0161\xED magnety, pro kter\xE9 plat\xED v\xFD\u0161e popsan\xE9 vlastnosti \u2013 nem\u016F\u017Ee tedy existovat magnetick\xFD monop\xF3l."
+    body: "Kdybychom magnet rozd\u011Blili na dv\u011B \u010D\xE1sti, z\xEDsk\xE1me dva men\u0161\xED magnety, pro kter\xE9 plat\xED v\xFD\u0161e popsan\xE9 vlastnosti. Samostatn\xFD magnetick\xFD p\xF3l (monop\xF3l) dosud nebyl pozorov\xE1n."
   heading: {fileID: 34461326}
   body: {fileID: 1836884415}
   btn_back: {fileID: 1511432475}
@@ -20997,9 +20997,9 @@ MonoBehaviour:
   - heading: "Kruhy kolem p\u0159\xEDm\xE9ho vodi\u010De"
     body: "Induk\u010Dn\xED \u010D\xE1ry kolem p\u0159\xEDm\xE9ho vodi\u010De tvo\u0159\xED soust\u0159edn\xE9 kru\u017Enice v rovin\xE1ch kolm\xFDch k vodi\u010Di."
   - heading: "Pravidlo prav\xE9 ruky"
-    body: "Kdy\u017E si rukou chytnete vodi\u010D (v realit\u011B pros\xEDm nezkou\u0161ejte) tak, \u017Ee palec prav\xE9 ruky ukazuje sm\u011Br proudu (od + k \u2212), ohnut\xE9 prsty ukazuj\xED sm\u011Br magnetick\xFDch induk\u010Dn\xEDch \u010Dar."
+    body: "Kdy\u017E si rukou chytne\u0161 vodi\u010D (v realit\u011B pros\xEDm nezkou\u0161ej) tak, \u017Ee palec prav\xE9 ruky ukazuje sm\u011Br proudu (od + k \u2212), ohnut\xE9 prsty ukazuj\xED sm\u011Br magnetick\xFDch induk\u010Dn\xEDch \u010Dar."
   - heading: "\u010C\xEDm je pole siln\u011Bj\u0161\xED?"
-    body: "V\u011Bt\u0161\xED proud znamen\xE1 siln\u011Bj\u0161\xED magnetick\xE9 pole.\nSe vzr\u016Fstaj\xEDc\xED vzd\xE1lenost\xED od vodi\u010De pole sl\xE1bne.\n\nPro dlouh\xFD p\u0159\xEDm\xFD vodi\u010D plat\xED\n\tB = \u03BC<sub>0</sub> \xB7 I / (2\u03C0 \xB7 d)."
+    body: "V\u011Bt\u0161\xED proud znamen\xE1 siln\u011Bj\u0161\xED magnetick\xE9 pole.\nSe vzr\u016Fstaj\xEDc\xED vzd\xE1lenost\xED od vodi\u010De pole sl\xE1bne.\n\nPro dlouh\xFD p\u0159\xEDm\xFD vodi\u010D plat\xED\n\t<i>B</i> = <i>\u03BC</i><sub>0</sub> \xB7 <i>I</i> / (2 \xB7 \u03C0 \xB7 <i>d</i>)"
   heading: {fileID: 986032880}
   body: {fileID: 1310931558}
   btn_back: {fileID: 829992265}
