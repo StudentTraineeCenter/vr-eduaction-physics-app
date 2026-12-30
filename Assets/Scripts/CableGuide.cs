@@ -1,4 +1,4 @@
-// Derived from OptimizedRopesAndCables (c) 2024 Ali Rasheed, MIT. See the bundled LICENSE.
+// Derived from OptimizedRopesAndCables (c) 2024 Ali Rasheed, MIT. See LICENSE-OptimizedRopesAndCables.txt.
 // Tvar ohebného vodiče: proloží řídicími body (úchopy) hladkou křivku Catmull–Rom a vykreslí ji.
 // Hlídá, aby se sousední úchopy od sebe nevzdálily a aby měl kabel stálou délku.
 // Úchopy, které uživatel nedrží, vrací zpět na kabel.

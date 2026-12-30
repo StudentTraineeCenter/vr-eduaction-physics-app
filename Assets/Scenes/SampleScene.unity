@@ -15072,6 +15072,7 @@ MonoBehaviour:
   stop_distance: 0.001
   layers: 3
   active: 0
+  editable: 0
 --- !u!4 &1223974665
 Transform:
   m_ObjectHideFlags: 0

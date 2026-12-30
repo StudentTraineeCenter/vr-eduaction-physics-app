@@ -64,6 +64,9 @@ public class Field_Lines : MonoBehaviour
     // Zda jsou siločáry zapnuté (ovládá páka).
     public bool active;
 
+    // Zda jde náboje vybrat, měnit a mazat. U magnetů vypnuto: jejich póly nelze upravit ani oddělit.
+    public bool editable = true;
+
     // Vyžádá přepočet v dalším snímku.
     bool dirty = true;
 
@@ -255,9 +258,11 @@ public class Field_Lines : MonoBehaviour
         dirty = true;
     }
 
-    // Zajistí, aby šel náboj vybrat a upravit ovladačem.
+    // Zajistí, aby šel náboj vybrat a upravit ovladačem (jen když je to povolené).
     void AttachChargeSelection(Transform point)
     {
+        if (!editable) return;
+
         ChargeSelection selection = point.GetComponent<ChargeSelection>();
         if (selection == null)
             selection = point.gameObject.AddComponent<ChargeSelection>();
