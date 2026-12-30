@@ -5370,13 +5370,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   pages:
-  - heading: "Modul: v\xEDcen\xE1bojov\xE9 elektrick\xE9 pole"
+  - heading: "V\xEDcen\xE1bojov\xE9 elektrick\xE9 pole"
     body: "V tomto modulu m\xE1\u0161 n\u011Bkolik elektrick\xFDch n\xE1boj\u016F, kter\xE9 m\u016F\u017Ee\u0161 zkoumat."
-  - heading: "Modul: v\xEDcen\xE1bojov\xE9 elektrick\xE9 pole"
+  - heading: "V\xEDcen\xE1bojov\xE9 elektrick\xE9 pole"
     body: "Nami\u0159 na n\xE1boj a stiskni spou\u0161\u0165. Na panelu zm\u011Bn\xED\u0161 jeho velikost nebo ho odstran\xED\u0161.\n\nBo\u010Dn\xEDm tla\u010D\xEDtkem ho chyt\xED\u0161 a p\u0159esune\u0161."
-  - heading: "Modul: v\xEDcen\xE1bojov\xE9 elektrick\xE9 pole"
+  - heading: "V\xEDcen\xE1bojov\xE9 elektrick\xE9 pole"
     body: "\u010Cerven\xE9 tla\u010D\xEDtko na zdi p\u0159id\xE1v\xE1 kladn\xE9 n\xE1boje, modr\xE9 p\u0159id\xE1v\xE1 z\xE1porn\xE9."
-  - heading: "Modul: v\xEDcen\xE1bojov\xE9 elektrick\xE9 pole"
+  - heading: "V\xEDcen\xE1bojov\xE9 elektrick\xE9 pole"
     body: "A\u017E bude\u0161 m\xEDt v\u0161e p\u0159ipraveno, zapni vykreslov\xE1n\xED silo\u010Dar pole p\xE1kou na zdi.\n\nA\u017E bude\u0161 odch\xE1zet, nezapome\u0148 ho vypnout."
   heading: {fileID: 1778283359}
   body: {fileID: 1990163481}
@@ -17365,13 +17365,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   pages:
-  - heading: "Modul: magnetick\xE9 pole kolem vodi\u010De"
+  - heading: "Magnetick\xE9 pole kolem vodi\u010De"
     body: "V tomto modulu m\xE1\u0161 ohebn\xFD vodi\u010D, kter\xFDm proch\xE1z\xED elektrick\xFD proud.\n\nProzkoum\xE1\u0161, jak\xE9 magnetick\xE9 pole kolem n\u011Bj vznik\xE1."
-  - heading: "Modul: magnetick\xE9 pole kolem vodi\u010De"
+  - heading: "Magnetick\xE9 pole kolem vodi\u010De"
     body: "Na vodi\u010Di je 8 \xFAchop\u016F. Nami\u0159 na n\u011Bkter\xFD z nich, chy\u0165 ho bo\u010Dn\xEDm tla\u010D\xEDtkem a p\u0159esu\u0148.\n\nVodi\u010D m\u016F\u017Ee\u0161 oh\xFDbat, ale jeho d\xE9lka se nem\u011Bn\xED."
-  - heading: "Modul: magnetick\xE9 pole kolem vodi\u010De"
+  - heading: "Magnetick\xE9 pole kolem vodi\u010De"
     body: "Zapni vykreslov\xE1n\xED induk\u010Dn\xEDch \u010Dar p\xE1kou na zdi.\n\nNejd\u0159\xEDv si prohl\xE9dni \u010D\xE1ry kolem rovn\xE9ho vodi\u010De, potom ho ohni a sleduj, jak se jejich tvar zm\u011Bn\xED."
-  - heading: "Modul: magnetick\xE9 pole kolem vodi\u010De"
+  - heading: "Magnetick\xE9 pole kolem vodi\u010De"
     body: "Modr\xE9 \u010D\xE1ry zn\xE1zor\u0148uj\xED slab\u0161\xED pole, \u010Derven\xE9 siln\u011Bj\u0161\xED."
   heading: {fileID: 1521294051}
   body: {fileID: 894382558}
@@ -22975,13 +22975,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   pages:
-  - heading: "Modul: elektrick\xE9 pole n\xE1boje"
+  - heading: "Elektrick\xE9 pole n\xE1boje"
     body: "V tomto modulu m\xE1\u0161 jeden kladn\xFD n\xE1boj.\n\nProzkoum\xE1\u0161, jak vypad\xE1 elektrick\xE9 pole kolem n\u011Bj."
-  - heading: "Modul: elektrick\xE9 pole n\xE1boje"
+  - heading: "Elektrick\xE9 pole n\xE1boje"
     body: "Zapni vykreslov\xE1n\xED silo\u010Dar p\xE1kou na zdi.\n\nN\xE1boj chy\u0165 bo\u010Dn\xEDm tla\u010D\xEDtkem, p\u0159esu\u0148 ho a sleduj, jak se silo\u010D\xE1ry pohybuj\xED s n\xEDm."
-  - heading: "Modul: elektrick\xE9 pole n\xE1boje"
+  - heading: "Elektrick\xE9 pole n\xE1boje"
     body: "Nami\u0159 na n\xE1boj a stiskni spou\u0161\u0165. Otev\u0159e se panel, kde zm\u011Bn\xED\u0161 jeho velikost.\n\nJak se zm\u011Bn\xED po\u010Det silo\u010Dar?"
-  - heading: "Modul: elektrick\xE9 pole n\xE1boje"
+  - heading: "Elektrick\xE9 pole n\xE1boje"
     body: "A\u017E bude\u0161 odch\xE1zet, nezapome\u0148 pole p\xE1kou vypnout."
   heading: {fileID: 1787982180}
   body: {fileID: 840358344}
@@ -25227,13 +25227,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   pages:
-  - heading: "Modul: magnetick\xE9 pole magnet\u016F"
+  - heading: "Magnetick\xE9 pole magnet\u016F"
     body: "V tomto modulu m\xE1\u0161 dva ty\u010Dov\xE9 magnety.\n\n\u010Cerven\xFD konec je severn\xED p\xF3l (N), modr\xFD ji\u017En\xED (S)."
-  - heading: "Modul: magnetick\xE9 pole magnet\u016F"
+  - heading: "Magnetick\xE9 pole magnet\u016F"
     body: "Zapni induk\u010Dn\xED \u010D\xE1ry p\xE1kou na zdi.\n\nMagnet chy\u0165 bo\u010Dn\xEDm tla\u010D\xEDtkem a ot\xE1\u010Dej j\xEDm."
-  - heading: "Modul: magnetick\xE9 pole magnet\u016F"
+  - heading: "Magnetick\xE9 pole magnet\u016F"
     body: "P\u0159ibli\u017E k sob\u011B opa\u010Dn\xE9 p\xF3ly, potom stejn\xE9. Jak se \u010D\xE1ry zm\u011Bn\xED?\n\nP\u0159itahov\xE1n\xED ani odpuzov\xE1n\xED neuc\xEDt\xED\u0161, simulace s\xEDly nepo\u010D\xEDt\xE1."
-  - heading: "Modul: magnetick\xE9 pole magnet\u016F"
+  - heading: "Magnetick\xE9 pole magnet\u016F"
     body: "A\u017E bude\u0161 odch\xE1zet, nezapome\u0148 pole p\xE1kou vypnout."
   heading: {fileID: 422286141}
   body: {fileID: 1736307732}

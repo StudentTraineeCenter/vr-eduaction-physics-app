@@ -37,6 +37,9 @@ public class Menu : MonoBehaviour
     // Index zobrazené stránky.
     int i;
 
+    // Číslo stránky mezi tlačítky, např. "6 / 9"; vytváří se kódem.
+    TMP_Text page_number;
+
     // Připojí licenční stránky (pokud jsou zapnuté), nastaví vzhled a zobrazí první stránku.
     void Start()
     {
@@ -47,6 +50,7 @@ public class Menu : MonoBehaviour
             pages = all.ToArray();
         }
         ConfigureStyle();
+        CreatePageNumber();
         btn_next.onClick.AddListener(Next);
         btn_back.onClick.AddListener(Back);
         Show();
@@ -58,10 +62,10 @@ public class Menu : MonoBehaviour
         if (heading != null)
         {
             heading.enableAutoSizing = false;
-            heading.fontSize = UITheme.HeadingSize;
+            heading.fontSize = UITheme.PageHeadingSize;
             heading.fontStyle = FontStyles.Bold;
             heading.color = UITheme.Heading;
-            heading.alignment = TextAlignmentOptions.Center;
+            heading.alignment = TextAlignmentOptions.Left;
             heading.textWrappingMode = TextWrappingModes.Normal;
             Place(heading, new Vector2(0f, 195f), new Vector2(690f, 90f));
         }
@@ -88,6 +92,27 @@ public class Menu : MonoBehaviour
 
         ConfigureButton(btn_back);
         ConfigureButton(btn_next);
+    }
+
+    // Vytvoří číslo stránky ve stejné výšce jako tlačítka; jednostránkový panel ho nemá.
+    void CreatePageNumber()
+    {
+        if (pages.Length <= 1)
+            return;
+
+        GameObject label = new GameObject("Page Number", typeof(RectTransform), typeof(TextMeshProUGUI));
+        label.layer = btn_back.gameObject.layer;
+        label.transform.SetParent(btn_back.transform.parent, false);
+
+        page_number = label.GetComponent<TMP_Text>();
+        page_number.font = body.font;
+        page_number.fontSize = UITheme.PageNumberSize;
+        page_number.color = UITheme.PageNumber;
+        page_number.alignment = TextAlignmentOptions.Center;
+        page_number.raycastTarget = false;
+
+        float button_height = btn_back.GetComponent<RectTransform>().anchoredPosition.y;
+        Place(page_number, new Vector2(0f, button_height), new Vector2(200f, 72f));
     }
 
     // Umístí text vzhledem ke středu panelu a zruší okraje nastavené ve scéně.
@@ -145,6 +170,8 @@ public class Menu : MonoBehaviour
     {
         heading.text = pages[i].heading;
         body.text = UITheme.Highlight(pages[i].body.Trim());
+        if (page_number != null)
+            page_number.text = $"{i + 1} / {pages.Length}";
         btn_back.gameObject.SetActive(i > 0);
         if (remove_panel)
             btn_next_text.text = i == pages.Length - 1 ? "Začít" : "Další";
