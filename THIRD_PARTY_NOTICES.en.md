@@ -16,7 +16,7 @@ State of the repository as of 30 December 2026.
 | Component | Author / source | License | Location |
 |---|---|---|---|
 | Hand models and animations | Meta (Oculus Sample Framework), downloaded from the package accompanying the video tutorial: https://drive.google.com/file/d/1cZn67HwxYs0z_pur8vamxQaK_BRtJp7h/view (accessed 30 December 2026) | Meta Platform Technologies SDK License, https://developers.meta.com/vr/licenses/oculussdk/ . Copyright © Meta Platform Technologies, LLC and its affiliates. All rights reserved. | `Assets/Animated Hands/` |
-| SciFi Brick (2k, 16b) | AMD GPUOpen MaterialX Library, https://matlib.gpuopen.com (accessed 30 December 2026); material author not stated, material page unavailable | The license of this particular material could not be verified; the library states permissive licenses | `Assets/SciFi_Brick.mtlx`, `Assets/textures/Floor/` |
+| SciFi Brick (2k, 16b) | AMD GPUOpen MaterialX Library, https://matlib.gpuopen.com (accessed 30 December 2026); material author not stated, material page unavailable | The license of this particular material could not be verified; the library states permissive licenses | `Assets/textures/Floor/` |
 | Sci-fi Pipes 001 (MetallicSmooth assembled from the original maps) | Katsukagi, 3D TEXTURES, https://3dtextures.me/2021/09/29/sci-fi-pipes-001/ (accessed 30 December 2026) | CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/ | `Assets/textures/Pipes/` |
 | Liberation Sans | © 2010 Google Corporation, © 2012 Red Hat, Inc. | SIL OFL 1.1, text in `Assets/TextMesh Pro/Fonts/LiberationSans - OFL.txt` | `Assets/TextMesh Pro/Fonts/` |
 

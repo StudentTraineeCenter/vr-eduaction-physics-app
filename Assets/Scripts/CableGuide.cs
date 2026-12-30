@@ -1,10 +1,12 @@
 // Derived from OptimizedRopesAndCables (c) 2024 Ali Rasheed, MIT. See the bundled LICENSE.
 // Tvar ohebného vodiče: proloží řídicími body (úchopy) hladkou křivku Catmull–Rom a vykreslí ji.
 // Hlídá, aby se sousední úchopy od sebe nevzdálily a aby měl kabel stálou délku.
+// Úchopy, které uživatel nedrží, vrací zpět na kabel.
 // Při změně tvaru to oznámí událostí OnShapeChanged (využívá ji CableElectricField).
 
 using System;
 using UnityEngine;
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 [ExecuteAlways]
 [RequireComponent(typeof(LineRenderer))]
@@ -27,6 +29,11 @@ public class CableGuide : MonoBehaviour
     [Tooltip("Cable length in world units. Set to 0 to use the cable's length at startup.")]
     public float target_length;
 
+    // Návrat puštěných úchopů: rychlost roste se vzdáleností od kabelu (1/s) až po maximum (m/s).
+    [Header("Grip return")]
+    [Min(0f)] public float return_speed = 8f;
+    [Min(0f)] public float max_return_speed = 3f;
+
     // Vyvolá se po každém přepočtu tvaru.
     public event Action OnShapeChanged;
 
@@ -45,6 +52,11 @@ public class CableGuide : MonoBehaviour
     // Skutečné polohy úchopů při posledním přepočtu. Křivka se od nich může lišit (omezení délky),
     // proto se pohyb pozná podle nich, ne podle previous_positions.
     Vector3[] previous_grip_positions;
+
+    // Vektor od úchopu k jeho místu na kabelu, platný k poslednímu přepočtu.
+    Vector3[] grip_gaps;
+    Rigidbody[] grip_bodies;
+    XRBaseInteractable[] grip_interactables;
     bool[] moved_control_points;
 
     // Největší dovolené vzdálenosti sousedních úchopů (podle rozložení na začátku).
@@ -95,6 +107,7 @@ public class CableGuide : MonoBehaviour
         for (int i = 0; i < control_points.Length; i++)
             current_positions[i] = control_points[i].position;
         CaptureControlPointDistances();
+        CaptureGrips();
         if (target_length <= 0f)
             target_length = MeasureSplineLength(current_positions);
         previous_target_length = target_length;
@@ -135,7 +148,32 @@ public class CableGuide : MonoBehaviour
         ConstrainControlPointDistances();
         RecalculatePoints();
         Array.Copy(current_positions, previous_positions, current_positions.Length);
+        for (int i = 0; i < grip_gaps.Length; i++)
+            grip_gaps[i] = current_positions[i] - previous_grip_positions[i];
         OnShapeChanged?.Invoke();
+    }
+
+    // Vrací puštěné úchopy na kabel. Mění jen rychlost, takže je dál zastaví podlaha i předměty.
+    void FixedUpdate()
+    {
+        if (grip_gaps == null) return;
+
+        for (int i = 0; i < grip_gaps.Length; i++)
+        {
+            Rigidbody body = grip_bodies[i];
+            if (body == null || body.isKinematic) continue;
+            if (grip_interactables[i] != null && grip_interactables[i].isSelected) continue;
+
+            float distance = grip_gaps[i].magnitude;
+            if (distance <= change_threshold) continue;
+
+            // Doplní se jen chybějící rychlost směrem ke kabelu; pohyb do stran a pád zůstávají.
+            Vector3 direction = grip_gaps[i] / distance;
+            float wanted = Mathf.Min(distance * return_speed, max_return_speed);
+            float missing = wanted - Vector3.Dot(body.linearVelocity, direction);
+            if (missing > 0f)
+                body.linearVelocity += direction * missing;
+        }
     }
 
     // Ověří nastavení a po změně počtu úchopů nebo dělení znovu vytvoří pole.
@@ -165,6 +203,8 @@ public class CableGuide : MonoBehaviour
             previous_positions.Length == control_points.Length &&
             previous_grip_positions != null &&
             previous_grip_positions.Length == control_points.Length &&
+            grip_gaps != null &&
+            grip_gaps.Length == control_points.Length &&
             moved_control_points != null &&
             moved_control_points.Length == control_points.Length &&
             max_control_point_distances != null &&
@@ -188,6 +228,7 @@ public class CableGuide : MonoBehaviour
         line_renderer.positionCount = expected_point_count;
         first_update = true;
         CaptureControlPointDistances();
+        CaptureGrips();
         return true;
     }
 
@@ -196,6 +237,19 @@ public class CableGuide : MonoBehaviour
     {
         for (int i = 0; i < max_control_point_distances.Length; i++)
             max_control_point_distances[i] = Vector3.Distance(control_points[i].position, control_points[i + 1].position);
+    }
+
+    // Najde u úchopů fyzikální těleso a komponentu pro uchopení.
+    void CaptureGrips()
+    {
+        grip_gaps = new Vector3[control_points.Length];
+        grip_bodies = new Rigidbody[control_points.Length];
+        grip_interactables = new XRBaseInteractable[control_points.Length];
+        for (int i = 0; i < control_points.Length; i++)
+        {
+            grip_bodies[i] = control_points[i].GetComponent<Rigidbody>();
+            grip_interactables[i] = control_points[i].GetComponent<XRBaseInteractable>();
+        }
     }
 
     // Přitáhne body křivky, které jsou od sebe dál, než je dovoleno. Opravuje hlavně ten,
@@ -334,7 +388,7 @@ public class CableGuide : MonoBehaviour
         line_renderer.SetPositions(Points);
     }
 
-    // Uloží upravené polohy vnitřních bodů křivky (samotné úchopy ve scéně neposouvá).
+    // Uloží upravené polohy vnitřních bodů křivky (úchopy ve scéně k nim vrací FixedUpdate).
     void ApplyConstrainedControlPoints(float offsetScale)
     {
         for (int i = 1; i < current_positions.Length - 1; i++)
