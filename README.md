@@ -1,4 +1,6 @@
 # VR Education Electromagnetic App
+*English version below.*
+
 Aplikace je tvořena v Unity s využitím Unity XR Interaction Toolkit. Skládá se z uvítacího hubu, ve kterém je popis simulace a návod na ovládání, a ze čtyř modulů:
  
 ### Siločáry kolem kladného náboje
