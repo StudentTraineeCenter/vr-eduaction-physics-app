@@ -64,6 +64,10 @@ public class CableElectricField : MonoBehaviour
     Vector3[] buf;
     LineRenderer[] lines;
     bool done;
+
+    // Zda jsou čáry zapnuté (ovládá páka).
+    public bool active;
+
     float prev_current;
 
     void OnValidate()
@@ -78,7 +82,7 @@ public class CableElectricField : MonoBehaviour
 
         if (cable == null)
         {
-            Debug.LogWarning("Magnetické Field: chybí odkaz na vodič.");
+            Debug.LogWarning("CableElectricField: chybí odkaz na vodič.", this);
             enabled = false;
             return;
         }
@@ -115,6 +119,7 @@ public class CableElectricField : MonoBehaviour
             lr.positionCount = 0;
             lr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             lr.receiveShadows = false;
+            lr.enabled = active;
             lines[i] = lr;
         }
         prev_current = current;
@@ -125,6 +130,19 @@ public class CableElectricField : MonoBehaviour
         RecomputeSources();
     }
 
+    // Zapne nebo vypne čáry; volá ji páka.
+    public void SetFieldVisible(bool on)
+    {
+        active = on;
+        if (lines == null) return;
+
+        for (int i = 0; i < lines.Length; i++)
+            if (lines[i] != null) lines[i].enabled = on;
+
+        // Vypnuté čáry se nepřepočítávají, proto se po zapnutí musí obnovit.
+        if (on && done) PrepocitejCary();
+    }
+
     // Po změně proudu překreslí čáry. Změnu tvaru vodiče hlásí událost CableGuide.
     void Update()
     {
@@ -133,7 +151,7 @@ public class CableElectricField : MonoBehaviour
         if (done && !Mathf.Approximately(current, prev_current))
         {
             prev_current = current;
-            PrepocitejCary();
+            if (active) PrepocitejCary();
         }
     }
     void OnEnable()
@@ -164,7 +182,7 @@ public class CableElectricField : MonoBehaviour
             current_vector[i] = points[i+1] - points[i];
         }
         done = true;
-        PrepocitejCary();
+        if (active) PrepocitejCary();
     }
 
     // Pomůcka v editoru: zobrazí úseky, ze kterých se pole počítá.

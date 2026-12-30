@@ -30,7 +30,7 @@ Licence Unity Companion License (https://unity.com/legal/licenses/unity-companio
 - AR Foundation 6.6.2
 - TextMesh Pro (shadery a zdroje v `Assets/TextMesh Pro/`)
 - Ostatní balíčky viz `Packages/manifest.json`
-- Obsah ze šablony Unity (URP): `Assets/Readme.asset`, `Assets/Settings/`, `Assets/InputSystem_Actions.inputactions`
+- Obsah ze šablony Unity (URP): `Assets/Settings/`, `Assets/InputSystem_Actions.inputactions`
 
 Některé balíčky (např. XR Interaction Toolkit, URP, OpenXR, Oculus XR) obsahují i vlastní soubor `Third Party Notices.md`.
 

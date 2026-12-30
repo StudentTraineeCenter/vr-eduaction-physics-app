@@ -1,15 +1,10 @@
 // Fyzika elektrického pole bodových nábojů: intenzita pole a sledování jedné siločáry.
 // Vykreslování zajišťuje Field_Lines.
 
-using JetBrains.Annotations;
-using Unity.Burst.CompilerServices;
 using UnityEngine;
 
-public class Field : MonoBehaviour
+public static class Field
 {
-    // Povoluje uzavírání čar; uplatní se spolu s volbou loop ve Field_Lines.
-    public bool loop;
-
     // Pole jednoho náboje q v bodě p: E = q · r / |r|³.
     // Konstanta 1/(4πε₀) je vynechaná, protože na tvar siločar nemá vliv.
     public static Vector3 OfOne(Vector3 p, Vector3 charge_pos, float q) 

@@ -41,6 +41,10 @@ public class CableGuide : MonoBehaviour
     LineRenderer line_renderer;
     Vector3[] current_positions;
     Vector3[] previous_positions;
+
+    // Skutečné polohy úchopů při posledním přepočtu. Křivka se od nich může lišit (omezení délky),
+    // proto se pohyb pozná podle nich, ne podle previous_positions.
+    Vector3[] previous_grip_positions;
     bool[] moved_control_points;
 
     // Největší dovolené vzdálenosti sousedních úchopů (podle rozložení na začátku).
@@ -49,14 +53,11 @@ public class CableGuide : MonoBehaviour
     // Vyhnutí jednotlivých úchopů od přímky mezi konci; jeho zvětšováním se dorovnává délka.
     Vector3[] length_offsets;
     Vector3[] candidate_points;
-    Transform start_anchor_transform;
-    Transform end_anchor_transform;
     Vector3 start_anchor_position;
     Vector3 end_anchor_position;
     float previous_target_length;
     bool first_update = true;
     bool configuration_warning_logged;
-    bool anchors_initialized;
     bool length_warning_logged;
 
     // Zkontroluje úchopy, připraví pole a zapamatuje výchozí rozestupy a délku.
@@ -86,6 +87,7 @@ public class CableGuide : MonoBehaviour
         line_renderer.positionCount = Points.Length;
         current_positions = new Vector3[control_points.Length];
         previous_positions = new Vector3[control_points.Length];
+        previous_grip_positions = new Vector3[control_points.Length];
         moved_control_points = new bool[control_points.Length];
         max_control_point_distances = new float[control_points.Length - 1];
         length_offsets = new Vector3[control_points.Length];
@@ -95,7 +97,6 @@ public class CableGuide : MonoBehaviour
         CaptureControlPointDistances();
         if (target_length <= 0f)
             target_length = MeasureSplineLength(current_positions);
-        CaptureAnchors();
         previous_target_length = target_length;
     }
 
@@ -117,12 +118,9 @@ public class CableGuide : MonoBehaviour
             current_positions[point_index] = control_points[point_index].position;
             moved_control_points[point_index] =
                 (current_positions[point_index] - previous_positions[point_index]).sqrMagnitude > squared_threshold;
-            if (moved_control_points[point_index])
+            if ((current_positions[point_index] - previous_grip_positions[point_index]).sqrMagnitude > squared_threshold)
                 has_changed = true;
         }
-
-        if (ConstrainControlPointDistances())
-            has_changed = true;
 
         if (!Mathf.Approximately(target_length, previous_target_length))
         {
@@ -133,6 +131,8 @@ public class CableGuide : MonoBehaviour
         if (!has_changed) return;
 
         first_update = false;
+        Array.Copy(current_positions, previous_grip_positions, current_positions.Length);
+        ConstrainControlPointDistances();
         RecalculatePoints();
         Array.Copy(current_positions, previous_positions, current_positions.Length);
         OnShapeChanged?.Invoke();
@@ -163,6 +163,8 @@ public class CableGuide : MonoBehaviour
             current_positions.Length == control_points.Length &&
             previous_positions != null &&
             previous_positions.Length == control_points.Length &&
+            previous_grip_positions != null &&
+            previous_grip_positions.Length == control_points.Length &&
             moved_control_points != null &&
             moved_control_points.Length == control_points.Length &&
             max_control_point_distances != null &&
@@ -173,15 +175,11 @@ public class CableGuide : MonoBehaviour
             candidate_points.Length == expected_point_count &&
             Points != null &&
             Points.Length == expected_point_count)
-        {
-            if (start_anchor_transform != control_points[0] ||
-                end_anchor_transform != control_points[control_points.Length - 1])
-                CaptureAnchors();
             return true;
-        }
 
         current_positions = new Vector3[control_points.Length];
         previous_positions = new Vector3[control_points.Length];
+        previous_grip_positions = new Vector3[control_points.Length];
         moved_control_points = new bool[control_points.Length];
         max_control_point_distances = new float[control_points.Length - 1];
         length_offsets = new Vector3[control_points.Length];
@@ -190,7 +188,6 @@ public class CableGuide : MonoBehaviour
         line_renderer.positionCount = expected_point_count;
         first_update = true;
         CaptureControlPointDistances();
-        CaptureAnchors();
         return true;
     }
 
@@ -201,11 +198,10 @@ public class CableGuide : MonoBehaviour
             max_control_point_distances[i] = Vector3.Distance(control_points[i].position, control_points[i + 1].position);
     }
 
-    // Přitáhne úchopy, které jsou od sebe dál, než je dovoleno. Opravuje hlavně ten,
-    // kterým uživatel nepohnul; v několika průchodech, protože oprava ovlivní sousedy.
-    bool ConstrainControlPointDistances()
+    // Přitáhne body křivky, které jsou od sebe dál, než je dovoleno. Opravuje hlavně ten,
+    // kterým uživatel pohnul; v několika průchodech, protože oprava ovlivní sousedy.
+    void ConstrainControlPointDistances()
     {
-        bool changed = false;
         int iteration_count = current_positions.Length * 4;
 
         for (int iteration = 0; iteration < iteration_count; iteration++)
@@ -238,27 +234,11 @@ public class CableGuide : MonoBehaviour
                     current_positions[i + 1] -= correction;
                 }
                 correctedThisIteration = true;
-                changed = true;
             }
 
             if (!correctedThisIteration)
                 break;
         }
-
-        if (!changed)
-            return false;
-
-        return true;
-    }
-
-    // Zapamatuje koncové body kabelu.
-    void CaptureAnchors()
-    {
-        start_anchor_transform = control_points[0];
-        end_anchor_transform = control_points[control_points.Length - 1];
-        start_anchor_position = start_anchor_transform.position;
-        end_anchor_position = end_anchor_transform.position;
-        anchors_initialized = true;
     }
 
     // Varování o špatném nastavení vypíše jen jednou.
@@ -273,9 +253,6 @@ public class CableGuide : MonoBehaviour
     // Spočítá křivku se zadanou délkou a zapíše ji do LineRendereru.
     void RecalculatePoints()
     {
-        if (!anchors_initialized)
-            CaptureAnchors();
-
         int control_point_count = current_positions.Length;
         start_anchor_position = current_positions[0];
         end_anchor_position = current_positions[control_point_count - 1];
@@ -357,7 +334,7 @@ public class CableGuide : MonoBehaviour
         line_renderer.SetPositions(Points);
     }
 
-    // Zapíše upravené polohy vnitřních úchopů.
+    // Uloží upravené polohy vnitřních bodů křivky (samotné úchopy ve scéně neposouvá).
     void ApplyConstrainedControlPoints(float offsetScale)
     {
         for (int i = 1; i < current_positions.Length - 1; i++)

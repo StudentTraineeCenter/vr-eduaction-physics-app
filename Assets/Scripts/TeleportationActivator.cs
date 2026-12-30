@@ -17,7 +17,12 @@ public class TeleportationActivator : MonoBehaviour
     {
         teleport_interacor.gameObject.SetActive(false);
         teleport_activator_action.action.performed += ActionPerformed;
+    }
 
+    // Akce žije i po zániku objektu, proto se odběr musí zrušit.
+    void OnDestroy()
+    {
+        teleport_activator_action.action.performed -= ActionPerformed;
     }
 
     // Aktivace: zobrazí paprsek.

@@ -8,9 +8,6 @@ using UnityEngine.XR.Interaction.Toolkit.UI;
 
 public class ChargeSelectionPanel : MonoBehaviour
 {
-    const float MinMagnitude = 0.1f;
-    const float MaxMagnitude = 3f;
-
     ChargeSelection selectedCharge;
     Slider magnitudeSlider;
     TMP_Text magnitudeText;
@@ -82,12 +79,10 @@ public class ChargeSelectionPanel : MonoBehaviour
 
         magnitudeSlider = CreateSlider(root);
         RectTransform sliderRect = magnitudeSlider.GetComponent<RectTransform>();
-        sliderRect.anchorMin = new Vector2(0.5f, 0.5f);
-        sliderRect.anchorMax = new Vector2(0.5f, 0.5f);
         sliderRect.anchoredPosition = new Vector2(0f, 5f);
         sliderRect.sizeDelta = new Vector2(430f, 40f);
-        magnitudeSlider.minValue = MinMagnitude;
-        magnitudeSlider.maxValue = MaxMagnitude;
+        magnitudeSlider.minValue = ChargeSelection.MinMagnitude;
+        magnitudeSlider.maxValue = ChargeSelection.MaxMagnitude;
         magnitudeSlider.onValueChanged.AddListener(OnMagnitudeChanged);
 
         CreateButton(root, "RemoveCharge", "Odstranit", new Vector2(-115f, -100f), new Vector2(190f, 64f),
@@ -136,7 +131,7 @@ public class ChargeSelectionPanel : MonoBehaviour
     }
 
     // Vytvoří tlačítko s popiskem a akcí.
-    Button CreateButton(RectTransform parent, string name, string label, Vector2 position, Vector2 size, Color color, UnityEngine.Events.UnityAction onClick)
+    void CreateButton(RectTransform parent, string name, string label, Vector2 position, Vector2 size, Color color, UnityEngine.Events.UnityAction onClick)
     {
         GameObject buttonObject = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
         RectTransform rect = buttonObject.GetComponent<RectTransform>();
@@ -152,9 +147,7 @@ public class ChargeSelectionPanel : MonoBehaviour
         button.targetGraphic = image;
         button.onClick.AddListener(onClick);
 
-        TMP_Text text = CreateText(rect, "Label", label, UITheme.ButtonSize, Vector2.zero, size, Color.white);
-        text.raycastTarget = false;
-        return button;
+        CreateText(rect, "Label", label, UITheme.ButtonSize, Vector2.zero, size, Color.white);
     }
 
     // Vytvoří textový prvek.
@@ -171,8 +164,7 @@ public class ChargeSelectionPanel : MonoBehaviour
         TMP_Text text = textObject.GetComponent<TMP_Text>();
         text.text = value;
         text.fontSize = fontSize;
-        text.fontStyle = name == "Title" || name == "Magnitude" ? FontStyles.Bold : FontStyles.Normal;
-        if (name == "Label") text.fontStyle = FontStyles.Bold;
+        text.fontStyle = FontStyles.Bold;
         text.color = color;
         text.alignment = TextAlignmentOptions.Center;
         text.raycastTarget = false;

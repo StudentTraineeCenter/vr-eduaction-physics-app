@@ -30,7 +30,7 @@ Unity Companion License (https://unity.com/legal/licenses/unity-companion-licens
 - AR Foundation 6.6.2
 - TextMesh Pro (shaders and resources in `Assets/TextMesh Pro/`)
 - For other packages see `Packages/manifest.json`
-- Content from the Unity template (URP): `Assets/Readme.asset`, `Assets/Settings/`, `Assets/InputSystem_Actions.inputactions`
+- Content from the Unity template (URP): `Assets/Settings/`, `Assets/InputSystem_Actions.inputactions`
 
 Some packages (e.g. XR Interaction Toolkit, URP, OpenXR, Oculus XR) also contain their own `Third Party Notices.md` file.
 

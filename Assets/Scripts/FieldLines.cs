@@ -67,14 +67,9 @@ public class Field_Lines : MonoBehaviour
     // Vyžádá přepočet v dalším snímku.
     bool dirty = true;
 
-    [SerializeField] private Field field;
-
     // Připraví pole poloh a přidá nábojům možnost výběru.
     void Awake()
     {
-        if (field == null)
-            field = GetComponent<Field>();
-
         last_pos = charge_point == null
             ? Array.Empty<Vector3>()
             : new Vector3[charge_point.Length];
@@ -191,8 +186,6 @@ public class Field_Lines : MonoBehaviour
     // Přepočítá body existujících čar a umístí šipky.
     public void Rebuild()
     {
-        bool baseLoop = loop && (field == null || field.loop);
-
         for (int i = 0; i < lines.Count; i++)
         {
             if (charge_point[sourceIdx[i]] == null)
@@ -203,7 +196,7 @@ public class Field_Lines : MonoBehaviour
             lines[i].positionCount = n;
             for (int point = 0; point < n; point++)
                 lines[i].SetPosition(point, buffer[point]);
-            lines[i].loop = baseLoop && !stoppedByWeakField;
+            lines[i].loop = loop && !stoppedByWeakField;
             if (arrows[i] == null) continue;
 
             arrows[i].gameObject.SetActive(active && n > 1);

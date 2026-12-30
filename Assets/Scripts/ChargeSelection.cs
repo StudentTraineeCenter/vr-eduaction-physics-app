@@ -10,8 +10,8 @@ using UnityEngine.XR.Interaction.Toolkit.Interactors;
 public class ChargeSelection : MonoBehaviour
 {
     // Rozsah velikosti náboje, kterou lze nastavit.
-    const float MinMagnitude = 0.1f;
-    const float MaxMagnitude = 3f;
+    public const float MinMagnitude = 0.1f;
+    public const float MaxMagnitude = 3f;
 
     // Jeden panel společný pro všechny náboje; vytvoří se při prvním použití.
     static ChargeSelectionPanel panel;

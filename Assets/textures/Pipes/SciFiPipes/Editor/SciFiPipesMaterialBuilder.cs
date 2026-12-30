@@ -1,6 +1,5 @@
 // Nástroj editoru (Tools > SciFi Lab > Vytvořit materiál Pipes): vytvoří URP materiál potrubí.
 // Do aplikace se nesestavuje.
-// Pozor: cesty míří na Assets/SciFiPipes, ale textury jsou v Assets/textures/Pipes/SciFiPipes.
 
 #if UNITY_EDITOR
 using UnityEditor;
@@ -9,8 +8,8 @@ using UnityEngine;
 public static class SciFiPipesMaterialBuilder
 {
     // Vstupní a výstupní složka.
-    const string TexDir = "Assets/SciFiPipes/Textures/";
-    const string MatDir = "Assets/SciFiPipes/Materials";
+    const string TexDir = "Assets/textures/Pipes/SciFiPipes/Textures/";
+    const string MatDir = "Assets/textures/Pipes/SciFiPipes/Materials";
 
     // Nastaví import textur a sestaví materiál.
     [MenuItem("Tools/SciFi Lab/Vytvořit materiál Pipes")]
@@ -27,7 +26,7 @@ public static class SciFiPipesMaterialBuilder
         Config("SciFi_Pipes_Height.png",         TextureImporterType.Default,   false);
 
         if (!AssetDatabase.IsValidFolder(MatDir))
-            AssetDatabase.CreateFolder("Assets/SciFiPipes", "Materials");
+            AssetDatabase.CreateFolder("Assets/textures/Pipes/SciFiPipes", "Materials");
 
         var m = new Material(lit) { name = "SciFi_Pipes" };
         m.SetTexture("_BaseMap",          Load("SciFi_Pipes_Albedo.png"));
