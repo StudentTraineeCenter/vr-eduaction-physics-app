@@ -1,6 +1,7 @@
 // Plovoucí panel vedle vybraného náboje: posuvník velikosti, tlačítka Odstranit a Zavřít.
 // Celé uživatelské rozhraní se vytváří kódem, ve scéně ani v prefabu připravené není.
 
+using System.Globalization;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -186,7 +187,13 @@ public class ChargeSelectionPanel : MonoBehaviour
     void UpdateMagnitudeText(float chargeValue)
     {
         string color = ColorUtility.ToHtmlStringRGB(chargeValue < 0f ? UITheme.Negative : UITheme.Positive);
-        magnitudeText.text = $"Hodnota náboje: <color=#{color}>{chargeValue:+0.0;-0.0}</color>";
+        magnitudeText.text = $"Hodnota náboje: <color=#{color}>{FormatCharge(chargeValue)}</color> (relativní)";
+    }
+
+    // Pevný formát, aby desetinná čárka a znak minus nezávisely na jazyku headsetu.
+    static string FormatCharge(float chargeValue)
+    {
+        return chargeValue.ToString("+0.0;\u22120.0", CultureInfo.InvariantCulture).Replace('.', ',');
     }
 
     // Zavře panel a náboj odstraní.

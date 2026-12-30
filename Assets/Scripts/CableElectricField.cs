@@ -44,9 +44,10 @@ public class CableElectricField : MonoBehaviour
 
     // Barva čáry: od weak (slabé pole) po strong; plné barvy strong dosáhne pole
     // odpovídající přímému vodiči ve vzdálenosti reference_distance (m).
+    // Červená a modrá se nepoužívají, protože jinde značí kladný a záporný náboj.
     public float reference_distance = 0.1f;
-    public Color32 weak = new Color32(51, 102, 255, 255);
-    public Color32 strong = new Color32(255, 64, 0, 255);
+    public Color32 weak = new Color32(70, 50, 120, 255);
+    public Color32 strong = new Color32(240, 190, 110, 255);
 
     // Konstanta μ₀/4π v T·m/A.
     const float MU0_OVER_4PI = 1e-7f;

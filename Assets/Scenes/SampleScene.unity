@@ -2091,16 +2091,16 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 168304068}
   m_LocalRotation: {x: 0, y: -0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: 0, z: -0.083}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 3.3333333, y: 2, z: 8.227067}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1207683628}
   m_LocalEulerAnglesHint: {x: 0, y: -90, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.55, y: 0}
-  m_SizeDelta: {x: 20, y: 5}
+  m_AnchoredPosition: {x: 0.55, y: 0.325}
+  m_SizeDelta: {x: 0.28, y: 0.165}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &168304070
 MonoBehaviour:
@@ -2122,7 +2122,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Zapnout elektromagnetismus
+  m_text: "Zobrazit silo\u010D\xE1ry"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -2149,8 +2149,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 0.8
-  m_fontSizeBase: 0.8
+  m_fontSize: 0.5
+  m_fontSizeBase: 0.5
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -2162,7 +2162,7 @@ MonoBehaviour:
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: -10
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -2188,7 +2188,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 9.610817, y: 2.0431812, z: 9.440543, w: 2.7196975}
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   _SortingLayer: 0
@@ -4829,7 +4829,7 @@ MonoBehaviour:
   - heading: "V\xEDcen\xE1bojov\xE9 elektrick\xE9 pole"
     body: "V tomto modulu si m\u016F\u017Ee\u0161 tla\u010D\xEDtky na prot\u011Bj\u0161\xED zdi p\u0159id\xE1vat elektrick\xE9 n\xE1boje a zkoumat, jak na sebe navz\xE1jem p\u016Fsob\xED."
   - heading: "Skl\xE1d\xE1n\xED elektrick\xFDch pol\xED"
-    body: "Ka\u017Ed\xFD n\xE1boj vytv\xE1\u0159\xED sv\xE9 pole. V\xFDsledn\xE9 pole je vektorov\xFDm sou\u010Dtem:\n\tE = E<sub>1</sub> + E<sub>2</sub> + E<sub>3</sub>\n\nS\u010D\xEDtaj\xED se vektory, ne pouze jejich velikosti."
+    body: "Ka\u017Ed\xFD n\xE1boj vytv\xE1\u0159\xED sv\xE9 pole. V\xFDsledn\xE9 pole je vektorov\xFDm sou\u010Dtem:\n\t<b><i>E</i></b> = <b><i>E</i></b><sub>1</sub> + <b><i>E</i></b><sub>2</sub> + <b><i>E</i></b><sub>3</sub>\n\nS\u010D\xEDtaj\xED se vektory, ne pouze jejich velikosti."
   heading: {fileID: 482988940}
   body: {fileID: 359760825}
   btn_back: {fileID: 388223560}
@@ -5370,13 +5370,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   pages:
-  - heading: "Modul: v\xEDcen\xE1bojov\xE9 elektrick\xE9 pole"
+  - heading: "V\xEDcen\xE1bojov\xE9 elektrick\xE9 pole"
     body: "V tomto modulu m\xE1\u0161 n\u011Bkolik elektrick\xFDch n\xE1boj\u016F, kter\xE9 m\u016F\u017Ee\u0161 zkoumat."
-  - heading: "Modul: v\xEDcen\xE1bojov\xE9 elektrick\xE9 pole"
+  - heading: "V\xEDcen\xE1bojov\xE9 elektrick\xE9 pole"
     body: "Nami\u0159 na n\xE1boj a stiskni spou\u0161\u0165. Na panelu zm\u011Bn\xED\u0161 jeho velikost nebo ho odstran\xED\u0161.\n\nBo\u010Dn\xEDm tla\u010D\xEDtkem ho chyt\xED\u0161 a p\u0159esune\u0161."
-  - heading: "Modul: v\xEDcen\xE1bojov\xE9 elektrick\xE9 pole"
+  - heading: "V\xEDcen\xE1bojov\xE9 elektrick\xE9 pole"
     body: "\u010Cerven\xE9 tla\u010D\xEDtko na zdi p\u0159id\xE1v\xE1 kladn\xE9 n\xE1boje, modr\xE9 p\u0159id\xE1v\xE1 z\xE1porn\xE9."
-  - heading: "Modul: v\xEDcen\xE1bojov\xE9 elektrick\xE9 pole"
+  - heading: "V\xEDcen\xE1bojov\xE9 elektrick\xE9 pole"
     body: "A\u017E bude\u0161 m\xEDt v\u0161e p\u0159ipraveno, zapni vykreslov\xE1n\xED silo\u010Dar pole p\xE1kou na zdi.\n\nA\u017E bude\u0161 odch\xE1zet, nezapome\u0148 ho vypnout."
   heading: {fileID: 1778283359}
   body: {fileID: 1990163481}
@@ -5814,23 +5814,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   pages:
   - heading: Elektrostatika
-    body: "V\xEDtej v prvn\xED kapitole zab\xFDvaj\xEDc\xED se elektromagnetismem.\n\nZde se pod\xEDv\xE1me, jak vypad\xE1 elektrick\xFD n\xE1boj a jak se kolem n\u011Bj zobrazuje elektromagnetick\xE9 pole."
-  - heading: "Elektrick\xFD n\xE1boj Q"
-    body: "Elektrick\xFD n\xE1boj vyjad\u0159uje stav nabit\xFDch t\u011Bles.\nN\xE1boj m\u016F\u017Ee b\xFDt kladn\xFD nebo z\xE1porn\xFD. Souhlasn\xE9 n\xE1boje se odpuzuj\xED, nesouhlasn\xE9 p\u0159itahuj\xED.\nN\xE1boj nelze vytvo\u0159it ani zni\u010Dit, jen p\u0159em\xEDstit.\nJednotkou elektrick\xE9ho n\xE1boje Q je coulomb (C):\n\t1 C = 1 A \xB7 s"
+    body: "V\xEDtej v prvn\xED kapitole zab\xFDvaj\xEDc\xED se elektromagnetismem.\n\nZde se pod\xEDv\xE1me, jak vypad\xE1 elektrick\xFD n\xE1boj a jak se kolem n\u011Bj zobrazuje elektrick\xE9 pole."
+  - heading: "Elektrick\xFD n\xE1boj <i>Q</i>"
+    body: "Elektrick\xFD n\xE1boj vyjad\u0159uje stav nabit\xFDch t\u011Bles.\nN\xE1boj m\u016F\u017Ee b\xFDt kladn\xFD nebo z\xE1porn\xFD. Souhlasn\xE9 n\xE1boje se odpuzuj\xED, nesouhlasn\xE9 p\u0159itahuj\xED.\nN\xE1boj nelze vytvo\u0159it ani zni\u010Dit, jen p\u0159em\xEDstit.\nJednotkou elektrick\xE9ho n\xE1boje <i>Q</i> je coulomb (C):\n\t1 C = 1 A \xB7 s"
   - heading: "Element\xE1rn\xED n\xE1boj"
-    body: "Nejmen\u0161\xED voln\u011B se vyskytuj\xEDc\xED n\xE1boj je element\xE1rn\xED n\xE1boj:\n\te = 1,602 \xB7 10<sup>\u221219</sup> C"
+    body: "Nejmen\u0161\xED voln\u011B se vyskytuj\xEDc\xED n\xE1boj je element\xE1rn\xED n\xE1boj:\n\t<i>e</i> = 1,602 \xB7 10<sup>\u221219</sup> C"
   - heading: "Coulomb\u016Fv z\xE1kon"
-    body: "S\xEDla mezi dv\u011Bma bodov\xFDmi n\xE1boji m\xE1 velikost\n\tF = k \xB7 |Q<sub>1</sub> \xB7 Q<sub>2</sub>| / r<sup>2</sup>,\nkde Q<sub>1</sub> a Q<sub>2</sub> jsou n\xE1boje a r jejich vzd\xE1lenost."
+    body: "S\xEDla mezi dv\u011Bma bodov\xFDmi n\xE1boji m\xE1 velikost\n\t<i>F</i> = <i>k</i> \xB7 |<i>Q</i><sub>1</sub> \xB7 <i>Q</i><sub>2</sub>| / <i>r</i><sup>2</sup>\nkde <i>Q</i><sub>1</sub> a <i>Q</i><sub>2</sub> jsou n\xE1boje a <i>r</i> jejich vzd\xE1lenost."
   - heading: "Coulomb\u016Fv z\xE1kon"
-    body: "Ve vakuu a p\u0159ibli\u017En\u011B tak\xE9 ve vzduchu je\n\tk \u2248 9 \xB7 10<sup>9</sup> N\xB7m<sup>2</sup>\xB7C<sup>\u22122</sup>.\nObecn\u011B z\xE1vis\xED konstanta k na prost\u0159ed\xED:\n\tk = 1 / (4 \xB7 \u03C0 \xB7 \u03B5<sub>0</sub> \xB7 \u03B5<sub>r</sub>).\n\nTato s\xEDla je v tomto simul\xE1toru z praktick\xFDch d\u016Fvod\u016F zanedb\xE1na."
+    body: "Ve vakuu a p\u0159ibli\u017En\u011B tak\xE9 ve vzduchu je\n\t<i>k</i> \u2248 9 \xB7 10<sup>9</sup> N\xB7m<sup>2</sup>\xB7C<sup>\u22122</sup>\nObecn\u011B z\xE1vis\xED konstanta <i>k</i> na prost\u0159ed\xED:\n\t<i>k</i> = 1 / (4 \xB7 \u03C0 \xB7 <i>\u03B5</i><sub>0</sub> \xB7 <i>\u03B5</i><sub>r</sub>)\n\nTato s\xEDla je v tomto simul\xE1toru z praktick\xFDch d\u016Fvod\u016F zanedb\xE1na."
   - heading: "Intenzita elektrick\xE9ho pole"
-    body: "Intenzita E ud\xE1v\xE1 s\xEDlu p\u016Fsob\xEDc\xED na jednotkov\xFD kladn\xFD zku\u0161ebn\xED n\xE1boj:\n\tE = F / Q<sub>0</sub>.\nPro bodov\xFD n\xE1boj plat\xED\n\tE = k \xB7 |Q| / r<sup>2</sup>.\nJednotkou je V/m, tedy tak\xE9 N/C."
+    body: "Intenzita <b><i>E</i></b> ud\xE1v\xE1 s\xEDlu p\u016Fsob\xEDc\xED na jednotkov\xFD kladn\xFD zku\u0161ebn\xED n\xE1boj:\n\t<b><i>E</i></b> = <b><i>F</i></b> / <i>Q</i><sub>0</sub>\nPro bodov\xFD n\xE1boj plat\xED\n\t<i>E</i> = <i>k</i> \xB7 |<i>Q</i>| / <i>r</i><sup>2</sup>\nJednotkou je V/m, tedy tak\xE9 N/C."
   - heading: "Intenzita elektrick\xE9ho pole"
-    body: "Intenzita je vektor ud\xE1vaj\xEDc\xED sm\u011Br a velikost elektrick\xE9ho pole v dan\xE9m m\xEDst\u011B.\nU kladn\xE9ho n\xE1boje m\xED\u0159\xED pole od n\u011Bj, u z\xE1porn\xE9ho k n\u011Bmu.\nPro prost\u0159ed\xED s permitivitou \u03B5<sub>0</sub> \xB7 \u03B5<sub>r</sub> lze vztah zapsat tak\xE9\n\tE = 1 / (4 \xB7 \u03C0 \xB7 \u03B5<sub>0</sub> \xB7 \u03B5<sub>r</sub>) \xB7 |Q| / r<sup>2</sup>."
+    body: "Intenzita je vektor ud\xE1vaj\xEDc\xED sm\u011Br a velikost elektrick\xE9ho pole v dan\xE9m m\xEDst\u011B.\nU kladn\xE9ho n\xE1boje m\xED\u0159\xED pole od n\u011Bj, u z\xE1porn\xE9ho k n\u011Bmu.\nPro prost\u0159ed\xED s permitivitou <i>\u03B5</i><sub>0</sub> \xB7 <i>\u03B5</i><sub>r</sub> lze vztah zapsat tak\xE9\n\t<i>E</i> = 1 / (4 \xB7 \u03C0 \xB7 <i>\u03B5</i><sub>0</sub> \xB7 <i>\u03B5</i><sub>r</sub>) \xB7 |<i>Q</i>| / <i>r</i><sup>2</sup>"
   - heading: "Silo\u010D\xE1ry"
     body: "Te\u010Dna k silo\u010D\xE1\u0159e ukazuje sm\u011Br elektrick\xE9ho pole.\n\nSilo\u010D\xE1ry vedou od kladn\xE9ho n\xE1boje k z\xE1porn\xE9mu, p\u0159\xEDpadn\u011B do nekone\u010Dna.\n\nNikde se nek\u0159\xED\u017E\xED; hust\u0161\xED \u010D\xE1ry ozna\u010Duj\xED siln\u011Bj\u0161\xED pole."
   - heading: "Silo\u010D\xE1ry"
-    body: "Kdy\u017E v ka\u017Ed\xE9m bod\u011B prostoru ur\u010D\xEDme vektor E, silo\u010D\xE1ry n\xE1zorn\u011B propoj\xED sm\u011Bry t\u011Bchto vektor\u016F."
+    body: "Kdy\u017E v ka\u017Ed\xE9m bod\u011B prostoru ur\u010D\xEDme vektor <b><i>E</i></b>, silo\u010D\xE1ry n\xE1zorn\u011B propoj\xED sm\u011Bry t\u011Bchto vektor\u016F."
   heading: {fileID: 716352409}
   body: {fileID: 1656179358}
   btn_back: {fileID: 1552062950}
@@ -9533,7 +9533,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 69a8437728b401545a578aeebb492aa1, type: 2}
+  - {fileID: 2100000, guid: c5fbe7da034148e480f50129d54190f7, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -10603,16 +10603,16 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 921595308}
   m_LocalRotation: {x: 0, y: -0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: 0, z: -0.083}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 3.3333333, y: 2, z: 8.227067}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1552416786}
   m_LocalEulerAnglesHint: {x: 0, y: -90, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.55, y: 0}
-  m_SizeDelta: {x: 20, y: 5}
+  m_AnchoredPosition: {x: 0.55, y: 0.325}
+  m_SizeDelta: {x: 0.28, y: 0.165}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &921595310
 MonoBehaviour:
@@ -10634,7 +10634,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Zapnout elektromagnetismus
+  m_text: "Zobrazit induk\u010Dn\xED \u010D\xE1ry"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -10661,8 +10661,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 0.8
-  m_fontSizeBase: 0.8
+  m_fontSize: 0.5
+  m_fontSizeBase: 0.5
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -10674,7 +10674,7 @@ MonoBehaviour:
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: -10
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -10700,7 +10700,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 9.610817, y: 2.0431812, z: 9.440543, w: 2.7196975}
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   _SortingLayer: 0
@@ -11048,16 +11048,16 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 926494983}
   m_LocalRotation: {x: 0, y: -0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: 0, z: -0.083}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 3.3333333, y: 2, z: 8.227067}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1055384683}
   m_LocalEulerAnglesHint: {x: 0, y: -90, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.55, y: 0}
-  m_SizeDelta: {x: 20, y: 5}
+  m_AnchoredPosition: {x: 0.55, y: 0.325}
+  m_SizeDelta: {x: 0.28, y: 0.165}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &926494985
 MonoBehaviour:
@@ -11079,7 +11079,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Zapnout elektromagnetismus
+  m_text: "Zobrazit induk\u010Dn\xED \u010D\xE1ry"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -11106,8 +11106,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 0.8
-  m_fontSizeBase: 0.8
+  m_fontSize: 0.5
+  m_fontSizeBase: 0.5
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -11119,7 +11119,7 @@ MonoBehaviour:
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: -10
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -11145,7 +11145,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 9.610817, y: 2.0431812, z: 9.440543, w: 2.7196975}
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   _SortingLayer: 0
@@ -13375,7 +13375,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 69a8437728b401545a578aeebb492aa1, type: 2}
+  - {fileID: 2100000, guid: c5fbe7da034148e480f50129d54190f7, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -14985,7 +14985,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 69a8437728b401545a578aeebb492aa1, type: 2}
+  - {fileID: 2100000, guid: c5fbe7da034148e480f50129d54190f7, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -15159,10 +15159,10 @@ MonoBehaviour:
   reference_distance: 0.1
   weak:
     serializedVersion: 2
-    rgba: 4294927923
+    rgba: 4286067270
   strong:
     serializedVersion: 2
-    rgba: 4278206719
+    rgba: 4285447920
   active: 0
 --- !u!114 &1231839620
 MonoBehaviour:
@@ -16155,16 +16155,16 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1285166113}
   m_LocalRotation: {x: 0, y: -0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: 0, z: -0.083}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 3.3333333, y: 2, z: 8.227067}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 839020290}
   m_LocalEulerAnglesHint: {x: 0, y: -90, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.55, y: 0}
-  m_SizeDelta: {x: 20, y: 5}
+  m_AnchoredPosition: {x: 0.55, y: 0.325}
+  m_SizeDelta: {x: 0.28, y: 0.165}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1285166115
 MonoBehaviour:
@@ -16186,7 +16186,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Zapnout elektromagnetismus
+  m_text: "Zobrazit silo\u010D\xE1ry"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -16213,8 +16213,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 0.8
-  m_fontSizeBase: 0.8
+  m_fontSize: 0.5
+  m_fontSizeBase: 0.5
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -16226,7 +16226,7 @@ MonoBehaviour:
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: -10
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -16252,7 +16252,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 9.610817, y: 2.0431812, z: 9.440543, w: 2.7196975}
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   _SortingLayer: 0
@@ -17365,14 +17365,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   pages:
-  - heading: "Modul: magnetick\xE9 pole kolem vodi\u010De"
+  - heading: "Magnetick\xE9 pole kolem vodi\u010De"
     body: "V tomto modulu m\xE1\u0161 ohebn\xFD vodi\u010D, kter\xFDm proch\xE1z\xED elektrick\xFD proud.\n\nProzkoum\xE1\u0161, jak\xE9 magnetick\xE9 pole kolem n\u011Bj vznik\xE1."
-  - heading: "Modul: magnetick\xE9 pole kolem vodi\u010De"
+  - heading: "Magnetick\xE9 pole kolem vodi\u010De"
     body: "Na vodi\u010Di je 8 \xFAchop\u016F. Nami\u0159 na n\u011Bkter\xFD z nich, chy\u0165 ho bo\u010Dn\xEDm tla\u010D\xEDtkem a p\u0159esu\u0148.\n\nVodi\u010D m\u016F\u017Ee\u0161 oh\xFDbat, ale jeho d\xE9lka se nem\u011Bn\xED."
-  - heading: "Modul: magnetick\xE9 pole kolem vodi\u010De"
+  - heading: "Magnetick\xE9 pole kolem vodi\u010De"
     body: "Zapni vykreslov\xE1n\xED induk\u010Dn\xEDch \u010Dar p\xE1kou na zdi.\n\nNejd\u0159\xEDv si prohl\xE9dni \u010D\xE1ry kolem rovn\xE9ho vodi\u010De, potom ho ohni a sleduj, jak se jejich tvar zm\u011Bn\xED."
-  - heading: "Modul: magnetick\xE9 pole kolem vodi\u010De"
-    body: "Modr\xE9 \u010D\xE1ry zn\xE1zor\u0148uj\xED slab\u0161\xED pole, \u010Derven\xE9 siln\u011Bj\u0161\xED."
+  - heading: "Magnetick\xE9 pole kolem vodi\u010De"
+    body: "Fialov\xE9 \u010D\xE1ry zn\xE1zor\u0148uj\xED slab\u0161\xED pole, sv\u011Btle oran\u017Eov\xE9 siln\u011Bj\u0161\xED."
   heading: {fileID: 1521294051}
   body: {fileID: 894382558}
   btn_back: {fileID: 1940096455}
@@ -17747,13 +17747,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   pages:
   - heading: "Magnetick\xE9 pole"
-    body: "Magnetick\xE9 pole je zvl\xE1\u0161tn\xED typ elektromagnetick\xE9ho pole.\n\nVytv\xE1\u0159\xED je vodi\u010D s proudem, pohybuj\xEDc\xED se \u010D\xE1stice, t\u011Bleso s elektrick\xFDm n\xE1bojem, zmagnetizovan\xE9 t\u011Bleso nebo prom\u011Bnliv\xE9 elektrick\xE9 pole."
+    body: "Magnetick\xE9 pole je zvl\xE1\u0161tn\xED typ elektromagnetick\xE9ho pole.\n\nVytv\xE1\u0159\xED je vodi\u010D s proudem, pohybuj\xEDc\xED se \u010D\xE1stice, pohybuj\xEDc\xED se nabit\xE9 t\u011Bleso, zmagnetizovan\xE9 t\u011Bleso nebo prom\u011Bnliv\xE9 elektrick\xE9 pole."
   - heading: "Magnetick\xE9 p\xF3ly"
     body: "Ty\u010Dov\xFD magnet m\xE1 severn\xED p\xF3l N (\u010Dasto \u010Derven\xFD) a ji\u017En\xED p\xF3l S (\u010Dasto modr\xFD).\nStejn\xE9 p\xF3ly se odpuzuj\xED, opa\u010Dn\xE9 p\u0159itahuj\xED.\n\nV t\xE9to simulaci si m\u016F\u017Ee\u0161 vz\xEDt ty\u010Dov\xFD magnet do ruky a pozorovat jeho vlastnosti."
   - heading: "Induk\u010Dn\xED \u010D\xE1ry"
     body: "Vn\u011B magnetu vedou \u010D\xE1ry od severn\xEDho p\xF3lu N k ji\u017En\xEDmu p\xF3lu S.\nUvnit\u0159 magnetu pokra\u010Duj\xED induk\u010Dn\xED \u010D\xE1ry od S k N.\n\nNikde neza\u010D\xEDnaj\xED ani nekon\u010D\xED a tvo\u0159\xED uzav\u0159en\xE9 smy\u010Dky."
   - heading: "Magnetick\xFD monop\xF3l"
-    body: "Kdybychom magnet rozd\u011Blili na dv\u011B \u010D\xE1sti, z\xEDsk\xE1me dva men\u0161\xED magnety, pro kter\xE9 plat\xED v\xFD\u0161e popsan\xE9 vlastnosti \u2013 nem\u016F\u017Ee tedy existovat magnetick\xFD monop\xF3l."
+    body: "Kdybychom magnet rozd\u011Blili na dv\u011B \u010D\xE1sti, z\xEDsk\xE1me dva men\u0161\xED magnety, pro kter\xE9 plat\xED v\xFD\u0161e popsan\xE9 vlastnosti. Samostatn\xFD magnetick\xFD p\xF3l (monop\xF3l) dosud nebyl pozorov\xE1n."
   heading: {fileID: 34461326}
   body: {fileID: 1836884415}
   btn_back: {fileID: 1511432475}
@@ -20178,7 +20178,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 89bba6c409d8b7d4794e62814d99a24d, type: 2}
+  - {fileID: 2100000, guid: c5fbe7da034148e480f50129d54190f7, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -20997,9 +20997,9 @@ MonoBehaviour:
   - heading: "Kruhy kolem p\u0159\xEDm\xE9ho vodi\u010De"
     body: "Induk\u010Dn\xED \u010D\xE1ry kolem p\u0159\xEDm\xE9ho vodi\u010De tvo\u0159\xED soust\u0159edn\xE9 kru\u017Enice v rovin\xE1ch kolm\xFDch k vodi\u010Di."
   - heading: "Pravidlo prav\xE9 ruky"
-    body: "Kdy\u017E si rukou chytnete vodi\u010D (v realit\u011B pros\xEDm nezkou\u0161ejte) tak, \u017Ee palec prav\xE9 ruky ukazuje sm\u011Br proudu (od + k \u2212), ohnut\xE9 prsty ukazuj\xED sm\u011Br magnetick\xFDch induk\u010Dn\xEDch \u010Dar."
+    body: "Kdy\u017E si rukou chytne\u0161 vodi\u010D (v realit\u011B pros\xEDm nezkou\u0161ej) tak, \u017Ee palec prav\xE9 ruky ukazuje sm\u011Br proudu (od + k \u2212), ohnut\xE9 prsty ukazuj\xED sm\u011Br magnetick\xFDch induk\u010Dn\xEDch \u010Dar."
   - heading: "\u010C\xEDm je pole siln\u011Bj\u0161\xED?"
-    body: "V\u011Bt\u0161\xED proud znamen\xE1 siln\u011Bj\u0161\xED magnetick\xE9 pole.\nSe vzr\u016Fstaj\xEDc\xED vzd\xE1lenost\xED od vodi\u010De pole sl\xE1bne.\n\nPro dlouh\xFD p\u0159\xEDm\xFD vodi\u010D plat\xED\n\tB = \u03BC<sub>0</sub> \xB7 I / (2\u03C0 \xB7 d)."
+    body: "V\u011Bt\u0161\xED proud znamen\xE1 siln\u011Bj\u0161\xED magnetick\xE9 pole.\nSe vzr\u016Fstaj\xEDc\xED vzd\xE1lenost\xED od vodi\u010De pole sl\xE1bne.\n\nPro dlouh\xFD p\u0159\xEDm\xFD vodi\u010D plat\xED\n\t<i>B</i> = <i>\u03BC</i><sub>0</sub> \xB7 <i>I</i> / (2 \xB7 \u03C0 \xB7 <i>d</i>)"
   heading: {fileID: 986032880}
   body: {fileID: 1310931558}
   btn_back: {fileID: 829992265}
@@ -22975,13 +22975,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   pages:
-  - heading: "Modul: elektrick\xE9 pole n\xE1boje"
+  - heading: "Elektrick\xE9 pole n\xE1boje"
     body: "V tomto modulu m\xE1\u0161 jeden kladn\xFD n\xE1boj.\n\nProzkoum\xE1\u0161, jak vypad\xE1 elektrick\xE9 pole kolem n\u011Bj."
-  - heading: "Modul: elektrick\xE9 pole n\xE1boje"
+  - heading: "Elektrick\xE9 pole n\xE1boje"
     body: "Zapni vykreslov\xE1n\xED silo\u010Dar p\xE1kou na zdi.\n\nN\xE1boj chy\u0165 bo\u010Dn\xEDm tla\u010D\xEDtkem, p\u0159esu\u0148 ho a sleduj, jak se silo\u010D\xE1ry pohybuj\xED s n\xEDm."
-  - heading: "Modul: elektrick\xE9 pole n\xE1boje"
+  - heading: "Elektrick\xE9 pole n\xE1boje"
     body: "Nami\u0159 na n\xE1boj a stiskni spou\u0161\u0165. Otev\u0159e se panel, kde zm\u011Bn\xED\u0161 jeho velikost.\n\nJak se zm\u011Bn\xED po\u010Det silo\u010Dar?"
-  - heading: "Modul: elektrick\xE9 pole n\xE1boje"
+  - heading: "Elektrick\xE9 pole n\xE1boje"
     body: "A\u017E bude\u0161 odch\xE1zet, nezapome\u0148 pole p\xE1kou vypnout."
   heading: {fileID: 1787982180}
   body: {fileID: 840358344}
@@ -25201,8 +25201,8 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2094914987}
-  m_LocalRotation: {x: -0, y: 0.9916557, z: -0, w: 0.12891461}
-  m_LocalPosition: {x: 0, y: 0, z: 8.224752}
+  m_LocalRotation: {x: -0, y: 0.9380362, z: -0, w: 0.34653738}
+  m_LocalPosition: {x: 0, y: 0, z: 19.97}
   m_LocalScale: {x: 0.0050000004, y: 0.005, z: 0.0050000004}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -25211,7 +25211,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 110.039, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: -17.39463, y: 2.459}
+  m_AnchoredPosition: {x: -32.23, y: 2.459}
   m_SizeDelta: {x: 769.5, y: 548.25}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2094914989
@@ -25227,13 +25227,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   pages:
-  - heading: "Modul: magnetick\xE9 pole magnet\u016F"
+  - heading: "Magnetick\xE9 pole magnet\u016F"
     body: "V tomto modulu m\xE1\u0161 dva ty\u010Dov\xE9 magnety.\n\n\u010Cerven\xFD konec je severn\xED p\xF3l (N), modr\xFD ji\u017En\xED (S)."
-  - heading: "Modul: magnetick\xE9 pole magnet\u016F"
+  - heading: "Magnetick\xE9 pole magnet\u016F"
     body: "Zapni induk\u010Dn\xED \u010D\xE1ry p\xE1kou na zdi.\n\nMagnet chy\u0165 bo\u010Dn\xEDm tla\u010D\xEDtkem a ot\xE1\u010Dej j\xEDm."
-  - heading: "Modul: magnetick\xE9 pole magnet\u016F"
+  - heading: "Magnetick\xE9 pole magnet\u016F"
     body: "P\u0159ibli\u017E k sob\u011B opa\u010Dn\xE9 p\xF3ly, potom stejn\xE9. Jak se \u010D\xE1ry zm\u011Bn\xED?\n\nP\u0159itahov\xE1n\xED ani odpuzov\xE1n\xED neuc\xEDt\xED\u0161, simulace s\xEDly nepo\u010D\xEDt\xE1."
-  - heading: "Modul: magnetick\xE9 pole magnet\u016F"
+  - heading: "Magnetick\xE9 pole magnet\u016F"
     body: "A\u017E bude\u0161 odch\xE1zet, nezapome\u0148 pole p\xE1kou vypnout."
   heading: {fileID: 422286141}
   body: {fileID: 1736307732}
