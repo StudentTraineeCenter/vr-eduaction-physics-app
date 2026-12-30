@@ -1464,7 +1464,7 @@ MonoBehaviour:
   visual_target: {fileID: 2028881032}
   local_axis: {x: 0, y: 0, z: -1}
   reset_speed: 5
-  follow_angle: 45
+  follow_angle: 70
 --- !u!114 &94755824
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1482,10 +1482,10 @@ MonoBehaviour:
   m_PokeConfiguration:
     m_UseConstant: 1
     m_ConstantValue:
-      m_PokeDirection: 3
-      m_InteractionDepthOffset: 0
+      m_PokeDirection: 6
+      m_InteractionDepthOffset: 0.06
       m_EnablePokeAngleThreshold: 1
-      m_PokeAngleThreshold: 45
+      m_PokeAngleThreshold: 60
     m_Variable: {fileID: 0}
 --- !u!114 &94755825
 MonoBehaviour:
@@ -2362,10 +2362,10 @@ MonoBehaviour:
   m_PokeConfiguration:
     m_UseConstant: 1
     m_ConstantValue:
-      m_PokeDirection: 3
-      m_InteractionDepthOffset: 0
+      m_PokeDirection: 6
+      m_InteractionDepthOffset: 0.06
       m_EnablePokeAngleThreshold: 1
-      m_PokeAngleThreshold: 45
+      m_PokeAngleThreshold: 60
     m_Variable: {fileID: 0}
 --- !u!114 &174293881
 MonoBehaviour:
@@ -4245,7 +4245,7 @@ MonoBehaviour:
   visual_target: {fileID: 269053368}
   local_axis: {x: 0, y: 0, z: -1}
   reset_speed: 5
-  follow_angle: 45
+  follow_angle: 70
 --- !u!114 &336242433
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4263,10 +4263,10 @@ MonoBehaviour:
   m_PokeConfiguration:
     m_UseConstant: 1
     m_ConstantValue:
-      m_PokeDirection: 3
-      m_InteractionDepthOffset: 0
+      m_PokeDirection: 6
+      m_InteractionDepthOffset: 0.06
       m_EnablePokeAngleThreshold: 1
-      m_PokeAngleThreshold: 45
+      m_PokeAngleThreshold: 60
     m_Variable: {fileID: 0}
 --- !u!114 &336242434
 MonoBehaviour:
@@ -4600,7 +4600,6 @@ GameObject:
   - component: {fileID: 358244345}
   - component: {fileID: 358244344}
   - component: {fileID: 358244343}
-  - component: {fileID: 358244342}
   - component: {fileID: 358244341}
   - component: {fileID: 358244340}
   m_Layer: 0
@@ -4674,18 +4673,6 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   m_RaycastTriggerInteraction: 1
---- !u!114 &358244342
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 358244338}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 91b8ba3d52e041fab2d0e0f169855539, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TMPro.Examples.VertexColorCycler
 --- !u!114 &358244343
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5310,7 +5297,6 @@ GameObject:
   - component: {fileID: 434853247}
   - component: {fileID: 434853246}
   - component: {fileID: 434853245}
-  - component: {fileID: 434853244}
   - component: {fileID: 434853243}
   - component: {fileID: 434853242}
   m_Layer: 0
@@ -5332,8 +5318,8 @@ RectTransform:
   m_LocalScale: {x: 0.005, y: 0.005, z: 0.005}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1695692503}
   - {fileID: 200689120}
+  - {fileID: 1695692503}
   - {fileID: 1153256119}
   - {fileID: 1859275511}
   - {fileID: 274459646}
@@ -5386,18 +5372,6 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   m_RaycastTriggerInteraction: 1
---- !u!114 &434853244
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 434853240}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 91b8ba3d52e041fab2d0e0f169855539, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TMPro.Examples.VertexColorCycler
 --- !u!114 &434853245
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5474,7 +5448,6 @@ GameObject:
   - component: {fileID: 457060942}
   - component: {fileID: 457060941}
   - component: {fileID: 457060940}
-  - component: {fileID: 457060939}
   - component: {fileID: 457060938}
   - component: {fileID: 457060937}
   m_Layer: 0
@@ -5519,7 +5492,7 @@ MonoBehaviour:
   pages:
   - heading: Elektrostatika
     body: "V\xEDtej v prvn\xED kapitole zab\xFDvaj\xEDc\xED se elektromagnetismem. Zde se pod\xEDv\xE1me jak vypad\xE1 elektrick\xFD n\xE1boj a jak se kolem n\u011Bj zobrazuje elektromagnetick\xE9 pole.\n"
-  - heading: "Elektick\xFD n\xE1boj Q"
+  - heading: "Elektrick\xFD n\xE1boj Q"
     body: "Elektrick\xFD n\xE1boj vyjad\u0159uje stav nabit\xFDch t\u011Bles. \nN\xE1boj m\u016F\u017Ee b\xFDt kladn\xFD nebo z\xE1porn\xFD. Souhlasn\xE9 n\xE1boje se odpuzuj\xED, nesouhlasn\xE9 p\u0159itahuj\xED. \nN\xE1boj nelze vytvo\u0159it ani zni\u010Dit, jen p\u0159em\xEDstit. \nJednotkou elektrick\xE9ho n\xE1boje Q je coulomb (C);\n\t 1 C = 1 A \xB7 s.\n"
   - heading: "Element\xE1rn\xED n\xE1boj"
     body: "Nejmen\u0161\xED voln\u011B se vyskytuj\xEDc\xED n\xE1boj je element\xE1rn\xED n\xE1boj e = 1,602 \xB7 10<sup>-19</sup> C "
@@ -5562,18 +5535,6 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   m_RaycastTriggerInteraction: 1
---- !u!114 &457060939
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 457060935}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 91b8ba3d52e041fab2d0e0f169855539, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TMPro.Examples.VertexColorCycler
 --- !u!114 &457060940
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6501,6 +6462,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1617960265}
+  - {fileID: 1374745902}
   m_Father: {fileID: 625793921}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &541928826
@@ -17398,7 +17360,6 @@ GameObject:
   - component: {fileID: 1372562975}
   - component: {fileID: 1372562974}
   - component: {fileID: 1372562973}
-  - component: {fileID: 1372562972}
   - component: {fileID: 1372562971}
   - component: {fileID: 1372562970}
   m_Layer: 0
@@ -17476,18 +17437,6 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   m_RaycastTriggerInteraction: 1
---- !u!114 &1372562972
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1372562968}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 91b8ba3d52e041fab2d0e0f169855539, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TMPro.Examples.VertexColorCycler
 --- !u!114 &1372562973
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17552,6 +17501,53 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 0
   m_TargetDisplay: 0
+--- !u!1 &1374745901
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1374745902}
+  - component: {fileID: 1374745898}
+  - component: {fileID: 1374745897}
+  - component: {fileID: 1374745896}
+  - component: {fileID: 1374745903}
+  m_Layer: 0
+  m_Name: Tunneling Vignette
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1374745902
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1374745901}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 541928825}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!210 &1374745903
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1374745901}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 30010
+  m_SortAtRoot: 0
 --- !u!1 &1374745893
 GameObject:
   m_ObjectHideFlags: 0
@@ -17562,9 +17558,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1374745894}
   - component: {fileID: 1374745895}
-  - component: {fileID: 1374745898}
-  - component: {fileID: 1374745897}
-  - component: {fileID: 1374745896}
   m_Layer: 0
   m_Name: Move
   m_TagString: Untagged
@@ -17643,7 +17636,7 @@ MeshFilter:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1374745893}
+  m_GameObject: {fileID: 1374745901}
   m_Mesh: {fileID: 1337149907330944951, guid: 5833e680dc0f7ae47aec6b4286570484, type: 3}
 --- !u!23 &1374745897
 MeshRenderer:
@@ -17651,15 +17644,15 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1374745893}
+  m_GameObject: {fileID: 1374745901}
   m_Enabled: 1
-  m_CastShadows: 1
+  m_CastShadows: 0
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
   m_StaticShadowCaster: 0
   m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
+  m_LightProbeUsage: 0
+  m_ReflectionProbeUsage: 0
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
   m_RayTracingAccelStructBuildFlagsOverride: 0
@@ -17700,7 +17693,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1374745893}
+  m_GameObject: {fileID: 1374745901}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b1c500f2a52a5eb4a952658e1bf51e88, type: 3}
@@ -18460,10 +18453,10 @@ MonoBehaviour:
   m_PokeConfiguration:
     m_UseConstant: 1
     m_ConstantValue:
-      m_PokeDirection: 3
-      m_InteractionDepthOffset: 0
+      m_PokeDirection: 6
+      m_InteractionDepthOffset: 0.06
       m_EnablePokeAngleThreshold: 1
-      m_PokeAngleThreshold: 45
+      m_PokeAngleThreshold: 60
     m_Variable: {fileID: 0}
 --- !u!114 &1489284692
 MonoBehaviour:
@@ -20610,7 +20603,6 @@ GameObject:
   - component: {fileID: 1686475029}
   - component: {fileID: 1686475028}
   - component: {fileID: 1686475027}
-  - component: {fileID: 1686475026}
   - component: {fileID: 1686475025}
   - component: {fileID: 1686475024}
   m_Layer: 0
@@ -20688,18 +20680,6 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   m_RaycastTriggerInteraction: 1
---- !u!114 &1686475026
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1686475022}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 91b8ba3d52e041fab2d0e0f169855539, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TMPro.Examples.VertexColorCycler
 --- !u!114 &1686475027
 MonoBehaviour:
   m_ObjectHideFlags: 0

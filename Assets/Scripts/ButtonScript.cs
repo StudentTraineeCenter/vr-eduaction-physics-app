@@ -19,7 +19,7 @@ public class ButtonScript : MonoBehaviour
 
     // Největší úhel (ve stupních) mezi směrem dotyku a osou, při kterém tlačítko reaguje.
     // Brání zamáčknutí z boku nebo zezadu.
-    public float follow_angle = 45;
+    public float follow_angle = 70;
 
     // Po stisknutí tlačítko zůstane stát, dokud ho prst neopustí.
     private bool freeze = false;

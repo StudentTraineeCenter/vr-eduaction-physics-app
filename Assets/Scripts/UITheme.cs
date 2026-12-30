@@ -8,6 +8,11 @@ public static class UITheme
 {
     public const float HeadingSize = 34f;
     public const float BodySize = 26f;
+
+    // Text informačních panelů; dlouhá stránka se zmenší nejvýš na PageMinSize, aby se vešla.
+    public const float PageSize = 30f;
+    public const float PageMinSize = 22f;
+
     public const float ButtonSize = 24f;
 
     public static readonly Color Background = new Color32(14, 23, 41, 247);

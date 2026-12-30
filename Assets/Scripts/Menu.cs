@@ -52,7 +52,7 @@ public class Menu : MonoBehaviour
         Show();
     }
 
-    // Sjednotí velikosti písma a barvy všech panelů.
+    // Sjednotí rozmístění, velikosti písma a barvy všech panelů.
     void ConfigureStyle()
     {
         if (heading != null)
@@ -63,17 +63,20 @@ public class Menu : MonoBehaviour
             heading.color = UITheme.Heading;
             heading.alignment = TextAlignmentOptions.Center;
             heading.textWrappingMode = TextWrappingModes.Normal;
+            Place(heading, new Vector2(0f, 195f), new Vector2(690f, 90f));
         }
 
         if (body != null)
         {
-            body.enableAutoSizing = false;
-            body.fontSize = UITheme.BodySize;
+            body.enableAutoSizing = true;
+            body.fontSizeMax = UITheme.PageSize;
+            body.fontSizeMin = UITheme.PageMinSize;
             body.color = UITheme.Text;
-            body.alignment = TextAlignmentOptions.Left;
+            body.alignment = TextAlignmentOptions.TopLeft;
             body.textWrappingMode = TextWrappingModes.Normal;
             body.lineSpacing = 8f;
             body.richText = true;
+            Place(body, new Vector2(0f, -8f), new Vector2(690f, 296f));
         }
 
         if (panel != null)
@@ -85,6 +88,16 @@ public class Menu : MonoBehaviour
 
         ConfigureButton(btn_back);
         ConfigureButton(btn_next);
+    }
+
+    // Umístí text vzhledem ke středu panelu a zruší okraje nastavené ve scéně.
+    static void Place(TMP_Text text, Vector2 position, Vector2 size)
+    {
+        RectTransform rect = text.rectTransform;
+        rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0.5f, 0.5f);
+        rect.anchoredPosition = position;
+        rect.sizeDelta = size;
+        text.margin = Vector4.zero;
     }
 
     // Vzhled jednoho tlačítka.
@@ -131,7 +144,7 @@ public class Menu : MonoBehaviour
     void Show()
     {
         heading.text = pages[i].heading;
-        body.text = UITheme.Highlight(pages[i].body);
+        body.text = UITheme.Highlight(pages[i].body.Trim());
         btn_back.gameObject.SetActive(i > 0);
         if (remove_panel)
             btn_next_text.text = i == pages.Length - 1 ? "Začít" : "Další";
