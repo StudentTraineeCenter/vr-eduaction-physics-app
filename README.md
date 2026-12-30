@@ -77,7 +77,7 @@ kde $\frac{\mu_0}{4\pi} \approx 10^{-7}\ \mathrm{T \cdot m \cdot A^{-1}}$ je kon
  
 ## Licence a zdroje
  
-Licence a zdroje třetích stran jsou uvedené v [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Vlastní kód projektu je dostupný pod licencí MIT (viz [LICENSE](LICENSE)). Licence MIT platí jen pro tento vlastní kód. Na obsah třetích stran se vztahují licence uvedené v [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), kde jsou i jeho zdroje.
 
 ---
 
@@ -160,5 +160,5 @@ where $\frac{\mu_0}{4\pi} \approx 10^{-7}\ \mathrm{T \cdot m \cdot A^{-1}}$ is t
  
 ## Licenses and sources
  
-Third-party licenses and sources are listed in [THIRD_PARTY_NOTICES.en.md](THIRD_PARTY_NOTICES.en.md).
+The project's own code is available under the MIT License (see [LICENSE](LICENSE)). The MIT License applies only to this original code. Third-party content is covered by the licenses listed in [THIRD_PARTY_NOTICES.en.md](THIRD_PARTY_NOTICES.en.md), which also lists its sources.
  
