@@ -15159,10 +15159,10 @@ MonoBehaviour:
   reference_distance: 0.1
   weak:
     serializedVersion: 2
-    rgba: 4294927923
+    rgba: 4286067270
   strong:
     serializedVersion: 2
-    rgba: 4278206719
+    rgba: 4285447920
   active: 0
 --- !u!114 &1231839620
 MonoBehaviour:
@@ -17372,7 +17372,7 @@ MonoBehaviour:
   - heading: "Magnetick\xE9 pole kolem vodi\u010De"
     body: "Zapni vykreslov\xE1n\xED induk\u010Dn\xEDch \u010Dar p\xE1kou na zdi.\n\nNejd\u0159\xEDv si prohl\xE9dni \u010D\xE1ry kolem rovn\xE9ho vodi\u010De, potom ho ohni a sleduj, jak se jejich tvar zm\u011Bn\xED."
   - heading: "Magnetick\xE9 pole kolem vodi\u010De"
-    body: "Modr\xE9 \u010D\xE1ry zn\xE1zor\u0148uj\xED slab\u0161\xED pole, \u010Derven\xE9 siln\u011Bj\u0161\xED."
+    body: "Fialov\xE9 \u010D\xE1ry zn\xE1zor\u0148uj\xED slab\u0161\xED pole, sv\u011Btle oran\u017Eov\xE9 siln\u011Bj\u0161\xED."
   heading: {fileID: 1521294051}
   body: {fileID: 894382558}
   btn_back: {fileID: 1940096455}
