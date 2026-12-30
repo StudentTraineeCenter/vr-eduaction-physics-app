@@ -1506,6 +1506,8 @@ MonoBehaviour:
   spread: 0.15
   charge_magnitude: 1
   max_charges: 8
+  press_cooldown: 0.3
+  limit_message_time: 3
 --- !u!114 &94755826
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2386,6 +2388,8 @@ MonoBehaviour:
   spread: 0.15
   charge_magnitude: 1
   max_charges: 8
+  press_cooldown: 0.3
+  limit_message_time: 3
 --- !u!114 &174293882
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2550,6 +2554,127 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 174293878}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &187082559
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 187082560}
+  - component: {fileID: 187082563}
+  - component: {fileID: 187082562}
+  - component: {fileID: 187082561}
+  m_Layer: 0
+  m_Name: Next
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &187082560
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 187082559}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0.00010430813}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1265486129}
+  m_Father: {fileID: 1115460997}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 240.7813, y: -203.9997}
+  m_SizeDelta: {x: 220, y: 72}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &187082561
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 187082559}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_Navigation:
+    m_Mode: 3
+    m_WrapAround: 0
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 1
+  m_Colors:
+    m_NormalColor: {r: 0, g: 0.6509804, b: 0.8392157, a: 1}
+    m_HighlightedColor: {r: 0.2, g: 0.7607843, b: 0.92156863, a: 1}
+    m_PressedColor: {r: 0, g: 0.47843137, b: 0.627451, a: 1}
+    m_SelectedColor: {r: 0.20000002, g: 0.7607844, b: 0.9215687, a: 1}
+    m_DisabledColor: {r: 0.27450982, g: 0.30588236, b: 0.36078432, a: 0.5019608}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Selected
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 187082562}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &187082562
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 187082559}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  m_Type: 1
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &187082563
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 187082559}
+  m_CullTransparentMesh: 1
 --- !u!1 &189817695
 GameObject:
   m_ObjectHideFlags: 0
@@ -2793,6 +2918,127 @@ CanvasRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 200689119}
+  m_CullTransparentMesh: 1
+--- !u!1 &206462160
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 206462161}
+  - component: {fileID: 206462164}
+  - component: {fileID: 206462163}
+  - component: {fileID: 206462162}
+  m_Layer: 0
+  m_Name: Back
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &206462161
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 206462160}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0.00012218952}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2102258267}
+  m_Father: {fileID: 1115460997}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -238.0187, y: -203.9997}
+  m_SizeDelta: {x: 220, y: 72}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &206462162
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 206462160}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_Navigation:
+    m_Mode: 3
+    m_WrapAround: 0
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 1
+  m_Colors:
+    m_NormalColor: {r: 0, g: 0.6509804, b: 0.8392157, a: 1}
+    m_HighlightedColor: {r: 0.2, g: 0.7607843, b: 0.92156863, a: 1}
+    m_PressedColor: {r: 0, g: 0.47843137, b: 0.627451, a: 1}
+    m_SelectedColor: {r: 0.20000002, g: 0.7607844, b: 0.9215687, a: 1}
+    m_DisabledColor: {r: 0.27450982, g: 0.30588236, b: 0.36078432, a: 0.5019608}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Selected
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 206462163}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &206462163
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 206462160}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  m_Type: 1
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &206462164
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 206462160}
   m_CullTransparentMesh: 1
 --- !u!1 &241629935
 GameObject:
@@ -4287,6 +4533,8 @@ MonoBehaviour:
   spread: 0.15
   charge_magnitude: 1
   max_charges: 8
+  press_cooldown: 0.3
+  limit_message_time: 3
 --- !u!114 &336242435
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4643,9 +4891,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   pages:
   - heading: "V\xEDcen\xE1bojov\xE9 elektrick\xE9 pole"
-    body: "V tomto modulu si m\u016F\u017Ee\u0161 tla\u010D\xEDtky na prot\u011Bj\u0161\xED zdi p\u0159id\xE1vat elektrick\xE9 n\xE1boje a zkoumat, jak na sebe navz\xE1jem p\u016Fsob\xED. "
+    body: "V tomto modulu si m\u016F\u017Ee\u0161 tla\u010D\xEDtky na prot\u011Bj\u0161\xED zdi p\u0159id\xE1vat elektrick\xE9 n\xE1boje a zkoumat, jak na sebe navz\xE1jem p\u016Fsob\xED."
   - heading: "Skl\xE1d\xE1n\xED elektrick\xFDch pol\xED"
-    body: "Ka\u017Ed\xFD n\xE1boj vytv\xE1\u0159\xED sv\xE9 pole. V\xFDsledn\xE9 pole je vektorov\xFDm sou\u010Dtem: E = E<sub>1</sub> + E<sub>2</sub> + E<sub>3</sub>. S\u010D\xEDtaj\xED se vektory, ne pouze jejich velikosti."
+    body: "Ka\u017Ed\xFD n\xE1boj vytv\xE1\u0159\xED sv\xE9 pole. V\xFDsledn\xE9 pole je vektorov\xFDm sou\u010Dtem:\n\tE = E<sub>1</sub> + E<sub>2</sub> + E<sub>3</sub>\n\nS\u010D\xEDtaj\xED se vektory, ne pouze jejich velikosti."
   heading: {fileID: 482988940}
   body: {fileID: 359760825}
   btn_back: {fileID: 388223560}
@@ -5186,14 +5434,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   pages:
-  - heading: "Modul: v\xEDcen\xE1bojov\xE9 magnetick\xE9 pole"
-    body: "V tomto modulu m\xE1\u0161 n\u011Bkolik elektrick\xFDch n\xE1boj\u016F, kter\xE9 m\u016F\u017Ee\u0161 zkoumat"
-  - heading: "Modul: v\xEDcen\xE1bojov\xE9 magnetick\xE9 pole"
-    body: "Kliknut\xEDm na n\xE1boje m\u016F\u017Ee\u0161 nastavovat jejich s\xEDlu. N\xE1boje m\u016F\u017Ee\u0161 tak\xE9 p\u0159emis\u0165ovat z m\xEDsta na m\xEDsto a pozorovat, jak se m\u011Bn\xED jejich vz\xE1jemn\xE1 interakce."
-  - heading: "Modul: v\xEDcen\xE1bojov\xE9 magnetick\xE9 pole"
+  - heading: "Modul: v\xEDcen\xE1bojov\xE9 elektrick\xE9 pole"
+    body: "V tomto modulu m\xE1\u0161 n\u011Bkolik elektrick\xFDch n\xE1boj\u016F, kter\xE9 m\u016F\u017Ee\u0161 zkoumat."
+  - heading: "Modul: v\xEDcen\xE1bojov\xE9 elektrick\xE9 pole"
+    body: "Nami\u0159 na n\xE1boj a stiskni spou\u0161\u0165. Na panelu zm\u011Bn\xED\u0161 jeho velikost nebo ho odstran\xED\u0161.\n\nBo\u010Dn\xEDm tla\u010D\xEDtkem ho chyt\xED\u0161 a p\u0159esune\u0161."
+  - heading: "Modul: v\xEDcen\xE1bojov\xE9 elektrick\xE9 pole"
     body: "\u010Cerven\xE9 tla\u010D\xEDtko na zdi p\u0159id\xE1v\xE1 kladn\xE9 n\xE1boje, modr\xE9 p\u0159id\xE1v\xE1 z\xE1porn\xE9."
-  - heading: "Modul: v\xEDcen\xE1bojov\xE9 magnetick\xE9 pole"
-    body: "A\u017E bude\u0161 m\xEDt v\u0161e p\u0159ipraveno, zapni vykreslov\xE1n\xED silo\u010D\xE1r pole p\xE1kou na zdi. A\u017E bude\u0161 odch\xE1zet, nezapome\u0148 ho vypnout."
+  - heading: "Modul: v\xEDcen\xE1bojov\xE9 elektrick\xE9 pole"
+    body: "A\u017E bude\u0161 m\xEDt v\u0161e p\u0159ipraveno, zapni vykreslov\xE1n\xED silo\u010Dar pole p\xE1kou na zdi.\n\nA\u017E bude\u0161 odch\xE1zet, nezapome\u0148 ho vypnout."
   heading: {fileID: 1778283359}
   body: {fileID: 1990163481}
   btn_back: {fileID: 1860056075}
@@ -5285,6 +5533,143 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 0
   m_TargetDisplay: 0
+--- !u!1 &422286139
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 422286140}
+  - component: {fileID: 422286142}
+  - component: {fileID: 422286141}
+  m_Layer: 0
+  m_Name: Heading
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &422286140
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 422286139}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1115460997}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -0.01846806, y: 171.00029}
+  m_SizeDelta: {x: 200, y: 50}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &422286141
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 422286139}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: "V\xEDtej ve v\xFDzkumn\xE9 laborato\u0159i "
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4292257280
+  m_fontColor: {r: 0, g: 0.6509804, b: 0.8392157, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 52
+  m_fontSizeBase: 52
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 18
+  m_fontSizeMax: 72
+  m_fontStyle: 1
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 6e72656bu
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: -275.1445, y: 0, z: -283.1091, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!222 &422286142
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 422286139}
+  m_CullTransparentMesh: 1
 --- !u!1 &434853240
 GameObject:
   m_ObjectHideFlags: 0
@@ -5344,7 +5729,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   pages:
   - heading: "V\xEDtej ve v\xFDzkumn\xE9 stanici"
-    body: "Dnes uvid\xED\u0161 n\u011Bco, co je norm\xE1ln\u011B neviditeln\xE9: <color=#00A6D6>silo\u010D\xE1ry</color> kolem magnet\u016F a n\xE1boj\u016F.\r\n\r\nM\u016F\u017Ee\u0161 zdroje posouvat a sledovat, jak se pole m\u011Bn\xED."
+    body: "Dnes uvid\xED\u0161 n\u011Bco, co je norm\xE1ln\u011B neviditeln\xE9: silo\u010D\xE1ry kolem magnet\u016F a n\xE1boj\u016F.\n\nM\u016F\u017Ee\u0161 zdroje posouvat a sledovat, jak se pole m\u011Bn\xED."
+  - heading: "Jak postupovat"
+    body: "V ka\u017Ed\xE9m modulu si nejd\u0159\xEDv p\u0159e\u010Dti n\xE1vod, pak zapni pole p\xE1kou na zdi a zkoumej.\n\nVysv\u011Btlen\xED najde\u0161 na panelu s nau\u010Dn\xFDm textem.\n\nA\u017E bude\u0161 m\xEDt v\u0161e prozkoum\xE1no, p\u0159ejdi do dal\u0161\xED m\xEDstnosti."
   heading: {fileID: 1153256120}
   body: {fileID: 1695692504}
   btn_back: {fileID: 274459647}
@@ -5490,24 +5877,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   pages:
-  - heading: Elektrostatika
-    body: "V\xEDtej v prvn\xED kapitole zab\xFDvaj\xEDc\xED se elektromagnetismem. Zde se pod\xEDv\xE1me jak vypad\xE1 elektrick\xFD n\xE1boj a jak se kolem n\u011Bj zobrazuje elektromagnetick\xE9 pole.\n"
+  - heading: "Elektrostatika"
+    body: "V\xEDtej v prvn\xED kapitole zab\xFDvaj\xEDc\xED se elektromagnetismem.\n\nZde se pod\xEDv\xE1me, jak vypad\xE1 elektrick\xFD n\xE1boj a jak se kolem n\u011Bj zobrazuje elektromagnetick\xE9 pole."
   - heading: "Elektrick\xFD n\xE1boj Q"
-    body: "Elektrick\xFD n\xE1boj vyjad\u0159uje stav nabit\xFDch t\u011Bles. \nN\xE1boj m\u016F\u017Ee b\xFDt kladn\xFD nebo z\xE1porn\xFD. Souhlasn\xE9 n\xE1boje se odpuzuj\xED, nesouhlasn\xE9 p\u0159itahuj\xED. \nN\xE1boj nelze vytvo\u0159it ani zni\u010Dit, jen p\u0159em\xEDstit. \nJednotkou elektrick\xE9ho n\xE1boje Q je coulomb (C);\n\t 1 C = 1 A \xB7 s.\n"
+    body: "Elektrick\xFD n\xE1boj vyjad\u0159uje stav nabit\xFDch t\u011Bles.\nN\xE1boj m\u016F\u017Ee b\xFDt kladn\xFD nebo z\xE1porn\xFD. Souhlasn\xE9 n\xE1boje se odpuzuj\xED, nesouhlasn\xE9 p\u0159itahuj\xED.\nN\xE1boj nelze vytvo\u0159it ani zni\u010Dit, jen p\u0159em\xEDstit.\nJednotkou elektrick\xE9ho n\xE1boje Q je coulomb (C):\n\t1 C = 1 A \xB7 s"
   - heading: "Element\xE1rn\xED n\xE1boj"
-    body: "Nejmen\u0161\xED voln\u011B se vyskytuj\xEDc\xED n\xE1boj je element\xE1rn\xED n\xE1boj e = 1,602 \xB7 10<sup>-19</sup> C "
+    body: "Nejmen\u0161\xED voln\u011B se vyskytuj\xEDc\xED n\xE1boj je element\xE1rn\xED n\xE1boj:\n\te = 1,602 \xB7 10<sup>\u221219</sup> C"
   - heading: "Coulomb\u016Fv z\xE1kon"
-    body: "S\xEDla mezi dv\u011Bma bodov\xFDmi n\xE1boji m\xE1 velikost \n\tF = k \xB7 |Q<sub>1</sub> \xB7 Q<sub>2</sub>| / r<sup>2</sup>, kde Q<sub>1</sub> a Q<sub>2</sub> jsou n\xE1boje a r jejich vzd\xE1lenost.  "
+    body: "S\xEDla mezi dv\u011Bma bodov\xFDmi n\xE1boji m\xE1 velikost\n\tF = k \xB7 |Q<sub>1</sub> \xB7 Q<sub>2</sub>| / r<sup>2</sup>,\nkde Q<sub>1</sub> a Q<sub>2</sub> jsou n\xE1boje a r jejich vzd\xE1lenost."
   - heading: "Coulomb\u016Fv z\xE1kon"
-    body: "Ve vakuu a p\u0159ibli\u017En\u011B tak\xE9 ve vzduchu je k \u2248 9 \xB7 10<sup>9</sup> N\xB7m<sup>2</sup>\xB7C<sup>-2</sup>. \nObecn\u011B z\xE1vis\xED konstanta k na prost\u0159ed\xED: k = 1 / (4 \xB7 \u03C0 \xB7 \u03B5<sub>0</sub> \xB7 \u03B5<sub>r</sub>).\nTato s\xEDla je v tomto simul\xE1toru z praktick\xFDch d\u016Fvod\u016F zanedb\xE1na. "
+    body: "Ve vakuu a p\u0159ibli\u017En\u011B tak\xE9 ve vzduchu je\n\tk \u2248 9 \xB7 10<sup>9</sup> N\xB7m<sup>2</sup>\xB7C<sup>\u22122</sup>.\nObecn\u011B z\xE1vis\xED konstanta k na prost\u0159ed\xED:\n\tk = 1 / (4 \xB7 \u03C0 \xB7 \u03B5<sub>0</sub> \xB7 \u03B5<sub>r</sub>).\n\nTato s\xEDla je v tomto simul\xE1toru z praktick\xFDch d\u016Fvod\u016F zanedb\xE1na."
   - heading: "Intenzita elektrick\xE9ho pole"
-    body: "Intenzita E ud\xE1v\xE1 s\xEDlu p\u016Fsob\xEDc\xED na jednotkov\xFD kladn\xFD zku\u0161ebn\xED n\xE1boj: \n\tE = F / Q<sub>0</sub>. \nPro bodov\xFD n\xE1boj plat\xED \n\tE = k \xB7 |Q| / r<sup>2</sup>. \nJednotkou je V/m, tedy tak\xE9 N/C. \n "
+    body: "Intenzita E ud\xE1v\xE1 s\xEDlu p\u016Fsob\xEDc\xED na jednotkov\xFD kladn\xFD zku\u0161ebn\xED n\xE1boj:\n\tE = F / Q<sub>0</sub>.\nPro bodov\xFD n\xE1boj plat\xED\n\tE = k \xB7 |Q| / r<sup>2</sup>.\nJednotkou je V/m, tedy tak\xE9 N/C."
   - heading: "Intenzita elektrick\xE9ho pole"
-    body: "U kladn\xE9ho n\xE1boje m\xED\u0159\xED pole od n\u011Bj, u z\xE1porn\xE9ho k n\u011Bmu. \nIntenzita je vektor ud\xE1vaj\xEDc\xED sm\u011Br a velikost elektrick\xE9ho pole v dan\xE9m m\xEDst\u011B. \nPro prost\u0159ed\xED s permitivitou \u03B5<sub>0</sub> \xB7 \u03B5<sub>r</sub> lze vztah zapsat tak\xE9 \n\tE = 1 / (4 \xB7 \u03C0 \xB7 \u03B5<sub>0</sub> \xB7 \u03B5<sub>r</sub>) \xB7 |Q| / r<sup>2</sup>.\n "
+    body: "Intenzita je vektor ud\xE1vaj\xEDc\xED sm\u011Br a velikost elektrick\xE9ho pole v dan\xE9m m\xEDst\u011B.\nU kladn\xE9ho n\xE1boje m\xED\u0159\xED pole od n\u011Bj, u z\xE1porn\xE9ho k n\u011Bmu.\nPro prost\u0159ed\xED s permitivitou \u03B5<sub>0</sub> \xB7 \u03B5<sub>r</sub> lze vztah zapsat tak\xE9\n\tE = 1 / (4 \xB7 \u03C0 \xB7 \u03B5<sub>0</sub> \xB7 \u03B5<sub>r</sub>) \xB7 |Q| / r<sup>2</sup>."
   - heading: "Silo\u010D\xE1ry"
-    body: "Te\u010Dna k silo\u010D\xE1\u0159e ukazuje sm\u011Br elektrick\xE9ho pole. \nSilo\u010D\xE1ry vedou od kladn\xE9ho n\xE1boje k z\xE1porn\xE9mu, p\u0159\xEDpadn\u011B do nekone\u010Dna. \nNikde se nek\u0159\xED\u017E\xED; hust\u0161\xED \u010D\xE1ry ozna\u010Duj\xED siln\u011Bj\u0161\xED pole. \n "
+    body: "Te\u010Dna k silo\u010D\xE1\u0159e ukazuje sm\u011Br elektrick\xE9ho pole.\n\nSilo\u010D\xE1ry vedou od kladn\xE9ho n\xE1boje k z\xE1porn\xE9mu, p\u0159\xEDpadn\u011B do nekone\u010Dna.\n\nNikde se nek\u0159\xED\u017E\xED; hust\u0161\xED \u010D\xE1ry ozna\u010Duj\xED siln\u011Bj\u0161\xED pole."
   - heading: "Silo\u010D\xE1ry"
-    body: "Kdy\u017E v ka\u017Ed\xE9m bod\u011B prostoru ur\u010D\xEDme vektor E, silo\u010D\xE1ry n\xE1zorn\u011B propoj\xED sm\u011Bry t\u011Bchto vektor\u016F.\n "
+    body: "Kdy\u017E v ka\u017Ed\xE9m bod\u011B prostoru ur\u010D\xEDme vektor E, silo\u010D\xE1ry n\xE1zorn\u011B propoj\xED sm\u011Bry t\u011Bchto vektor\u016F."
   heading: {fileID: 716352409}
   body: {fileID: 1656179358}
   btn_back: {fileID: 1552062950}
@@ -13573,6 +13960,106 @@ MonoBehaviour:
   m_OnGroundedChanged:
     m_PersistentCalls:
       m_Calls: []
+--- !u!1 &1115460996
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1115460997}
+  - component: {fileID: 1115461000}
+  - component: {fileID: 1115460999}
+  - component: {fileID: 1115460998}
+  m_Layer: 0
+  m_Name: Panel
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1115460997
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1115460996}
+  m_LocalRotation: {x: 0.0033782697, y: -0.014174348, z: 0.00004788985, w: 0.99989384}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1736307731}
+  - {fileID: 422286140}
+  - {fileID: 187082560}
+  - {fileID: 206462161}
+  m_Father: {fileID: 2094914988}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0.018554688, y: -0.00030517578}
+  m_SizeDelta: {x: 0.036874294, y: 0.0007343292}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1183024399 &1115460998
+LookAtConstraint:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1115460996}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Weight: 1
+  m_RotationAtRest: {x: 0, y: 0, z: 0}
+  m_RotationOffset: {x: 0, y: 180, z: 0}
+  m_Roll: 0
+  m_WorldUpObject: {fileID: 0}
+  m_UseUpObject: 0
+  m_Active: 1
+  m_IsLocked: 0
+  m_Sources:
+  - sourceTransform: {fileID: 1617960265}
+    weight: 1
+--- !u!114 &1115460999
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1115460996}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.078431375, g: 0.09411765, b: 0.12941177, a: 0.9019608}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 1, y: 1, z: 1, w: 1}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
+  m_Type: 1
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 0.2
+--- !u!222 &1115461000
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1115460996}
+  m_CullTransparentMesh: 1
 --- !u!1 &1132964903
 GameObject:
   m_ObjectHideFlags: 0
@@ -15652,6 +16139,143 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1258753807}
   m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1265486128
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1265486129}
+  - component: {fileID: 1265486131}
+  - component: {fileID: 1265486130}
+  m_Layer: 0
+  m_Name: Text (TMP)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1265486129
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1265486128}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 187082560}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1265486130
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1265486128}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: "Dal\u0161\xED"
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4279767052
+  m_fontColor: {r: 0.047058824, g: 0.0627451, b: 0.09411765, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 64.4
+  m_fontSizeBase: 24
+  m_fontWeight: 400
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 18
+  m_fontSizeMax: 72
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 6e72656bu
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!222 &1265486131
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1265486128}
+  m_CullTransparentMesh: 1
 --- !u!1 &1279929723
 GameObject:
   m_ObjectHideFlags: 0
@@ -17022,11 +17646,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   pages:
   - heading: "Modul: magnetick\xE9 pole kolem vodi\u010De"
-    body: "V tomto modulu m\xE1\u0161 ohebn\xFD vodi\u010D, kter\xFDm proch\xE1z\xED elektrick\xFD proud. Prozkoum\xE1\u0161, jak\xE9 magnetick\xE9 pole kolem n\u011Bj vznik\xE1."
+    body: "V tomto modulu m\xE1\u0161 ohebn\xFD vodi\u010D, kter\xFDm proch\xE1z\xED elektrick\xFD proud.\n\nProzkoum\xE1\u0161, jak\xE9 magnetick\xE9 pole kolem n\u011Bj vznik\xE1."
   - heading: "Modul: magnetick\xE9 pole kolem vodi\u010De"
-    body: "Na vodi\u010Di je 8 \xFAchop\u016F. Nami\u0159 na n\u011Bkter\xFD z nich, chy\u0165 ho postrann\xEDm tla\u010D\xEDtkem a p\u0159esu\u0148. Vodi\u010D m\u016F\u017Ee\u0161 oh\xFDbat, ale jeho d\xE9lka se nem\u011Bn\xED."
+    body: "Na vodi\u010Di je 8 \xFAchop\u016F. Nami\u0159 na n\u011Bkter\xFD z nich, chy\u0165 ho bo\u010Dn\xEDm tla\u010D\xEDtkem a p\u0159esu\u0148.\n\nVodi\u010D m\u016F\u017Ee\u0161 oh\xFDbat, ale jeho d\xE9lka se nem\u011Bn\xED."
   - heading: "Modul: magnetick\xE9 pole kolem vodi\u010De"
-    body: "Zapni vykreslov\xE1n\xED induk\u010Dn\xEDch \u010Dar p\xE1kou na zdi. Nejd\u0159\xEDv si prohl\xE9dni \u010D\xE1ry kolem rovn\xE9ho vodi\u010De, potom ho ohni a sleduj, jak se jejich tvar zm\u011Bn\xED."
+    body: "Zapni vykreslov\xE1n\xED induk\u010Dn\xEDch \u010Dar p\xE1kou na zdi.\n\nNejd\u0159\xEDv si prohl\xE9dni \u010D\xE1ry kolem rovn\xE9ho vodi\u010De, potom ho ohni a sleduj, jak se jejich tvar zm\u011Bn\xED."
   - heading: "Modul: magnetick\xE9 pole kolem vodi\u010De"
     body: "Modr\xE9 \u010D\xE1ry zn\xE1zor\u0148uj\xED slab\u0161\xED pole, \u010Derven\xE9 siln\u011Bj\u0161\xED."
   heading: {fileID: 1521294051}
@@ -17403,13 +18027,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   pages:
   - heading: "Magnetick\xE9 pole"
-    body: "Magnetick\xE9 pole je zvl\xE1\u0161tn\xED typ elektromagnetick\xE9ho pole. Vytv\xE1\u0159\xED je vodi\u010D s proudem, pohybuj\xEDc\xED se \u010D\xE1stice, t\u011Bleso s elektrick\xFDm n\xE1bojem, zmagnetizovan\xE9 t\u011Bleso nebo prom\u011Bnliv\xE9 elektrick\xE9 pole."
+    body: "Magnetick\xE9 pole je zvl\xE1\u0161tn\xED typ elektromagnetick\xE9ho pole.\n\nVytv\xE1\u0159\xED je vodi\u010D s proudem, pohybuj\xEDc\xED se \u010D\xE1stice, t\u011Bleso s elektrick\xFDm n\xE1bojem, zmagnetizovan\xE9 t\u011Bleso nebo prom\u011Bnliv\xE9 elektrick\xE9 pole."
   - heading: "Magnetick\xE9 p\xF3ly"
-    body: "Ty\u010Dov\xFD magnet m\xE1 severn\xED p\xF3l N (\u010Dasto \u010Derven\xFD) a ji\u017En\xED p\xF3l S (\u010Dasto modr\xFD). Stejn\xE9 p\xF3ly se odpuzuj\xED, opa\u010Dn\xE9 p\u0159itahuj\xED. V t\xE9to simulaci si m\u016F\u017Ee\u0161 vz\xEDt ty\u010Dov\xFD magnet do ruky a pozorovat jeho vlastnosti."
+    body: "Ty\u010Dov\xFD magnet m\xE1 severn\xED p\xF3l N (\u010Dasto \u010Derven\xFD) a ji\u017En\xED p\xF3l S (\u010Dasto modr\xFD).\nStejn\xE9 p\xF3ly se odpuzuj\xED, opa\u010Dn\xE9 p\u0159itahuj\xED.\n\nV t\xE9to simulaci si m\u016F\u017Ee\u0161 vz\xEDt ty\u010Dov\xFD magnet do ruky a pozorovat jeho vlastnosti."
   - heading: "Induk\u010Dn\xED \u010D\xE1ry"
-    body: "Vn\u011B magnetu vedou \u010D\xE1ry od severn\xEDho p\xF3lu N k ji\u017En\xEDmu p\xF3lu S.\nUvnit\u0159 magnetu pokra\u010Duj\xED induk\u010Dn\xED \u010D\xE1ry od S k N. Nikde neza\u010D\xEDnaj\xED ani nekon\u010D\xED a tvo\u0159\xED uzav\u0159en\xE9 smy\u010Dky.\n"
+    body: "Vn\u011B magnetu vedou \u010D\xE1ry od severn\xEDho p\xF3lu N k ji\u017En\xEDmu p\xF3lu S.\nUvnit\u0159 magnetu pokra\u010Duj\xED induk\u010Dn\xED \u010D\xE1ry od S k N.\n\nNikde neza\u010D\xEDnaj\xED ani nekon\u010D\xED a tvo\u0159\xED uzav\u0159en\xE9 smy\u010Dky."
   - heading: "Magnetick\xFD monop\xF3l"
-    body: "Kdybychom magnet rozd\u011Blili na dv\u011B \u010D\xE1sti z\xEDsk\xE1me dva men\u0161\xED magnety, pro kter\xE9 plat\xED v\xFD\u0161e popsan\xE9 vlastnosti - nem\u016F\u017Ee tedy existovat magnetick\xFD monop\xF3l."
+    body: "Kdybychom magnet rozd\u011Blili na dv\u011B \u010D\xE1sti, z\xEDsk\xE1me dva men\u0161\xED magnety, pro kter\xE9 plat\xED v\xFD\u0161e popsan\xE9 vlastnosti \u2013 nem\u016F\u017Ee tedy existovat magnetick\xFD monop\xF3l."
   heading: {fileID: 34461326}
   body: {fileID: 1836884415}
   btn_back: {fileID: 1511432475}
@@ -17501,53 +18125,6 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 0
   m_TargetDisplay: 0
---- !u!1 &1374745901
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1374745902}
-  - component: {fileID: 1374745898}
-  - component: {fileID: 1374745897}
-  - component: {fileID: 1374745896}
-  - component: {fileID: 1374745903}
-  m_Layer: 0
-  m_Name: Tunneling Vignette
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1374745902
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1374745901}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 541928825}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!210 &1374745903
-SortingGroup:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1374745901}
-  m_Enabled: 1
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 30010
-  m_SortAtRoot: 0
 --- !u!1 &1374745893
 GameObject:
   m_ObjectHideFlags: 0
@@ -17772,6 +18349,54 @@ MonoBehaviour:
       m_VignetteColor: {r: 0, g: 0, b: 0, a: 1}
       m_VignetteColorBlend: {r: 0, g: 0, b: 0, a: 1}
       m_ApertureVerticalPosition: 0
+--- !u!1 &1374745901
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1374745902}
+  - component: {fileID: 1374745898}
+  - component: {fileID: 1374745897}
+  - component: {fileID: 1374745896}
+  - component: {fileID: 1374745903}
+  m_Layer: 0
+  m_Name: Tunneling Vignette
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1374745902
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1374745901}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 541928825}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!210 &1374745903
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1374745901}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 30010
+  m_SortAtRoot: 0
+  m_Sort3DAs2D: 0
 --- !u!1001 &1391239966
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -18477,6 +19102,8 @@ MonoBehaviour:
   spread: 0.15
   charge_magnitude: 1
   max_charges: 8
+  press_cooldown: 0.3
+  limit_message_time: 3
 --- !u!114 &1489284693
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20646,13 +21273,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   pages:
   - heading: "Magnetick\xE9 pole vodi\u010De"
-    body: "Kolem vodi\u010De s proudem vznik\xE1 magnetick\xE9 pole. "
+    body: "Kolem vodi\u010De s proudem vznik\xE1 magnetick\xE9 pole."
   - heading: "Kruhy kolem p\u0159\xEDm\xE9ho vodi\u010De"
-    body: "Induk\u010Dn\xED \u010D\xE1ry kolem p\u0159\xEDm\xE9ho vodi\u010De tvo\u0159\xED soust\u0159edn\xE9 kru\u017Enice v rovin\xE1ch kolm\xFDch k vodi\u010Di.\n"
+    body: "Induk\u010Dn\xED \u010D\xE1ry kolem p\u0159\xEDm\xE9ho vodi\u010De tvo\u0159\xED soust\u0159edn\xE9 kru\u017Enice v rovin\xE1ch kolm\xFDch k vodi\u010Di."
   - heading: "Pravidlo prav\xE9 ruky"
-    body: "Kdy\u017E si rukou chytnete vodi\u010D (v realit\u011B pros\xEDm nezkou\u0161ejte) tak, \u017Ee palec prav\xE9 ruky ukazuje sm\u011Br proudu (od + k \u2212), ohnut\xE9 prsty ukazuj\xED sm\u011Br magnetick\xFDch induk\u010Dn\xEDch \u010Dar. "
+    body: "Kdy\u017E si rukou chytnete vodi\u010D (v realit\u011B pros\xEDm nezkou\u0161ejte) tak, \u017Ee palec prav\xE9 ruky ukazuje sm\u011Br proudu (od + k \u2212), ohnut\xE9 prsty ukazuj\xED sm\u011Br magnetick\xFDch induk\u010Dn\xEDch \u010Dar."
   - heading: "\u010C\xEDm je pole siln\u011Bj\u0161\xED?"
-    body: "V\u011Bt\u0161\xED proud znamen\xE1 siln\u011Bj\u0161\xED magnetick\xE9 pole. Se vzr\u016Fstaj\xEDc\xED vzd\xE1lenost\xED od vodi\u010De pole sl\xE1bne. Pro dlouh\xFD p\u0159\xEDm\xFD vodi\u010D plat\xED B = \u03BC<sub>0</sub> \xB7 I / (2\u03C0 \xB7 d). "
+    body: "V\u011Bt\u0161\xED proud znamen\xE1 siln\u011Bj\u0161\xED magnetick\xE9 pole.\nSe vzr\u016Fstaj\xEDc\xED vzd\xE1lenost\xED od vodi\u010De pole sl\xE1bne.\n\nPro dlouh\xFD p\u0159\xEDm\xFD vodi\u010D plat\xED\n\tB = \u03BC<sub>0</sub> \xB7 I / (2\u03C0 \xB7 d)."
   heading: {fileID: 986032880}
   body: {fileID: 1310931558}
   btn_back: {fileID: 829992265}
@@ -20773,6 +21400,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 2094914988}
   - {fileID: 1372562969}
   - {fileID: 1552416786}
   - {fileID: 139333831}
@@ -21232,12 +21860,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   pages:
-  - heading: "Jak se to ovl\xE1d\xE1 - Panely s texty"
-    body: "Nami\u0159 prav\xFDm ovlada\u010Dem na panel. Objev\xED se modr\xFD paprsek.\r\nTla\u010D\xEDtka na panelu stiskne\u0161 spou\u0161t\xED (ukazov\xE1\u010Dek)."
-  - heading: ' Pohyb'
-    body: "Levou p\xE1\u010Dkou chod\xED\u0161. Pravou p\xE1\u010Dkou do stran se ot\xE1\u010D\xED\u0161.\r\nTeleport: naklo\u0148 pravou p\xE1\u010Dku dop\u0159edu, nami\u0159 na m\xEDsto a p\xE1\u010Dku pus\u0165.\r\nTla\u010D\xEDtkem A na prav\xE9m ovlada\u010Di vysko\u010D\xED\u0161."
+  - heading: "Jak se to ovl\xE1d\xE1 \u2013 Panely s texty"
+    body: "Nami\u0159 prav\xFDm ovlada\u010Dem na panel. Objev\xED se modr\xFD paprsek.\n\nTla\u010D\xEDtka na panelu stiskne\u0161 spou\u0161t\xED (ukazov\xE1\u010Dek)."
+  - heading: "Pohyb"
+    body: "Levou p\xE1\u010Dkou chod\xED\u0161. Pravou p\xE1\u010Dkou do stran se ot\xE1\u010D\xED\u0161.\n\nTeleport: naklo\u0148 pravou p\xE1\u010Dku dop\u0159edu, nami\u0159 na m\xEDsto a p\xE1\u010Dku pus\u0165.\n\nTla\u010D\xEDtkem A na prav\xE9m ovlada\u010Di vysko\u010D\xED\u0161."
   - heading: "Interakce s p\u0159edm\u011Bty"
-    body: "Stiskni a dr\u017E bo\u010Dn\xED tla\u010D\xEDtko (pod prost\u0159edn\xED\u010Dkem).\r\nNa vzd\xE1len\xFD p\u0159edm\u011Bt nami\u0159 prav\xFDm ovlada\u010Dem. A\u017E se objev\xED modr\xFD paprsek,\r\nstiskni bo\u010Dn\xED tla\u010D\xEDtko a p\u0159edm\u011Bt ti sko\u010D\xED do ruky."
+    body: "Stiskni a dr\u017E bo\u010Dn\xED tla\u010D\xEDtko (pod prost\u0159edn\xED\u010Dkem).\n\nNa vzd\xE1len\xFD p\u0159edm\u011Bt nami\u0159 prav\xFDm ovlada\u010Dem. A\u017E se objev\xED modr\xFD paprsek, stiskni bo\u010Dn\xED tla\u010D\xEDtko a p\u0159edm\u011Bt ti sko\u010D\xED do ruky."
   heading: {fileID: 59189550}
   body: {fileID: 335328438}
   btn_back: {fileID: 1289459216}
@@ -21419,6 +22047,143 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1722678780}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1736307730
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1736307731}
+  - component: {fileID: 1736307733}
+  - component: {fileID: 1736307732}
+  m_Layer: 0
+  m_Name: Text (TMP)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1736307731
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1736307730}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1115460997}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -0.01846806, y: -74.99971}
+  m_SizeDelta: {x: 200, y: 50}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1736307732
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1736307730}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: ' '
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4294505456
+  m_fontColor: {r: 0.9411765, g: 0.9529412, b: 0.972549, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 34
+  m_fontSizeBase: 34
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 18
+  m_fontSizeMax: 72
+  m_fontStyle: 0
+  m_HorizontalAlignment: 32
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 6e72656bu
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: -255.9227, y: -147.12625, z: -256.18518, w: -89.9081}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!222 &1736307733
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1736307730}
+  m_CullTransparentMesh: 1
 --- !u!1 &1736324974
 GameObject:
   m_ObjectHideFlags: 0
@@ -22490,12 +23255,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   pages:
-  - heading: "Modul: v\xEDcen\xE1bojov\xE9 magnetick\xE9 pole"
-    body: "V tomto modulu m\xE1\u0161 n\u011Bkolik elektrick\xFDch n\xE1boj\u016F, kter\xE9 m\u016F\u017Ee\u0161 zkoumat"
-  - heading: "Modul: v\xEDcen\xE1bojov\xE9 magnetick\xE9 pole"
-    body: "Kliknut\xEDm na n\xE1boje m\u016F\u017Ee\u0161 nastavovat jejich s\xEDlu. N\xE1boje m\u016F\u017Ee\u0161 tak\xE9 p\u0159emis\u0165ovat z m\xEDsta na m\xEDsto a pozorovat, jak se m\u011Bn\xED jejich vz\xE1jemn\xE1 interakce."
-  - heading: "Modul: v\xEDcen\xE1bojov\xE9 magnetick\xE9 pole"
-    body: "A\u017E bude\u0161 m\xEDt v\u0161e p\u0159ipraveno, zapni vykreslov\xE1n\xED silo\u010D\xE1r pole p\xE1kou na zdi. A\u017E bude\u0161 odch\xE1zet, nezapome\u0148 ho vypnout."
+  - heading: "Modul: elektrick\xE9 pole n\xE1boje"
+    body: "V tomto modulu m\xE1\u0161 jeden kladn\xFD n\xE1boj.\n\nProzkoum\xE1\u0161, jak vypad\xE1 elektrick\xE9 pole kolem n\u011Bj."
+  - heading: "Modul: elektrick\xE9 pole n\xE1boje"
+    body: "Zapni vykreslov\xE1n\xED silo\u010Dar p\xE1kou na zdi.\n\nN\xE1boj chy\u0165 bo\u010Dn\xEDm tla\u010D\xEDtkem, p\u0159esu\u0148 ho a sleduj, jak se silo\u010D\xE1ry pohybuj\xED s n\xEDm."
+  - heading: "Modul: elektrick\xE9 pole n\xE1boje"
+    body: "Nami\u0159 na n\xE1boj a stiskni spou\u0161\u0165. Otev\u0159e se panel, kde zm\u011Bn\xED\u0161 jeho velikost.\n\nJak se zm\u011Bn\xED po\u010Det silo\u010Dar?"
+  - heading: "Modul: elektrick\xE9 pole n\xE1boje"
+    body: "A\u017E bude\u0161 odch\xE1zet, nezapome\u0148 pole p\xE1kou vypnout."
   heading: {fileID: 1787982180}
   body: {fileID: 840358344}
   btn_back: {fileID: 2085912849}
@@ -24686,6 +25453,296 @@ MonoBehaviour:
   m_BodyPositionEvaluatorObject: {fileID: 0}
   m_ConstrainedBodyManipulatorObject: {fileID: 0}
   m_UseCharacterControllerIfExists: 1
+--- !u!1 &2094914987
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2094914988}
+  - component: {fileID: 2094914993}
+  - component: {fileID: 2094914992}
+  - component: {fileID: 2094914991}
+  - component: {fileID: 2094914990}
+  - component: {fileID: 2094914989}
+  m_Layer: 0
+  m_Name: "Module 3 - N\xE1vod  "
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &2094914988
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2094914987}
+  m_LocalRotation: {x: -0, y: 0.9916557, z: -0, w: 0.12891461}
+  m_LocalPosition: {x: 0, y: 0, z: 8.224752}
+  m_LocalScale: {x: 0.0050000004, y: 0.005, z: 0.0050000004}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1115460997}
+  m_Father: {fileID: 1691343008}
+  m_LocalEulerAnglesHint: {x: 0, y: 110.039, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: -17.39463, y: 2.459}
+  m_SizeDelta: {x: 769.5, y: 548.25}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &2094914989
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2094914987}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46a3eb1fe2cfaf842af8957b72f6fe76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  pages:
+  - heading: "Modul: magnetick\xE9 pole magnet\u016F"
+    body: "V tomto modulu m\xE1\u0161 dva ty\u010Dov\xE9 magnety.\n\n\u010Cerven\xFD konec je severn\xED p\xF3l (N), modr\xFD ji\u017En\xED (S)."
+  - heading: "Modul: magnetick\xE9 pole magnet\u016F"
+    body: "Zapni induk\u010Dn\xED \u010D\xE1ry p\xE1kou na zdi.\n\nMagnet chy\u0165 bo\u010Dn\xEDm tla\u010D\xEDtkem a ot\xE1\u010Dej j\xEDm."
+  - heading: "Modul: magnetick\xE9 pole magnet\u016F"
+    body: "P\u0159ibli\u017E k sob\u011B opa\u010Dn\xE9 p\xF3ly, potom stejn\xE9. Jak se \u010D\xE1ry zm\u011Bn\xED?\n\nP\u0159itahov\xE1n\xED ani odpuzov\xE1n\xED neuc\xEDt\xED\u0161, simulace s\xEDly nepo\u010D\xEDt\xE1."
+  - heading: "Modul: magnetick\xE9 pole magnet\u016F"
+    body: "A\u017E bude\u0161 odch\xE1zet, nezapome\u0148 pole p\xE1kou vypnout."
+  heading: {fileID: 422286141}
+  body: {fileID: 1736307732}
+  btn_back: {fileID: 206462162}
+  btn_next: {fileID: 187082561}
+  panel: {fileID: 1115460996}
+  btn_next_text: {fileID: 1265486130}
+  remove_panel: 1
+  license_pages: 0
+--- !u!114 &2094914990
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2094914987}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7951c64acb0fa62458bf30a60089fe2d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.UI.TrackedDeviceGraphicRaycaster
+  m_IgnoreReversedGraphics: 0
+  m_CheckFor2DOcclusion: 0
+  m_CheckFor3DOcclusion: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RaycastTriggerInteraction: 1
+--- !u!114 &2094914991
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2094914987}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.GraphicRaycaster
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+--- !u!114 &2094914992
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2094914987}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
+  m_UiScaleMode: 0
+  m_ReferencePixelsPerUnit: 100
+  m_ScaleFactor: 1
+  m_ReferenceResolution: {x: 800, y: 600}
+  m_ScreenMatchMode: 0
+  m_MatchWidthOrHeight: 0
+  m_PhysicalUnit: 3
+  m_FallbackScreenDPI: 96
+  m_DefaultSpriteDPI: 96
+  m_DynamicPixelsPerUnit: 1
+  m_PresetInfoIsWorld: 1
+--- !u!223 &2094914993
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2094914987}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 2
+  m_Camera: {fileID: 541928829}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 0
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_UseReflectionProbes: 0
+  m_AdditionalShaderChannelsFlag: 25
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 0
+  m_TargetDisplay: 0
+--- !u!1 &2102258266
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2102258267}
+  - component: {fileID: 2102258269}
+  - component: {fileID: 2102258268}
+  m_Layer: 0
+  m_Name: Text (TMP)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &2102258267
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2102258266}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 206462161}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &2102258268
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2102258266}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: "Zp\u011Bt"
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4279767052
+  m_fontColor: {r: 0.047058824, g: 0.0627451, b: 0.09411765, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 64.4
+  m_fontSizeBase: 24
+  m_fontWeight: 400
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 18
+  m_fontSizeMax: 72
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 6e72656bu
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!222 &2102258269
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2102258266}
+  m_CullTransparentMesh: 1
 --- !u!1 &2103249206
 GameObject:
   m_ObjectHideFlags: 0
@@ -24712,7 +25769,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2103249206}
-  m_LocalRotation: {x: 0.0016764572, y: 0.32909393, z: -0.0005842576, w: 0.9442956}
+  m_LocalRotation: {x: 0.0016764571, y: 0.32909387, z: -0.0005842574, w: 0.94429564}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
